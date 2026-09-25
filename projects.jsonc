@@ -46,7 +46,7 @@
         "github": "https://github.com/jadmadi/thermal",
         "website": "https://thermal.jadmadi.net",
         "docs": "https://github.com/jadmadi/thermal/blob/main/README.md",
-        "package": "https://github.com/jadmadi/homebrew-tap"
+        "package": null
       },
       "tech_stack": {
         "languages": ["Go", "SQLite"],
@@ -66,7 +66,7 @@
         "Aggregated period reports (--chart, daily, weekly, monthly)",
         "Zero-telemetry, offline-first design using read-only SQLite mmap"
       ],
-      "install_command": "brew install jadmadi/tap/thermal"
+      "install_command": "curl -fsSL https://jadmadi.net/thermal/install.sh | sh"
     },
 
     // sila

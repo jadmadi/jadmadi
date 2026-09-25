@@ -18,7 +18,7 @@ eval annotators for Mahak.
   dashboard (Charm / ntcharts) for 14+ AI coding agents (Devin, OpenCode,
   MiMoCode, Codex, Claude Code, Antigravity/Agy, command-code, codewhale, Droid,
   DeepSeek, Grok CLI, Muse, Nous Hermes, ZCode). Includes cross-agent token and cost
-  analytics. Install via `brew install jadmadi/tap/thermal`.
+  analytics. Install via `curl -fsSL https://jadmadi.net/thermal/install.sh | sh`.
 - sila (`Go`, `SQLite`, `MCP`, unreleased): local-first knowledge engine that
   consolidates session memory, handoffs, and codebase facts across Devin,
   Claude Code, OpenCode, Codex, Antigravity, and MiMo into one queryable

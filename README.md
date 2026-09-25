@@ -67,13 +67,6 @@ and OpenCode 2.0.16 compatibility:
 - [opencode-MiMoCode-Theme](https://github.com/jadmadi/opencode-MiMoCode-Theme):
   warm dark/light theme pair with signature orange accents.
 
-## Specifications and conventions
-
-- [GENEALOGY.md](https://github.com/jadmadi/GENEALOGY.md) (`Spec`, `Python`):
-  human- and machine-readable specification and JSON schema for documenting
-  feature-level provenance, implementation lineage, and origin derivation in
-  open-source repositories.
-
 ## Open source contributions
 
 - [subsy/skill-cabinet](https://github.com/subsy/skill-cabinet) (PRs [#4](https://github.com/subsy/skill-cabinet/pull/4)–[#8](https://github.com/subsy/skill-cabinet/pull/8), merged):

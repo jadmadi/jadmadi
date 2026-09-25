@@ -2,19 +2,21 @@
   // =========================================================================
   // projects.jsonc — Master Catalog of Jad Madi's Projects & Contributions
   // =========================================================================
-  // This file contains structured metadata for all public projects, tools,
+  // This file contains structured metadata for all projects, tools,
   // specifications, plugins, and notable upstream contributions.
   //
   // NOTE FOR BLOG AGENT:
-  // - "include_in_website": Set to true if the project should have a dedicated
-  //   subpage on jadmadi.net (/projects/<id>/). Set to false for unreleased
-  //   projects, upstream PR contributions, or distribution packaging channels.
+  // - "visibility": "public" | "private"
+  // - "published_on_jadmadi": Set to true if the project should have a dedicated
+  //   subpage on jadmadi.net (/projects/<id>/).
+  //   INVARIANT: Any project with "visibility": "private" MUST have
+  //   "published_on_jadmadi": false.
   // - "URL_on_jadmadi": The canonical absolute path on jadmadi.net once
   //   the subpage is generated (e.g. "/projects/thermal/").
   // =========================================================================
 
-  "$schema_version": "1.1.0",
-  "last_edit": "2026-09-25T10:20:13+03:00",
+  "$schema_version": "1.2.0",
+  "last_edit": "2026-09-25T10:36:06+03:00",
   "author": {
     "name": "Jad Madi",
     "handle": "@jadmadi",
@@ -32,7 +34,8 @@
       "title": "Thermal",
       "tagline": "Multi-agent terminal activity heatmap, streak tracker, and token FinOps dashboard",
       "summary": "Local-first GitHub-style contribution heatmap and interactive TUI dashboard for 14+ AI coding agents. Reads the local telemetry and session transcripts agents already wrote on disk, with zero cloud dependency and zero tracking.",
-      "include_in_website": true,
+      "visibility": "public",
+      "published_on_jadmadi": true,
       "URL_on_jadmadi": "/projects/thermal/",
       "category": "Developer Tools & FinOps",
       "status": "featured",
@@ -70,7 +73,8 @@
       "title": "Sila (صِلَة)",
       "tagline": "Unified multi-agent cross-harness session memory engine and MCP server",
       "summary": "Local-first knowledge engine that consolidates session memory, handoffs, and codebase facts across Devin, Claude Code, OpenCode, Codex, Antigravity, and MiMo into one queryable SQLite store. Exposes a 27-tool Model Context Protocol (MCP) server.",
-      "include_in_website": false,
+      "visibility": "private",
+      "published_on_jadmadi": false,
       "URL_on_jadmadi": "",
       "category": "AI Agents & Memory",
       "status": "unreleased",
@@ -107,7 +111,8 @@
       "title": "Surge",
       "tagline": "Lightning-fast, concurrent HTTP load testing tool in Go with CI quality gates",
       "summary": "High-performance concurrent HTTP load testing CLI built in Go. Measures latency percentiles (p50, p90, p95, p99), ships real-user traffic presets (baseline, realistic, capacity, spike), provides automated health verdicts, and emits structured JSON for CI/CD gates.",
-      "include_in_website": true,
+      "visibility": "public",
+      "published_on_jadmadi": true,
       "URL_on_jadmadi": "",
       "category": "Developer Tools & Infrastructure",
       "status": "active",
@@ -147,7 +152,8 @@
       "title": "Jad's Agent Skills",
       "tagline": "Curated engineering, Cloudflare, and architecture skills for coding agents",
       "summary": "Production-grade agent skills adhering to the Agent Skills standard. Works seamlessly across Claude Code, Cursor, Windsurf, Codex, Devin, and Antigravity, covering structured problem solving (ADOO), pre-flight checklists, single-file HTML architecture docs, and Cloudflare Workers CPU/D1 audits.",
-      "include_in_website": true,
+      "visibility": "public",
+      "published_on_jadmadi": true,
       "URL_on_jadmadi": "",
       "category": "Developer Tools & Agents",
       "status": "active",
@@ -185,7 +191,8 @@
       "title": "Skill Cabinet Go",
       "tagline": "Ultra-fast single-binary Go companion to subsy/skill-cabinet",
       "summary": "Inspect, count, and weed agent skills on your machine with one static Go binary. Features an embedded local web desk, a scriptable CLI, and registry evidence. 3.5 MB UPX-packed, byte-identical parity with the Node implementation, self-updating.",
-      "include_in_website": true,
+      "visibility": "public",
+      "published_on_jadmadi": true,
       "URL_on_jadmadi": "",
       "category": "Developer Tools & Infrastructure",
       "status": "active",
@@ -223,7 +230,8 @@
       "title": "Open-Streak",
       "tagline": "GitHub-style terminal activity heatmap and streak tracker for OpenCode",
       "summary": "CLI tool that parses your local OpenCode session history to render a GitHub-style terminal contribution heatmap, streak statistics, and daily activity breakdown.",
-      "include_in_website": true,
+      "visibility": "public",
+      "published_on_jadmadi": true,
       "URL_on_jadmadi": "",
       "category": "Developer Tools & FinOps",
       "status": "active",
@@ -259,7 +267,8 @@
       "title": "MiMo-Streak",
       "tagline": "Terminal activity heatmap, model breakdown, and cost tracker for MiMoCode",
       "summary": "Activity heatmap, streaks, model distribution, and cost tracking CLI for Xiaomi MiMoCode usage data with adaptive WCAG AAA terminal colors.",
-      "include_in_website": true,
+      "visibility": "public",
+      "published_on_jadmadi": true,
       "URL_on_jadmadi": "",
       "category": "Developer Tools & FinOps",
       "status": "active",
@@ -298,7 +307,8 @@
       "title": "OpenCode Plugins & Tools",
       "tagline": "Curated ecosystem of 12 production-grade plugins and workflows for OpenCode V2",
       "summary": "A standardized fleet of plugins and workflows for OpenCode V2: mid-session model switching, context budgeting, durable project memory, best-of-N judges, and spec-to-ship workflows. Standardized on CalVer (v2026.9.0) and OpenCode 2.0.16 compatibility.",
-      "include_in_website": true,
+      "visibility": "public",
+      "published_on_jadmadi": true,
       "URL_on_jadmadi": "/projects/opencode-plugins/",
       "category": "Developer Tools & Agents",
       "status": "featured",
@@ -343,7 +353,8 @@
       "title": "OpenCode MiMoCode Theme",
       "tagline": "Warm dark and light theme pair for OpenCode with signature orange accents",
       "summary": "Port of the popular zed-mimoCode-theme to the OpenCode IDE and terminal environment. Features warm-black dark mode surfaces, crisp cream light mode surfaces, and vivid orange/indigo accents.",
-      "include_in_website": true,
+      "visibility": "public",
+      "published_on_jadmadi": true,
       "URL_on_jadmadi": "",
       "category": "Themes & UI",
       "status": "active",
@@ -375,51 +386,15 @@
     },
 
     // -----------------------------------------------------------------------
-    // Specifications, Standards & Open Source Lineage
+    // WaqfTech & Islamic Tech (وقف تك)
     // -----------------------------------------------------------------------
-    {
-      "id": "genealogy-md",
-      "title": "GENEALOGY.md",
-      "tagline": "Specification and validator for documenting code provenance and implementation lineage",
-      "summary": "A human- and machine-readable convention and JSON schema for documenting feature-level provenance, implementation derivation, and AI-synthesis lineage in open-source software repositories.",
-      "include_in_website": true,
-      "URL_on_jadmadi": "",
-      "category": "Standards & Specs",
-      "status": "active",
-      "status_label": "Draft Standard",
-      "year": "2026",
-      "links": {
-        "github": "https://github.com/jadmadi/GENEALOGY.md",
-        "website": null,
-        "docs": "https://github.com/jadmadi/GENEALOGY.md/blob/main/docs/specification.md",
-        "package": null
-      },
-      "tech_stack": {
-        "languages": ["Python", "Markdown"],
-        "frameworks": ["JSON Schema Draft 2020-12"],
-        "architecture": "Declarative YAML frontmatter/Markdown format with strict schema validation CLI",
-        "license": "MIT / REUSE Compliant"
-      },
-      "stats": "Formal Schema · Python Validator · 10 Relation Types",
-      "badges": ["Open Standard", "Provenance Tracking", "AI Transparency", "JSON Schema"],
-      "hero_image": null,
-      "problem_statement": "In the era of AI coding agents, porting across languages, and cross-repo inspiration, software projects lack a transparent standard to document where algorithms or architectures originated without polluting LICENSE or SBOM files.",
-      "solution": "A standardized GENEALOGY.md file with typed relation vocabularies (forked, adapted, behaviorally-reproduced, translated, inspired) and an automated validator.",
-      "features": [
-        "Formal Draft 2020-12 JSON Schema defining file syntax",
-        "Typed relationship vocabulary: forked, copied, adapted, vendored, translated, reimplemented, behaviorally-reproduced, inspired, collateral-influence",
-        "Automated python3 validator CLI for CI checks",
-        "Clear demarcation: complements but does not replace SPDX/REUSE licenses, dependency manifests, or academic citations"
-      ],
-      "install_command": "pip install pyyaml jsonschema && python3 tools/validate.py GENEALOGY.md"
-    },
-
     {
       "id": "waqf-license-draft",
       "title": "WaqfDPL-Isnad 1.0 (رُخصة وَقْف الرَّقْمِيَّة)",
       "tagline": "Digital Public License governing Islamic software released as continuous endowment (Waqf)",
       "summary": "Legal specification and charter for the Waqf Digital Public License (رُخصة وَقْف الرَّقْمِيَّة العامَّة). Formulates Islamic jurisprudence principles regarding intellectual property, public benefit, and irrevocable dedication as Waqf lillah ta'ala.",
-      "include_in_website": true,
+      "visibility": "public",
+      "published_on_jadmadi": true,
       "URL_on_jadmadi": "",
       "category": "Standards & Specs",
       "status": "active",
@@ -450,15 +425,13 @@
       "install_command": null
     },
 
-    // -----------------------------------------------------------------------
-    // WaqfTech & Islamic Tech (وقف تك)
-    // -----------------------------------------------------------------------
     {
       "id": "mahak-bench",
       "title": "Mahak (مِحَكّ)",
       "tagline": "Open community benchmark evaluating LLM Arabic fluency on authentic everyday tasks",
       "summary": "Open evaluation benchmark platform that benchmarks leading AI models on native Arabic fluency, nuanced cultural comprehension, instruction following, and dialectal subtleties across legal contracts, correspondence, and literature.",
-      "include_in_website": true,
+      "visibility": "private",
+      "published_on_jadmadi": false,
       "URL_on_jadmadi": "",
       "category": "Islamic Tech & Waqf",
       "status": "active",
@@ -494,7 +467,8 @@
       "title": "WaqfTech Markdown Editor",
       "tagline": "Lightweight Markdown editor with auto-formatting for Islamic texts and typography",
       "summary": "Web editor specifically engineered for Arabic and Islamic texts. Features automated formatting for Quranic verses (symbols and brackets ﴿ ﴾), Hadith quotation markers, classical honorific ligatures, and RTL paragraph styling.",
-      "include_in_website": true,
+      "visibility": "public",
+      "published_on_jadmadi": true,
       "URL_on_jadmadi": "",
       "category": "Islamic Tech & Waqf",
       "status": "active",
@@ -530,7 +504,8 @@
       "title": "Quran-Surah-2-Pages",
       "tagline": "Audio-driven Quranic page locator and verse segmenter",
       "summary": "Audio-synchronous mapping tool that translates Quranic recitation audio timestamps and surah positions into exact Madani Mus'haf page numbers and coordinate layouts.",
-      "include_in_website": true,
+      "visibility": "public",
+      "published_on_jadmadi": true,
       "URL_on_jadmadi": "",
       "category": "Islamic Tech & Waqf",
       "status": "active",
@@ -568,7 +543,8 @@
       "title": "Zed MiMoCode Theme",
       "tagline": "Warm dark and light theme pair for the Zed code editor",
       "summary": "Warm dark and light theme pair for Zed with signature orange accents. Officially accepted into the official Zed Extensions catalog.",
-      "include_in_website": true,
+      "visibility": "public",
+      "published_on_jadmadi": true,
       "URL_on_jadmadi": "",
       "category": "Themes & UI",
       "status": "active",
@@ -603,7 +579,8 @@
       "title": "Go-OPML",
       "tagline": "High-performance CLI tool to parse OPML and fetch RSS feeds concurrently",
       "summary": "High-performance Go CLI utility that parses OPML outline files, converts them to structured JSON, and concurrently health-checks and polls hundreds of RSS/podcast feeds.",
-      "include_in_website": true,
+      "visibility": "public",
+      "published_on_jadmadi": true,
       "URL_on_jadmadi": "",
       "category": "Developer Tools & Infrastructure",
       "status": "active",
@@ -639,7 +616,8 @@
       "title": "91 Places to Launch Your Startup & SaaS",
       "tagline": "Curated distribution tracker across 91 high-authority startup directories",
       "summary": "An interactive distribution workbench ranking 91 high-authority startup directories, product launch platforms, and communities by Domain Rating (DR 38–98). Features real-time completion tracking, one-click copy, and export.",
-      "include_in_website": true,
+      "visibility": "public",
+      "published_on_jadmadi": true,
       "URL_on_jadmadi": "/projects/91places/",
       "category": "Distribution & Growth",
       "status": "featured",
@@ -679,7 +657,8 @@
       "title": "subsy/skill-cabinet: 8x Scan Speedup & Storage Reality Census",
       "tagline": "Cut initial scan from ~7s to ~0.83s and overhauled link deduplication",
       "summary": "Major open-source performance overhaul across PRs #4–#8 in subsy/skill-cabinet. Rebuilt scanning logic to reuse memoized file metadata, classify cards as physical vs reference vs broken, and report actual disk redundancy occupied by duplicate skills.",
-      "include_in_website": false,
+      "visibility": "public",
+      "published_on_jadmadi": false,
       "URL_on_jadmadi": "",
       "category": "Open Source Contributions",
       "status": "upstream-merged",
@@ -728,7 +707,8 @@
       "title": "google-gemini/gemini-skills: Codex Plugin Installation Command",
       "tagline": "Corrected Codex plugin installation command in official documentation",
       "summary": "Upstream documentation fix in Google's official gemini-skills repository. Corrected nonexistent 'codex plugin install' command to the official 'codex plugin add PLUGIN@MARKETPLACE' syntax.",
-      "include_in_website": false,
+      "visibility": "public",
+      "published_on_jadmadi": false,
       "URL_on_jadmadi": "",
       "category": "Open Source Contributions",
       "status": "upstream-merged",
@@ -769,7 +749,8 @@
       "title": "zed-industries/extensions: MiMoCode Theme Registry Addition",
       "tagline": "Accepted into the official Zed Extensions catalog",
       "summary": "Submitted and merged mimo-code-theme into the official zed-industries/extensions registry, making the theme directly searchable and installable by all Zed users worldwide.",
-      "include_in_website": false,
+      "visibility": "public",
+      "published_on_jadmadi": false,
       "URL_on_jadmadi": "",
       "category": "Open Source Contributions",
       "status": "upstream-merged",

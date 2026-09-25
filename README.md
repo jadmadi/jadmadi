@@ -105,8 +105,6 @@ and OpenCode 2.0.16 compatibility:
   (`Zed theme`): warm dark/light theme pair for the Zed code editor with
   signature orange accents. Listed in the official
   [Zed Extensions](https://zed.dev/extensions/mimo-code-theme) catalog.
-- [homebrew-tap](https://github.com/jadmadi/homebrew-tap) (`Homebrew`):
-  official tap for installing Thermal and CLI utilities (`brew tap jadmadi/tap`).
 - [Go-OPML](https://github.com/jadmadi/Go-OPML) (`Go`):
   high-performance concurrent OPML to JSON converter and RSS processor.
 

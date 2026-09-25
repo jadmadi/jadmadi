@@ -16,7 +16,7 @@
   // =========================================================================
 
   "$schema_version": "1.2.0",
-  "last_edit": "2026-09-25T11:09:08+03:00",
+  "last_edit": "2026-09-25T11:10:44+03:00",
   "author": {
     "name": "Jad Madi",
     "handle": "@jadmadi",
@@ -61,7 +61,7 @@
       "solution": "An instant, zero-configuration CLI and terminal dashboard that scans local session logs in milliseconds, calculates unified token metrics, prices model usage, and renders interactive heatmaps and charts directly in the terminal.",
       "features": [
         "Interactive TUI with Overview, Projects drill-down, Model breakdown, Stats, and Mix views",
-        "Supports 14+ agent harnesses: Devin, OpenCode, MiMoCode, Codex, Claude Code, Antigravity, Droid, DeepSeek (DSH), Grok CLI, Muse, Nous Hermes, and ZCode",
+        "Supports 14+ agent harnesses: Devin, OpenCode, MiMoCode, Codex, Claude Code, Antigravity/Agy, command-code, codewhale, Droid, DeepSeek (DSH), Grok CLI, Muse, Nous Hermes, and ZCode",
         "Unified cross-agent token accounting with recorded vs estimated cost breakdown",
         "Aggregated period reports (--chart, daily, weekly, monthly)",
         "Zero-telemetry, offline-first design using read-only SQLite mmap"
@@ -165,7 +165,7 @@
       "year": "2026",
       "links": {
         "github": "https://github.com/jadmadi/skills",
-        "website": null,
+        "website": "https://skills.sh/jadmadi/skills",
         "docs": "https://github.com/jadmadi/skills/blob/main/README.md",
         "package": null
       },
@@ -187,7 +187,7 @@
         "cf-cpu-audit: Workers CPU time limit optimization and isolate analysis",
         "cf-d1-audit: Cloudflare D1 query pattern, index, and billing optimization"
       ],
-      "install_command": "git clone https://github.com/jadmadi/skills.git && ./scripts/link-skills.sh"
+      "install_command": "npx skills add jadmadi/skills"
     },
 
     // skill-cabinet-go
@@ -456,20 +456,22 @@
         "package": null
       },
       "tech_stack": {
-        "languages": ["TypeScript", "Astro"],
+        "languages": ["TypeScript", "Go", "Astro"],
         "frameworks": ["Cloudflare Workers", "D1", "Tailwind CSS"],
-        "architecture": "Edge-rendered ranking matrix, blind side-by-side voter engine",
+        "architecture": "Edge-rendered ranking matrix, blind side-by-side voter engine, Go CLI, and MCP server",
         "license": "Open Data / Waqf"
       },
-      "stats": "34 Models · 25 Authentic Prompts · Live Ranking Matrix",
+      "stats": "65 Models · 25 Benchmark Tasks · Web Arena, Go CLI & MCP",
       "badges": ["Arabic NLP", "LLM Benchmark", "Astro", "Cloudflare Edge"],
       "hero_image": null,
       "problem_statement": "General LLM benchmarks (MMLU, Chatbot Arena) rely heavily on translated English benchmarks that fail to evaluate authentic Arabic syntactic flow, legal terminology, and cultural nuance.",
-      "solution": "A community-annotated benchmark scoring models across authentic Arabic prompts with public Elo ranking matrices.",
+      "solution": "A community-annotated benchmark scoring models across authentic Arabic prompts with public Elo ranking matrices and native agent evaluation interfaces.",
       "features": [
-        "Blind side-by-side comparison interface for Arabic evaluators",
-        "Live public matrix ranking 34+ frontier and open models",
-        "Evaluation categories: formal correspondence, contracts, literature, and instruction following"
+        "Blind side-by-side comparison interface and public Elo ranking leaderboard",
+        "Live public matrix ranking 65 frontier and open models across 25 authentic tasks",
+        "Go CLI (mahak-bench) for headless prompt runs, recovery manifests, and batch synchronization",
+        "Model Context Protocol (MCP) server for automated agent benchmark evaluation",
+        "Evaluation domains: formal correspondence, contracts, customer support, literature, and instruction following"
       ],
       "install_command": null
     },
@@ -491,25 +493,28 @@
         "github": "https://github.com/WaqfTech/waqftech-markdown-editor",
         "website": "https://markdown.waqf.dev",
         "docs": "https://github.com/WaqfTech/waqftech-markdown-editor/blob/main/README.md",
-        "package": null
+        "package": "https://www.npmjs.com/package/@waqftech/markdown-editor"
       },
       "tech_stack": {
-        "languages": ["TypeScript"],
-        "frameworks": ["ProseMirror / CodeMirror", "Vite"],
-        "architecture": "Client-side typography transforms, zero server persistence",
-        "license": "Waqf Digital Public License"
+        "languages": ["TypeScript", "React"],
+        "frameworks": ["React", "Lucide Icons", "Vite", "Tailwind CSS"],
+        "architecture": "Client-side typography transforms, Lucide UI, and zero server persistence",
+        "license": "WaqfDPL-Isnad 1.0"
       },
-      "stats": "Zero Latency · RTL Typography · Auto Quranic Ligatures",
-      "badges": ["RTL Typography", "Markdown Editor", "Islamic Formatting"],
+      "stats": "Dual-Row Toolbar · RTL Typography · Guided Quran Search · WaqfDPL-Isnad",
+      "badges": ["RTL Typography", "Markdown Editor", "Islamic Formatting", "npm Package"],
       "hero_image": null,
       "problem_statement": "Standard markdown editors treat Arabic as plain bidirectional text, lacking native handling of Quranic punctuation, Aya numbering brackets, and classical Arabic ligature abbreviations.",
-      "solution": "An intelligent editor with text replacement rules that automatically normalizes Quranic brackets and typography on typing.",
+      "solution": "An intelligent editor with text replacement rules that automatically normalizes Quranic brackets, Hadith quotation marks, and typography on typing.",
       "features": [
-        "Automatic conversion of verse syntax to classical ornamental brackets ﴿ ... ﴾",
-        "Instant Hadith quotation normalization",
+        "Two-row toolbar: standard markdown formatting plus dedicated Islamic text insertion",
+        "Automatic conversion of verse syntax to classical ornamental brackets ﴿ ... ﴾ and Hadith quotes « ... »",
+        "Guided surah and ayah search palette with autocomplete (/quran and \\)",
+        "Semantic tag transformation for structured <aya ref=\"...\"> and <hadith grading=\"...\"> blocks",
+        "Direct insertion of Islamic honorific ligatures (ﷺ, ﷻ)",
         "Clean export to standard Markdown, HTML, and print-ready PDF"
       ],
-      "install_command": null
+      "install_command": "npm install @waqftech/markdown-editor"
     },
 
     // quran-surah-2-pages
@@ -604,9 +609,9 @@
       "year": "2025",
       "links": {
         "github": "https://github.com/jadmadi/Go-OPML",
-        "website": null,
+        "website": "https://go-opml.madi.se",
         "docs": "https://github.com/jadmadi/Go-OPML/blob/main/README.md",
-        "package": null
+        "package": "https://pkg.go.dev/github.com/jadmadi/Go-OPML"
       },
       "tech_stack": {
         "languages": ["Go"],
@@ -614,7 +619,7 @@
         "architecture": "Bounded goroutine worker pool with channel synchronization",
         "license": "GPL-3.0"
       },
-      "stats": "Concurrent RSS Scraping · OPML to JSON · Fast",
+      "stats": "Latest Release v1.1.0 · pkg.go.dev Package · GPL-3.0",
       "badges": ["Go CLI", "RSS", "OPML", "Concurrency"],
       "hero_image": null,
       "problem_statement": "Processing large OPML subscription files and verifying feed availability sequentially is extremely slow and memory intensive.",

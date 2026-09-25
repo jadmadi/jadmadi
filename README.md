@@ -16,21 +16,22 @@ eval annotators for Mahak.
 - [thermal](https://github.com/jadmadi/thermal) (`Go`, `SQLite`, `TUI`): GitHub-style
   contribution heatmap, multi-agent streak tracker, and interactive terminal
   dashboard (Charm / ntcharts) for 14+ AI coding agents (Devin, OpenCode,
-  MiMoCode, Codex, Claude Code, Antigravity, Droid, DeepSeek, Grok CLI, Muse,
-  Nous Hermes, ZCode). Includes cross-agent token and cost analytics. Install via
-  `brew install jadmadi/tap/thermal`.
+  MiMoCode, Codex, Claude Code, Antigravity/Agy, command-code, codewhale, Droid,
+  DeepSeek, Grok CLI, Muse, Nous Hermes, ZCode). Includes cross-agent token and cost
+  analytics. Install via `brew install jadmadi/tap/thermal`.
 - sila (`Go`, `SQLite`, `MCP`, unreleased): local-first knowledge engine that
   consolidates session memory, handoffs, and codebase facts across Devin,
   Claude Code, OpenCode, Codex, Antigravity, and MiMo into one queryable
   SQLite store. Ships a 27-tool Model Context Protocol (MCP) server.
 - [surge](https://github.com/jadmadi/surge) (`Go`, `CLI`): lightning-fast,
   concurrent HTTP load testing tool in Go — tail latency percentiles (p50/p90/p95/p99),
-  real-user traffic presets (baseline, spike, soak, stress), automated health verdicts,
+  real-user traffic presets (baseline, realistic, capacity, spike), automated health verdicts,
   and JSON output for CI/CD performance regression gates.
 - [skills](https://github.com/jadmadi/skills) (`Agent skills`, `Markdown`): curated
   agent skills for Claude Code, Cursor, Windsurf, Codex, Devin, and Antigravity —
   ADOO structured problem-solving, backend pre-flight check, codebase-artifact HTML
-  docs, and Cloudflare Workers CPU/D1 audits.
+  docs, and Cloudflare Workers CPU/D1 audits. Available via `npx skills add jadmadi/skills`
+  and on [skills.sh](https://skills.sh/jadmadi/skills).
 - [skill-cabinet-go](https://github.com/jadmadi/skill-cabinet-go)
   (`Go`, `UPX`): single-binary companion to
   [subsy/skill-cabinet](https://github.com/subsy/skill-cabinet). Scans agent
@@ -79,14 +80,16 @@ and OpenCode 2.0.16 compatibility:
 
 ## WaqfTech: Islamic tech (وقف تك)
 
-- mahak-bench (`Astro`, `TypeScript`): open community benchmark that evaluates
+- mahak-bench (`Astro`, `TypeScript`, `Go`): open community benchmark that evaluates
   AI models on native Arabic fluency across everyday tasks (contracts,
-  correspondence, creative writing, and instruction following).
-  [Live platform](https://mahak.waqf.dev).
+  correspondence, creative writing, customer support, and instruction following).
+  Includes web arena, Go CLI, and MCP server at [mahak.waqf.dev](https://mahak.waqf.dev).
 - [waqftech-markdown-editor](https://github.com/WaqfTech/waqftech-markdown-editor)
-  (`TypeScript`): lightweight Markdown editor with built-in auto-formatting for
-  Islamic texts (Quranic brackets, Hadith quotation marks, and classical
-  ligatures). [Live demo](https://markdown.waqf.dev).
+  (`TypeScript`, `React`): lightweight Markdown editor with built-in auto-formatting for
+  Islamic texts (Quranic brackets, Hadith quotation marks, classical ligatures, and
+  guided Quranic verse search). Published as
+  [@waqftech/markdown-editor](https://www.npmjs.com/package/@waqftech/markdown-editor).
+  [Live demo](https://markdown.waqf.dev).
 - [waqf-license-draft](https://github.com/WaqfTech/waqf-license-draft)
   (`Legal`, `Spec`): Waqf-DPL 1.0 (رُخصة وَقْف الرَّقْمِيَّة العامَّة), a digital
   public license framework governing software and content released as
@@ -95,17 +98,22 @@ and OpenCode 2.0.16 compatibility:
 ## Tooling and themes
 
 - [zed-mimoCode-theme](https://github.com/jadmadi/zed-mimoCode-theme)
-  (`Zed theme`): warm dark/light theme pair for the Zed code editor with
+  (`Zed theme`): warm dark and light theme pair for the Zed code editor with
   signature orange accents. Listed in the official
   [Zed Extensions](https://zed.dev/extensions/mimo-code-theme) catalog.
 - [Go-OPML](https://github.com/jadmadi/Go-OPML) (`Go`):
-  high-performance concurrent OPML to JSON converter and RSS processor.
+  high-performance concurrent OPML to JSON converter and RSS processor (`GPL-3.0`).
+- [91 Places to Launch](https://jadmadi.net/projects/91places/) (`Web Tool`):
+  interactive distribution workbench ranking 91 high-authority startup directories
+  and launch platforms by Domain Rating (DR 38–98) with real-time submission tracking.
 
 ## Live proof
 
-- Mahak ranking matrix is live with 34 models, 25 prompts, and 120 community
-  votes: [open the matrix](https://mahak.waqf.dev/en/matrix/).
+- Mahak ranking matrix is live with 65 models and 25 benchmark tasks across
+  everyday Arabic scenarios: [open the matrix](https://mahak.waqf.dev/en/matrix/).
 - Markdown editor demo is live: [open the demo](https://markdown.waqf.dev).
+- 91 Places to Launch distribution tracker is live:
+  [open the tracker](https://jadmadi.net/projects/91places/).
 - MimoCode-theme is listed in the official Zed catalog:
   [install page](https://zed.dev/extensions/mimo-code-theme).
 - Upstream 8x performance scan optimization merged in

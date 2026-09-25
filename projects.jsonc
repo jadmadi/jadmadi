@@ -16,7 +16,7 @@
   // =========================================================================
 
   "$schema_version": "1.2.0",
-  "last_edit": "2026-09-25T11:02:13+03:00",
+  "last_edit": "2026-09-25T11:09:08+03:00",
   "author": {
     "name": "Jad Madi",
     "handle": "@jadmadi",
@@ -44,7 +44,7 @@
       "year": "2026",
       "links": {
         "github": "https://github.com/jadmadi/thermal",
-        "website": "https://thermal.sh",
+        "website": "https://thermal.jadmadi.net",
         "docs": "https://github.com/jadmadi/thermal/blob/main/README.md",
         "package": "https://github.com/jadmadi/homebrew-tap"
       },
@@ -412,7 +412,7 @@
       "year": "2026",
       "links": {
         "github": "https://github.com/WaqfTech/waqf-license-draft",
-        "website": "https://license.waqftech.org",
+        "website": null,
         "docs": "https://github.com/WaqfTech/waqf-license-draft/blob/main/WaqfDPL-1.0.md",
         "package": null
       },

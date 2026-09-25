@@ -16,7 +16,7 @@
   // =========================================================================
 
   "$schema_version": "1.2.0",
-  "last_edit": "2026-09-25T10:36:06+03:00",
+  "last_edit": "2026-09-25T10:41:46+03:00",
   "author": {
     "name": "Jad Madi",
     "handle": "@jadmadi",
@@ -29,6 +29,7 @@
     // -----------------------------------------------------------------------
     // Featured AI Devtools, FinOps & MCP Infrastructure
     // -----------------------------------------------------------------------
+    // thermal
     {
       "id": "thermal",
       "title": "Thermal",
@@ -68,6 +69,7 @@
       "install_command": "brew install jadmadi/tap/thermal"
     },
 
+    // sila
     {
       "id": "sila",
       "title": "Sila (صِلَة)",
@@ -106,6 +108,7 @@
       "install_command": null
     },
 
+    // surge
     {
       "id": "surge",
       "title": "Surge",
@@ -147,6 +150,7 @@
       "install_command": "go install github.com/jadmadi/surge@latest"
     },
 
+    // skills
     {
       "id": "skills",
       "title": "Jad's Agent Skills",
@@ -186,6 +190,7 @@
       "install_command": "git clone https://github.com/jadmadi/skills.git && ./scripts/link-skills.sh"
     },
 
+    // skill-cabinet-go
     {
       "id": "skill-cabinet-go",
       "title": "Skill Cabinet Go",
@@ -225,6 +230,7 @@
       "install_command": "go install github.com/jadmadi/skill-cabinet-go@latest"
     },
 
+    // open-streak
     {
       "id": "open-streak",
       "title": "Open-Streak",
@@ -262,6 +268,7 @@
       "install_command": "npx open-streak"
     },
 
+    // mimo-streak
     {
       "id": "mimo-streak",
       "title": "MiMo-Streak",
@@ -302,6 +309,7 @@
     // -----------------------------------------------------------------------
     // OpenCode Plugin Ecosystem & Themes
     // -----------------------------------------------------------------------
+    // opencode-plugins
     {
       "id": "opencode-plugins",
       "title": "OpenCode Plugins & Tools",
@@ -348,6 +356,7 @@
       "install_command": null
     },
 
+    // opencode-mimocode-theme
     {
       "id": "opencode-mimocode-theme",
       "title": "OpenCode MiMoCode Theme",
@@ -388,6 +397,7 @@
     // -----------------------------------------------------------------------
     // WaqfTech & Islamic Tech (وقف تك)
     // -----------------------------------------------------------------------
+    // waqf-license-draft
     {
       "id": "waqf-license-draft",
       "title": "WaqfDPL-Isnad 1.0 (رُخصة وَقْف الرَّقْمِيَّة)",
@@ -425,6 +435,7 @@
       "install_command": null
     },
 
+    // mahak-bench
     {
       "id": "mahak-bench",
       "title": "Mahak (مِحَكّ)",
@@ -462,6 +473,7 @@
       "install_command": null
     },
 
+    // waqftech-markdown-editor
     {
       "id": "waqftech-markdown-editor",
       "title": "WaqfTech Markdown Editor",
@@ -499,6 +511,7 @@
       "install_command": null
     },
 
+    // quran-surah-2-pages
     {
       "id": "quran-surah-2-pages",
       "title": "Quran-Surah-2-Pages",
@@ -538,6 +551,7 @@
     // -----------------------------------------------------------------------
     // Themes, Tooling & Interactive Web Applications
     // -----------------------------------------------------------------------
+    // zed-mimocode-theme
     {
       "id": "zed-mimocode-theme",
       "title": "Zed MiMoCode Theme",
@@ -574,6 +588,7 @@
       "install_command": "zed: install extension 'mimo-code-theme'"
     },
 
+    // go-opml
     {
       "id": "go-opml",
       "title": "Go-OPML",
@@ -611,6 +626,7 @@
       "install_command": "go install github.com/jadmadi/Go-OPML@latest"
     },
 
+    // 91places
     {
       "id": "91places",
       "title": "91 Places to Launch Your Startup & SaaS",
@@ -652,6 +668,7 @@
     // -----------------------------------------------------------------------
     // Notable Upstream Open Source Contributions
     // -----------------------------------------------------------------------
+    // subsy-skill-cabinet-optimization
     {
       "id": "subsy-skill-cabinet-optimization",
       "title": "subsy/skill-cabinet: 8x Scan Speedup & Storage Reality Census",
@@ -702,6 +719,7 @@
       }
     },
 
+    // google-gemini-skills-codex-fix
     {
       "id": "google-gemini-skills-codex-fix",
       "title": "google-gemini/gemini-skills: Codex Plugin Installation Command",
@@ -744,6 +762,7 @@
       }
     },
 
+    // zed-mimo-theme-upstream
     {
       "id": "zed-mimo-theme-upstream",
       "title": "zed-industries/extensions: MiMoCode Theme Registry Addition",

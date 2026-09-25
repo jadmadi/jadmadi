@@ -117,18 +117,20 @@
         "languages": ["Go"],
         "frameworks": ["net/http", "pflag"],
         "architecture": "Goroutine worker pools, zero-allocation latency buckets, lock-free histogram metrics",
-        "license": "MIT"
+        "license": "AGPL-3.0"
       },
-      "stats": "Sub-millisecond tail latency · 4 Presets · Automated CI Verdicts",
-      "badges": ["Go CLI", "HTTP Benchmarking", "CI/CD Gate", "Tail Latency"],
+      "stats": "Sub-millisecond tail latency · 4 Presets · Automated CI Verdicts · AGPL-3.0",
+      "badges": ["Go CLI", "HTTP Benchmarking", "CI/CD Gate", "Tail Latency", "AGPL-3.0"],
       "hero_image": null,
       "problem_statement": "Existing load testing tools are either bloated enterprise suites or bare-bones curl loops that lack actionable tail-latency percentiles, automated health verdicts, and easily scriptable CI pipeline assertions.",
       "solution": "A single static Go binary providing accurate percentile calculations, ramp-up schedules, think-time modeling, and structured JSON output for strict pipeline thresholds.",
       "features": [
         "Calculates p50, p90, p95, and p99 tail latencies to detect cold starts and lock stalls",
-        "Built-in workload presets: baseline, spike, soak, and stress testing",
+        "Built-in workload presets: baseline, realistic, capacity, and spike testing",
+        "--fail-threshold parameter to fail CI builds when error rate exceeds threshold",
         "Automated health verdicts: Excellent, Good, Fair, Poor based on error and latency boundaries",
         "Detailed classification of network failure modes (DNS, TLS handshake, connection resets)",
+        "Supports bare domains (automatically assumes https)",
         "Zero-dependency static Go binary runnable in Docker or GitHub Actions"
       ],
       "install_command": "go install github.com/jadmadi/surge@latest"
@@ -335,7 +337,7 @@
         "languages": ["TypeScript", "Go"],
         "frameworks": ["OpenCode Plugin API V2"],
         "architecture": "CalVer 2026.9.0 release baseline, builtUnder provenance index, pre-push publish gate",
-        "license": "MIT"
+        "license": "AGPL-3.0-only"
       },
       "stats": "12 Plugins · OpenCode V2 · CalVer 2026.9.0",
       "badges": ["OpenCode V2", "TypeScript Plugins", "Agent Workflows", "CalVer"],
@@ -632,7 +634,7 @@
         "languages": ["Go"],
         "frameworks": ["encoding/xml", "net/http"],
         "architecture": "Bounded goroutine worker pool with channel synchronization",
-        "license": "MIT"
+        "license": "GPL-3.0"
       },
       "stats": "Concurrent RSS Scraping · OPML to JSON · Fast",
       "badges": ["Go CLI", "RSS", "OPML", "Concurrency"],

@@ -16,7 +16,7 @@
   // =========================================================================
 
   "$schema_version": "1.2.0",
-  "last_edit": "2026-09-25T10:41:46+03:00",
+  "last_edit": "2026-09-25T11:02:13+03:00",
   "author": {
     "name": "Jad Madi",
     "handle": "@jadmadi",
@@ -400,9 +400,9 @@
     // waqf-license-draft
     {
       "id": "waqf-license-draft",
-      "title": "WaqfDPL-Isnad 1.0 (رُخصة وَقْف الرَّقْمِيَّة)",
-      "tagline": "Digital Public License governing Islamic software released as continuous endowment (Waqf)",
-      "summary": "Legal specification and charter for the Waqf Digital Public License (رُخصة وَقْف الرَّقْمِيَّة العامَّة). Formulates Islamic jurisprudence principles regarding intellectual property, public benefit, and irrevocable dedication as Waqf lillah ta'ala.",
+      "title": "Waqf-DPL 1.0 (رُخصة وَقْف الرَّقْمِيَّة العامَّة)",
+      "tagline": "Digital Public License governing Islamic software and digital works released as continuous endowment (Waqf)",
+      "summary": "Legal specification and charter for the Waqf Digital Public License (رُخصة وَقْف الرَّقْمِيَّة العامَّة — Waqf-DPL 1.0). Establishes an Islamic jurisprudence framework for digital public licensing across 7 tiered levels (ranging from WaqfDPL-Isnad to WaqfDPL-Muqayyad).",
       "visibility": "public",
       "published_on_jadmadi": true,
       "URL_on_jadmadi": "",
@@ -413,24 +413,25 @@
       "links": {
         "github": "https://github.com/WaqfTech/waqf-license-draft",
         "website": "https://license.waqftech.org",
-        "docs": "https://github.com/WaqfTech/waqf-license-draft/blob/main/README.md",
+        "docs": "https://github.com/WaqfTech/waqf-license-draft/blob/main/WaqfDPL-1.0.md",
         "package": null
       },
       "tech_stack": {
         "languages": ["Markdown", "Legal Spec"],
         "frameworks": ["Waqf Jurisprudence"],
-        "architecture": "Dual Arabic / English legal text with Isnad provenance tracking",
-        "license": "Waqf Digital Public License"
+        "architecture": "7-tier modular digital licensing framework (Isnad, Mulzim, Khayri, Khayri-Mulzim, Mahfudh, Khayri-Mahfudh, Muqayyad)",
+        "license": "Waqf-DPL 1.0"
       },
-      "stats": "Dual Language · Sharia Compliant · Digital Waqf Charter",
-      "badges": ["Islamic Tech", "Software License", "Digital Waqf", "WaqfTech"],
+      "stats": "7 License Tiers · Islamic Jurisprudence · Digital Public License",
+      "badges": ["Legal Spec", "Waqf", "Islamic Tech", "Open Standard"],
       "hero_image": null,
-      "problem_statement": "Standard open-source licenses (MIT, Apache, GPL) do not encode the legal or spiritual concept of Waqf (inalienable, perpetual charitable endowment under Islamic law).",
-      "solution": "A comprehensive digital license that legally dedicates software code to the public good as Waqf while preventing uncharitable monopolization and preserving attribution (Isnad).",
+      "problem_statement": "Mainstream open-source and Creative Commons licenses lack native support for Islamic waqf concepts (حبس الأصل وتسبيل المنفعة), such as perpetual digital endowment, ethical bounds, data trusteeship (أمانة البيانات), and designated Nazir oversight.",
+      "solution": "Waqf-DPL 1.0 provides a legally and jurisprudentially grounded licensing system with 7 distinct tiers, allowing creators to irrevocably dedicate software or content as Waqf lillah ta'ala while specifying attribution, copyleft, non-commercial, or restricted conditions.",
       "features": [
-        "Establishes software and algorithms as intangible Waqf assets",
-        "Isnad requirement ensuring developer provenance and chain of attribution",
-        "Non-revocable, open-access distribution clause"
+        "7 distinct operational levels from permissive attribution (WaqfDPL-Isnad) to non-commercial copyleft (WaqfDPL-Khayri-Mulzim)",
+        "Formalization of key Islamic roles: Waqif (original creator), Muntafi' (beneficiary), and Nazir (designated guardian/maintainer)",
+        "Digital asset substitution and compensation rules (الاستبدال والتعويض الفني)",
+        "Strict beneficiary privacy and data integrity covenants (أمانة البيانات)"
       ],
       "install_command": null
     },

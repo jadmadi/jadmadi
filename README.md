@@ -88,9 +88,9 @@ and OpenCode 2.0.16 compatibility:
   Islamic texts (Quranic brackets, Hadith quotation marks, and classical
   ligatures). [Live demo](https://markdown.waqf.dev).
 - [waqf-license-draft](https://github.com/WaqfTech/waqf-license-draft)
-  (`Legal`, `Spec`): WaqfDPL-Isnad 1.0, a digital public license
-  (رُخصة وَقْف الرَّقْمِيَّة) governing Islamic-content software released as
-  وقف لله تعالى.
+  (`Legal`, `Spec`): Waqf-DPL 1.0 (رُخصة وَقْف الرَّقْمِيَّة العامَّة), a digital
+  public license framework governing software and content released as
+  continuous endowment (وقف لله تعالى) across 7 tiered levels.
 
 ## Tooling and themes
 

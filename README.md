@@ -13,20 +13,24 @@ eval annotators for Mahak.
 
 ## Featured AI devtools and MCP infrastructure
 
-- [thermal](https://github.com/jadmadi/thermal) (`Go`, `SQLite`): GitHub-style
-  contribution heatmap and terminal activity tracker for AI coding agents
-  (Devin, OpenCode, MiMoCode, Codex, codewhale, command-code, Antigravity).
-  Leaderboard mode ranks installed tools by tokens, cost, and streaks.
+- [thermal](https://github.com/jadmadi/thermal) (`Go`, `SQLite`, `TUI`): GitHub-style
+  contribution heatmap, multi-agent streak tracker, and interactive terminal
+  dashboard (Charm / ntcharts) for 14+ AI coding agents (Devin, OpenCode,
+  MiMoCode, Codex, Claude Code, Antigravity, Droid, DeepSeek, Grok CLI, Muse,
+  Nous Hermes, ZCode). Includes cross-agent token and cost analytics. Install via
+  `brew install jadmadi/tap/thermal`.
 - sila (`Go`, `SQLite`, `MCP`, unreleased): local-first knowledge engine that
   consolidates session memory, handoffs, and codebase facts across Devin,
   Claude Code, OpenCode, Codex, Antigravity, and MiMo into one queryable
   SQLite store. Ships a 27-tool Model Context Protocol (MCP) server.
-- [open-streak](https://github.com/jadmadi/open-streak) (`TypeScript`, `CLI`):
-  GitHub-style terminal activity heatmap and streak tracker for your OpenCode
-  usage data.
-- [mimo-streak](https://github.com/jadmadi/mimo-streak) (`TypeScript`, `CLI`):
-  GitHub-style terminal activity heatmap and streak tracker for your MiMoCode
-  usage data.
+- [surge](https://github.com/jadmadi/surge) (`Go`, `CLI`): lightning-fast,
+  concurrent HTTP load testing tool in Go — tail latency percentiles (p50/p90/p95/p99),
+  real-user traffic presets (baseline, spike, soak, stress), automated health verdicts,
+  and JSON output for CI/CD performance regression gates.
+- [skills](https://github.com/jadmadi/skills) (`Agent skills`, `Markdown`): curated
+  agent skills for Claude Code, Cursor, Windsurf, Codex, Devin, and Antigravity —
+  ADOO structured problem-solving, backend pre-flight check, codebase-artifact HTML
+  docs, and Cloudflare Workers CPU/D1 audits.
 - [skill-cabinet-go](https://github.com/jadmadi/skill-cabinet-go)
   (`Go`, `UPX`): single-binary companion to
   [subsy/skill-cabinet](https://github.com/subsy/skill-cabinet). Scans agent
@@ -34,15 +38,51 @@ eval annotators for Mahak.
   desk, and provides a scriptable CLI (`ls`, `show`, `audit`, `delete`,
   `dedupe`, `snapshot`/`diff`). Byte-identical parity with Node, 3.5 MB
   UPX-packed, self-updating.
+- [open-streak](https://github.com/jadmadi/open-streak) (`TypeScript`, `CLI`):
+  GitHub-style terminal activity heatmap and streak tracker for OpenCode.
+- [mimo-streak](https://github.com/jadmadi/mimo-streak) (`TypeScript`, `CLI`):
+  terminal activity heatmap, model breakdown, and cost tracking for MiMoCode.
 
-## OpenCode plugins
+## OpenCode plugins and themes
 
-[opencode-sila-prime](https://github.com/jadmadi/opencode-sila-prime) primes
-each OpenCode session from the Sila knowledge store. The full fleet plus
-conventions lives in the
-[opencode-plugins](https://github.com/jadmadi/opencode-plugins) map: distill,
-max-mode, skip-permissions, context-limit, loop, workflows, goal, memory,
-task-tool, compose-next, and model-switcher.
+The [opencode-plugins](https://github.com/jadmadi/opencode-plugins) fleet
+standardizes plugins on CalVer (`v2026.9.0`), `builtUnder` provenance tracking,
+and OpenCode 2.0.16 compatibility:
+
+- [opencode-sila-prime](https://github.com/jadmadi/opencode-sila-prime): primes
+  each session from the Sila knowledge store.
+- [opencode-compose-next](https://github.com/jadmadi/opencode-compose-next):
+  structured compose-next workflow (grill, spec, workspace, implement, verify, review, finalize).
+- [opencode-model-switcher](https://github.com/jadmadi/opencode-model-switcher):
+  slash commands to switch model providers and variants mid-session.
+- Core fleet: [workflows](https://github.com/jadmadi/opencode-workflows),
+  [task-tool](https://github.com/jadmadi/opencode-task-tool),
+  [skip-permissions](https://github.com/jadmadi/opencode-skip-permissions),
+  [memory](https://github.com/jadmadi/opencode-memory),
+  [max-mode](https://github.com/jadmadi/opencode-max-mode),
+  [loop](https://github.com/jadmadi/opencode-loop),
+  [goal](https://github.com/jadmadi/opencode-goal),
+  [distill](https://github.com/jadmadi/opencode-distill), and
+  [context-limit](https://github.com/jadmadi/opencode-context-limit).
+- [opencode-MiMoCode-Theme](https://github.com/jadmadi/opencode-MiMoCode-Theme):
+  warm dark/light theme pair with signature orange accents.
+
+## Specifications and conventions
+
+- [GENEALOGY.md](https://github.com/jadmadi/GENEALOGY.md) (`Spec`, `Python`):
+  human- and machine-readable specification and JSON schema for documenting
+  feature-level provenance, implementation lineage, and origin derivation in
+  open-source repositories.
+
+## Open source contributions
+
+- [subsy/skill-cabinet](https://github.com/subsy/skill-cabinet) (PRs [#4](https://github.com/subsy/skill-cabinet/pull/4)–[#8](https://github.com/subsy/skill-cabinet/pull/8), merged):
+  core performance overhaul cutting initial scan time from ~7s to ~0.83s (8x speedup)
+  with byte-identical output, storage reality link census, and disk redundancy reporting.
+- [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) (PR [#78](https://github.com/google-gemini/gemini-skills/pull/78), merged):
+  fixed Codex plugin installation command syntax in official documentation.
+- [zed-industries/extensions](https://github.com/zed-industries/extensions) (PR [#7409](https://github.com/zed-industries/extensions/pull/7409), merged):
+  upstreamed `mimo-code-theme` to the official Zed extension registry.
 
 ## WaqfTech: Islamic tech (وقف تك)
 
@@ -63,25 +103,24 @@ task-tool, compose-next, and model-switcher.
 
 - [zed-mimoCode-theme](https://github.com/jadmadi/zed-mimoCode-theme)
   (`Zed theme`): warm dark/light theme pair for the Zed code editor with
-  signature orange accents. Accepted into the official
-  [Zed Extensions](https://zed.dev/extensions/mimo-code-theme) repository.
-- [skill-cabinet](https://github.com/subsy/skill-cabinet) (`CLI`, upstream):
-  local catalog for agent skills installed on your machine
-  (`npx skill-cabinet`). Scans `.agents`, `.claude`, `.codex`, `.cursor` and
-  manages skill folders on disk. The Go companion above wraps it.
-- [committer](https://github.com/jadmadi/committer) (`Go`, `CLI`): keeps every
-  git repo under a path committed and pushed. Scans for dirty repos, commits
-  them, pushes the unpushed ones.
-- [bareed.dev](https://github.com/jadmadi/bareed.dev) (`Cloudflare Workers`):
-  email sending platform with a Resend-compatible API on Workers.
+  signature orange accents. Listed in the official
+  [Zed Extensions](https://zed.dev/extensions/mimo-code-theme) catalog.
+- [homebrew-tap](https://github.com/jadmadi/homebrew-tap) (`Homebrew`):
+  official tap for installing Thermal and CLI utilities (`brew tap jadmadi/tap`).
+- [Go-OPML](https://github.com/jadmadi/Go-OPML) (`Go`):
+  high-performance concurrent OPML to JSON converter and RSS processor.
 
 ## Live proof
 
 - Mahak ranking matrix is live with 34 models, 25 prompts, and 120 community
   votes: [open the matrix](https://mahak.waqf.dev/en/matrix/).
 - Markdown editor demo is live: [open the demo](https://markdown.waqf.dev).
-- MimoCode-theme v0.0.1 is listed in the official Zed catalog:
+- MimoCode-theme is listed in the official Zed catalog:
   [install page](https://zed.dev/extensions/mimo-code-theme).
+- Upstream 8x performance scan optimization merged in
+  [subsy/skill-cabinet](https://github.com/subsy/skill-cabinet).
+- Documentation fix merged in Google's official
+  [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills).
 
 ## Connect
 

@@ -1,8 +1,8 @@
 # Jad Madi - Founder & toolsmith
 
 Salam there 👋 I'm Jad. I build tools for Arabic AI fluency benchmarking
-([Mahak مِحَكّ](https://mahak.waqf.dev)) and multi-agent memory (Sila صِلَة,
-unreleased).
+([Mahak مِحَكّ](https://mahak.waqf.dev)) and multi-agent governance & memory
+([Sila صِلَة](https://jadmadi.net/contact/), private preview).
 
 I work in Go, TypeScript, and SQLite: local-first, fast, and read-only by
 default. Find me at [jadmadi.net](https://jadmadi.net) and
@@ -19,10 +19,25 @@ eval annotators for Mahak.
   MiMoCode, Codex, Claude Code, Antigravity/Agy, command-code, codewhale, Droid,
   DeepSeek, Grok CLI, Muse, Nous Hermes, ZCode). Includes cross-agent token and cost
   analytics. Install via `curl -fsSL https://jadmadi.net/thermal/install.sh | sh`.
-- sila (`Go`, `SQLite`, `MCP`, unreleased): local-first multi-agent continuity
-  and governance substrate. Consolidates session memory across 10+ AI CLI tools
-  into a pure-Go SQLite store, compiles rulebooks, orchestrates pre-commit
-  discipline gates, governs project skills, and ships a 56-tool MCP server.
+- [sila](https://jadmadi.net/contact/) (`Go`, `SQLite`, `MCP`, private preview): local-first
+  continuity, alignment, and governance substrate for autonomous AI coding agents:
+  - **56-Tool MCP Server**: equips agents across Claude Code, Cursor, Windsurf, OpenCode,
+    Codex, and Antigravity with unified cross-harness memory, goal leasing, and runtime orchestration.
+  - **Multi-Harness Ingestion**: non-destructive, read-only loaders (`mode=ro`) that
+    ingest session transcripts across 10+ AI CLI tools in milliseconds into pure-Go SQLite
+    (`modernc.org/sqlite`, FTS5) with zero telemetry.
+  - **Project Skill Governor**: defeats the silent 50-skill cutoff and prompt truncation defects,
+    diagnoses LCS visual collisions, and dynamically serves skills on demand via MCP.
+  - **Roadmap Goals & Stage-Gates**: coordinates epistemic goal leasing, focus binding,
+    multi-agent proposal comparison, and automated preflight verification (`sila goals`, `sila report`).
+  - **Pre-Commit Discipline Gates (`sila gate`)**: local verification hooks enforcing test passes,
+    formatting, changelog updates, and architectural scar-tissue scanning before commits.
+  - **Deterministic Rule Compiler**: compiles single-source hub-and-spoke `AGENTS.md` rules
+    into harness-native instructions (`CLAUDE.md`, `.cursorrules`, system prompts) and maps repository topologies.
+  - **Mission Control Cockpit**: live 9-box interactive TUI cockpit (`sila watch`), telemetry
+    snapshots (`sila stats`), morning standup briefings, and cross-session distillation.
+  - **Data Sovereignty Covenant (`sila doctor --covenant`)**: guaranteed 100% local custody,
+    open relational FTS5 export, and pre-egress secret scrubbing.
 - [surge](https://github.com/jadmadi/surge) (`Go`, `CLI`): lightning-fast,
   concurrent HTTP load testing tool in Go — tail latency percentiles (p50/p90/p95/p99),
   real-user traffic presets (baseline, realistic, capacity, spike), automated health verdicts,

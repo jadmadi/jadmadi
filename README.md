@@ -21,13 +21,15 @@ eval annotators for Mahak.
   analytics. Install via `curl -fsSL https://jadmadi.net/thermal/install.sh | sh`.
 - [sila](https://jadmadi.net/contact/) (`Go`, `SQLite`, `MCP`, private preview): local-first
   continuity, alignment, and governance substrate for autonomous AI coding agents:
-  - **56-Tool MCP Server**: equips agents across Claude Code, Cursor, Windsurf, OpenCode,
+  - **58-Tool MCP Server**: equips agents across Claude Code, Cursor, Windsurf, OpenCode,
     Codex, and Antigravity with unified cross-harness memory, goal leasing, and runtime orchestration.
   - **Multi-Harness Ingestion**: non-destructive, read-only loaders (`mode=ro`) that
     ingest session transcripts across 10+ AI CLI tools in milliseconds into pure-Go SQLite
     (`modernc.org/sqlite`, FTS5) with zero telemetry.
   - **Project Skill Governor**: defeats the silent 50-skill cutoff and prompt truncation defects,
     diagnoses LCS visual collisions, and dynamically serves skills on demand via MCP.
+  - **Universal Multi-Toolchain Clean (`sila clean`)**: safe disk hygiene and bloat reclamation across
+    9 developer ecosystems (Go, Rust/Cargo, pnpm, aube, npm, uv/pip, bun, zig, mise).
   - **Roadmap Goals & Stage-Gates**: coordinates epistemic goal leasing, focus binding,
     multi-agent proposal comparison, and automated preflight verification (`sila goals`, `sila report`).
   - **Pre-Commit Discipline Gates (`sila gate`)**: local verification hooks enforcing test passes,
@@ -38,6 +40,7 @@ eval annotators for Mahak.
     snapshots (`sila stats`), morning standup briefings, and cross-session distillation.
   - **Data Sovereignty Covenant (`sila doctor --covenant`)**: guaranteed 100% local custody,
     open relational FTS5 export, and pre-egress secret scrubbing.
+  - Install via `curl -fsSL https://sila.jadmadi.net/sila/install.sh | sh` (Linux & macOS) or `irm https://sila.jadmadi.net/sila/install.ps1 | iex` (Windows).
 - [surge](https://github.com/jadmadi/surge) (`Go`, `CLI`): lightning-fast,
   concurrent HTTP load testing tool in Go — tail latency percentiles (p50/p90/p95/p99),
   real-user traffic presets (baseline, realistic, capacity, spike), automated health verdicts,

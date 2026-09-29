@@ -16,7 +16,7 @@
   // =========================================================================
 
   "$schema_version": "1.2.0",
-  "last_edit": "2026-09-29T07:34:00+03:00",
+  "last_edit": "2026-09-29T11:18:00+03:00",
   "author": {
     "name": "Jad Madi",
     "handle": "@jadmadi",
@@ -91,11 +91,11 @@
       "tech_stack": {
         "languages": ["Go", "SQLite"],
         "frameworks": ["Model Context Protocol (MCP)", "modernc.org/sqlite", "FTS5"],
-        "architecture": "Single static binary (CGO_ENABLED=0), 10+ read-only session loaders (mode=ro), atomic harness adapters with advisory flock, and edge Cloudflare D1 mailbox",
+        "architecture": "Single static binary (CGO_ENABLED=0) cross-compiled for 6 platforms (Linux, macOS, Windows on AMD64 & ARM64), 10+ read-only session loaders (mode=ro), atomic harness adapters with advisory flock, Cloudflare R2 distribution, and edge Cloudflare D1 mailbox",
         "license": "MIT (Core Engine) / Proprietary (Research & Edge Extensions)"
       },
-      "stats": "58 MCP Tools · 10+ AI Harnesses · Pure-Go SQLite · Universal Clean",
-      "badges": ["Go Core", "58 MCP Tools", "Session Continuity", "Multi-Agent Governance", "Skill Governor", "Universal Clean", "Data Sovereignty"],
+      "stats": "58 MCP Tools · 10+ AI Harnesses · Pure-Go SQLite · 6 Target Platforms · Universal Clean",
+      "badges": ["Go Core", "58 MCP Tools", "Session Continuity", "Multi-Agent Governance", "Skill Governor", "Universal Clean", "Cross-Platform", "Data Sovereignty"],
       "hero_image": null,
       "problem_statement": "Autonomous coding agents operate in ephemeral, amnesiac silos: architectural decisions, debugging lessons, and institutional directives evaporate between sessions or when switching harnesses (Claude Code, OpenCode, Codex, Antigravity, Devin). Furthermore, uncontrolled global skill bloat injects tens of thousands of redundant tokens into agent prompts, triggering silent harness truncation and semantic confusion.",
       "solution": "A local-first, zero-telemetry continuity engine and governance substrate that ingests multi-harness transcripts in milliseconds, compiles canonical rulebooks, coordinates epistemic roadmap goals and pre-commit discipline gates, enforces project-scoped skill governance with visual diff collision detection, reclaims developer disk space with a universal multi-toolchain cleaner, and equips agents with 58 native MCP tools.",
@@ -104,13 +104,18 @@
         "Multi-harness session ingestion: non-destructive, read-only loaders (mode=ro) for 10+ AI CLI tools and git",
         "Project Skill Governor: evidence-based catalog reduction, silent 50-cutoff truncation defect prevention, visual LCS diff collision diagnostics, and on-demand MCP skill retrieval",
         "Universal Multi-Toolchain Clean Engine (sila clean): safe disk hygiene and bloat reclamation across 9 developer ecosystems (Go, Rust/Cargo, pnpm, aube, npm, uv/pip, bun, zig, mise) with path traversal guards and MCP cache pruning",
+        "Zero-repo cross-platform binary distribution: standalone binaries for Linux, macOS, and Windows (AMD64 & ARM64) with SHA-256 integrity verification served via Cloudflare R2 (https://sila.jadmadi.net/sila/)",
         "Epistemic roadmap goals and stage-gates: goal leasing, focus binding, multi-agent proposal comparison, and automated preflight verification",
         "Local pre-commit discipline gates (sila gate): enforcing test passes, format validation, changelog updates, and architectural scar-tissue scanning",
         "Deterministic rule compiler: compiles hub-and-spoke AGENTS.md rules into harness-native instructions and maps repository topologies",
         "Multi-agent mission control: live 9-box interactive TUI cockpit (sila watch), telemetry snapshots (sila stats), morning standup briefings, and session distillation",
         "Digital Data Sovereignty Covenant (sila doctor --covenant): guaranteed 100% local custody, mode=ro read-only ingestion, open relational FTS5 export, and pre-egress secret scrubbing"
       ],
-      "install_command": "curl -fsSL https://sila.jadmadi.net/sila/install.sh | sh"
+      "install_command": "curl -fsSL https://sila.jadmadi.net/sila/install.sh | sh",
+      "install_commands": {
+        "linux_macos": "curl -fsSL https://sila.jadmadi.net/sila/install.sh | sh",
+        "windows": "irm https://sila.jadmadi.net/sila/install.ps1 | iex"
+      }
     },
 
     // surge

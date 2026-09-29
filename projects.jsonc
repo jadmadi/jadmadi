@@ -110,7 +110,7 @@
         "Multi-agent mission control: live 9-box interactive TUI cockpit (sila watch), telemetry snapshots (sila stats), morning standup briefings, and session distillation",
         "Digital Data Sovereignty Covenant (sila doctor --covenant): guaranteed 100% local custody, mode=ro read-only ingestion, open relational FTS5 export, and pre-egress secret scrubbing"
       ],
-      "install_command": "curl -fsSL https://sila.jadmadi.net/install.sh | sh"
+      "install_command": "curl -fsSL https://sila.jadmadi.net/sila/install.sh | sh"
     },
 
     // surge

@@ -16,7 +16,7 @@
   // =========================================================================
 
   "$schema_version": "1.2.0",
-  "last_edit": "2026-09-25T11:10:44+03:00",
+  "last_edit": "2026-09-29T07:34:00+03:00",
   "author": {
     "name": "Jad Madi",
     "handle": "@jadmadi",
@@ -73,14 +73,14 @@
     {
       "id": "sila",
       "title": "Sila (صِلَة)",
-      "tagline": "Unified multi-agent cross-harness session memory engine and MCP server",
-      "summary": "Local-first knowledge engine that consolidates session memory, handoffs, and codebase facts across Devin, Claude Code, OpenCode, Codex, Antigravity, and MiMo into one queryable SQLite store. Exposes a 27-tool Model Context Protocol (MCP) server.",
+      "tagline": "Autonomous multi-agent alignment, governance, and session continuity substrate",
+      "summary": "Local-first continuity and governance substrate for autonomous AI coding agents. Consolidates multi-harness session memory across 10+ AI CLI tools into a queryable pure-Go SQLite store, compiles rulebooks, orchestrates pre-commit discipline gates, governs project skill exposure, and exposes a comprehensive 56-tool Model Context Protocol (MCP) server.",
       "visibility": "private",
       "published_on_jadmadi": true,
       "URL_on_jadmadi": "/contact/",
-      "category": "AI Agents & Memory",
+      "category": "AI Agents & Governance",
       "status": "in-progress",
-      "status_label": "Work in Progress / Private Beta",
+      "status_label": "Active Development / Private Preview",
       "year": "2026",
       "links": {
         "github": null,
@@ -90,20 +90,24 @@
       },
       "tech_stack": {
         "languages": ["Go", "SQLite"],
-        "frameworks": ["Model Context Protocol (MCP) Go SDK", "sqlite3"],
-        "architecture": "Local-first SQLite store, multi-agent bridge, background reconciliation daemon",
-        "license": "Proprietary / Planned Open Core"
+        "frameworks": ["Model Context Protocol (MCP)", "modernc.org/sqlite", "FTS5"],
+        "architecture": "Single static binary (CGO_ENABLED=0), 10+ read-only session loaders (mode=ro), atomic harness adapters with advisory flock, and edge Cloudflare D1 mailbox",
+        "license": "MIT (Core Engine) / Proprietary (Research & Edge Extensions)"
       },
-      "stats": "27 MCP Tools · 6+ Harnesses · Local SQLite",
-      "badges": ["Go Core", "MCP Server", "Session Continuity", "Multi-Agent"],
+      "stats": "56 MCP Tools · 10+ AI Harnesses · Pure-Go SQLite · Zero Telemetry",
+      "badges": ["Go Core", "56 MCP Tools", "Session Continuity", "Multi-Agent Governance", "Skill Governor", "Data Sovereignty"],
       "hero_image": null,
-      "problem_statement": "Coding agents operate in isolated ephemeral silos; context, decisions, lessons, and handoffs are lost whenever an agent session closes or when switching from one tool (e.g. Claude Code) to another (e.g. OpenCode or Antigravity).",
-      "solution": "A centralized, local-first knowledge engine that ingests and standardizes session handoffs, lessons, directives, and verified facts across diverse harnesses, making cross-session memory queryable via MCP tools.",
+      "problem_statement": "Autonomous coding agents operate in ephemeral, amnesiac silos: architectural decisions, debugging lessons, and institutional directives evaporate between sessions or when switching harnesses (Claude Code, OpenCode, Codex, Antigravity, Devin). Furthermore, uncontrolled global skill bloat injects tens of thousands of redundant tokens into agent prompts, triggering silent harness truncation and semantic confusion.",
+      "solution": "A local-first, zero-telemetry continuity engine and governance substrate that ingests multi-harness transcripts in milliseconds, compiles canonical rulebooks, coordinates epistemic roadmap goals and pre-commit discipline gates, enforces project-scoped skill governance with visual diff collision detection, and equips agents with 56 native MCP tools.",
       "features": [
-        "27-tool Model Context Protocol (MCP) server for Claude, Cursor, Windsurf, OpenCode, and Antigravity",
-        "Unified knowledge store tracking claims, directives, and architectural scar tissue",
-        "Deterministic handoff contract between sequential agent runs",
-        "Local pre-commit discipline gates verifying tests, formatting, and project memory"
+        "56-tool Model Context Protocol (MCP) server equipping agents across Claude, Cursor, Windsurf, OpenCode, and Antigravity with unified memory and orchestration",
+        "Multi-harness session ingestion: non-destructive, read-only loaders (mode=ro) for 10+ AI CLI tools and git",
+        "Project Skill Governor: evidence-based catalog reduction, silent 50-cutoff truncation defect prevention, visual LCS diff collision diagnostics, and on-demand MCP skill retrieval",
+        "Epistemic roadmap goals and stage-gates: goal leasing, focus binding, multi-agent proposal comparison, and automated preflight verification",
+        "Local pre-commit discipline gates (sila gate): enforcing test passes, format validation, changelog updates, and architectural scar-tissue scanning",
+        "Deterministic rule compiler: compiles hub-and-spoke AGENTS.md rules into harness-native instructions and maps repository topologies",
+        "Multi-agent mission control: live 9-box interactive TUI cockpit (sila watch), telemetry snapshots (sila stats), morning standup briefings, and session distillation",
+        "Digital Data Sovereignty Covenant (sila doctor --covenant): guaranteed 100% local custody, mode=ro read-only ingestion, open relational FTS5 export, and pre-egress secret scrubbing"
       ],
       "install_command": null
     },

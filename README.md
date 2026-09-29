@@ -19,10 +19,10 @@ eval annotators for Mahak.
   MiMoCode, Codex, Claude Code, Antigravity/Agy, command-code, codewhale, Droid,
   DeepSeek, Grok CLI, Muse, Nous Hermes, ZCode). Includes cross-agent token and cost
   analytics. Install via `curl -fsSL https://jadmadi.net/thermal/install.sh | sh`.
-- sila (`Go`, `SQLite`, `MCP`, unreleased): local-first knowledge engine that
-  consolidates session memory, handoffs, and codebase facts across Devin,
-  Claude Code, OpenCode, Codex, Antigravity, and MiMo into one queryable
-  SQLite store. Ships a 27-tool Model Context Protocol (MCP) server.
+- sila (`Go`, `SQLite`, `MCP`, unreleased): local-first multi-agent continuity
+  and governance substrate. Consolidates session memory across 10+ AI CLI tools
+  into a pure-Go SQLite store, compiles rulebooks, orchestrates pre-commit
+  discipline gates, governs project skills, and ships a 56-tool MCP server.
 - [surge](https://github.com/jadmadi/surge) (`Go`, `CLI`): lightning-fast,
   concurrent HTTP load testing tool in Go — tail latency percentiles (p50/p90/p95/p99),
   real-user traffic presets (baseline, realistic, capacity, spike), automated health verdicts,

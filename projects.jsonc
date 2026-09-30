@@ -37,14 +37,14 @@
       "summary": "Local-first GitHub-style contribution heatmap, interactive 9-box FinOps TUI dashboard, workload replay simulator, and verifiable work receipt engine for 14+ AI coding agents. Reads the local telemetry and session transcripts agents already wrote on disk, with zero cloud dependency and zero tracking.",
       "visibility": "public",
       "published_on_jadmadi": true,
-      "URL_on_jadmadi": "/projects/thermal/",
+      "URL_on_jadmadi": "/project/thermal",
       "category": "Developer Tools & FinOps",
       "status": "featured",
       "status_label": "Featured Project",
       "year": "2026",
       "links": {
         "github": "https://github.com/jadmadi/thermal",
-        "website": "https://thermal.jadmadi.net",
+        "website": "https://jadmadi.net/project/thermal",
         "docs": "https://github.com/jadmadi/thermal/blob/main/README.md",
         "package": null
       },

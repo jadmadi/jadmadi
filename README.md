@@ -19,6 +19,7 @@ eval annotators for Mahak.
   Antigravity/Agy, command-code, codewhale, Droid, DeepSeek, Grok CLI, Muse, Nous Hermes, ZCode).
   Includes cross-agent disjoint token accounting, token yield, reasoning effort telemetry, and embedded
   local web dashboard. Install via `curl -fsSL https://jadmadi.net/thermal/install.sh | sh`.
+  Essay: [My MCP Stack: How I Run My Own Agent Tools](https://jadmadi.net/posts/my-mcp-stack/).
 - [sila](https://jadmadi.net/contact/) (`Go`, `SQLite`, `MCP`, private preview): local-first
   continuity, alignment, and governance substrate for autonomous AI coding agents:
   - **58-Tool MCP Server**: equips agents across Claude Code, Cursor, Windsurf, OpenCode,
@@ -127,6 +128,8 @@ and OpenCode 2.0.16 compatibility:
 
 ## Live proof
 
+- Local-first agent stack essay is live:
+  [My MCP Stack: How I Run My Own Agent Tools](https://jadmadi.net/posts/my-mcp-stack/).
 - Mahak ranking matrix is live with 65 models and 25 benchmark tasks across
   everyday Arabic scenarios: [open the matrix](https://mahak.waqf.dev/en/matrix/).
 - Markdown editor demo is live: [open the demo](https://markdown.waqf.dev).

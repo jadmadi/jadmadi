@@ -13,12 +13,12 @@ eval annotators for Mahak.
 
 ## Featured AI devtools and MCP infrastructure
 
-- [thermal](https://github.com/jadmadi/thermal) (`Go`, `SQLite`, `TUI`): GitHub-style
-  contribution heatmap, multi-agent streak tracker, and interactive terminal
-  dashboard (Charm / ntcharts) for 14+ AI coding agents (Devin, OpenCode,
-  MiMoCode, Codex, Claude Code, Antigravity/Agy, command-code, codewhale, Droid,
-  DeepSeek, Grok CLI, Muse, Nous Hermes, ZCode). Includes cross-agent token and cost
-  analytics. Install via `curl -fsSL https://jadmadi.net/thermal/install.sh | sh`.
+- [thermal](https://github.com/jadmadi/thermal) (`Go`, `SQLite`, `TUI`, `Web`): GitHub-style
+  contribution heatmap, multi-agent streak tracker, 9-box FinOps dashboard, workload replay simulator,
+  and verifiable work receipts for 14+ AI coding agents (Devin, OpenCode, MiMoCode, Codex, Claude Code,
+  Antigravity/Agy, command-code, codewhale, Droid, DeepSeek, Grok CLI, Muse, Nous Hermes, ZCode).
+  Includes cross-agent disjoint token accounting, token yield, reasoning effort telemetry, and embedded
+  local web dashboard. Install via `curl -fsSL https://jadmadi.net/thermal/install.sh | sh`.
 - [sila](https://jadmadi.net/contact/) (`Go`, `SQLite`, `MCP`, private preview): local-first
   continuity, alignment, and governance substrate for autonomous AI coding agents:
   - **58-Tool MCP Server**: equips agents across Claude Code, Cursor, Windsurf, OpenCode,

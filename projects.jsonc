@@ -16,7 +16,7 @@
   // =========================================================================
 
   "$schema_version": "1.2.0",
-  "last_edit": "2026-09-29T11:18:00+03:00",
+  "last_edit": "2026-09-30T05:52:00+03:00",
   "author": {
     "name": "Jad Madi",
     "handle": "@jadmadi",
@@ -33,8 +33,8 @@
     {
       "id": "thermal",
       "title": "Thermal",
-      "tagline": "Multi-agent terminal activity heatmap, streak tracker, and token FinOps dashboard",
-      "summary": "Local-first GitHub-style contribution heatmap and interactive TUI dashboard for 14+ AI coding agents. Reads the local telemetry and session transcripts agents already wrote on disk, with zero cloud dependency and zero tracking.",
+      "tagline": "Multi-agent terminal heatmap, token FinOps, workload replay simulator, and verifiable work receipt engine",
+      "summary": "Local-first GitHub-style contribution heatmap, interactive 9-box FinOps TUI dashboard, workload replay simulator, and verifiable work receipt engine for 14+ AI coding agents. Reads the local telemetry and session transcripts agents already wrote on disk, with zero cloud dependency and zero tracking.",
       "visibility": "public",
       "published_on_jadmadi": true,
       "URL_on_jadmadi": "/projects/thermal/",
@@ -51,20 +51,27 @@
       "tech_stack": {
         "languages": ["Go", "SQLite"],
         "frameworks": ["Bubble Tea (Charm)", "Lip Gloss", "ntcharts v2"],
-        "architecture": "Single static binary, read-only SQLite mmap, concurrent worker pools",
+        "architecture": "Single static binary, read-only SQLite mmap, concurrent worker pools, sub-10ms delta cache, embedded localhost SSE web server",
         "license": "Dual: AGPL-3.0 (Community) / Commercial (Enterprise)"
       },
-      "stats": "14 AI Tools · CLI & TUI · AGPL-3.0 / Commercial",
-      "badges": ["Go CLI / TUI", "14 AI Coding Tools", "Token FinOps", "Zero Config"],
+      "stats": "14+ AI Tools · FinOps, Replay, Yield & Receipts · CLI, TUI & Embedded Web · AGPL-3.0 / Commercial",
+      "badges": ["Go CLI / TUI", "14+ AI Coding Tools", "Token FinOps", "Workload Replay", "Verifiable Receipts", "SLSA Level 3", "Zero Telemetry"],
       "hero_image": "/media/thermal/thermal-gopher.webp",
       "problem_statement": "Developers using multiple AI coding agents (Devin, OpenCode, Codex, Claude Code, Grok, etc.) lack unified visibility into token expenditure, cost estimates, and daily coding activity across tools.",
       "solution": "An instant, zero-configuration CLI and terminal dashboard that scans local session logs in milliseconds, calculates unified token metrics, prices model usage, and renders interactive heatmaps and charts directly in the terminal.",
       "features": [
-        "Interactive TUI with Overview, Projects drill-down, Model breakdown, Stats, and Mix views",
+        "Interactive Bubble Tea TUI with Overview, Projects drill-down, Model breakdown, 9-box FinOps grid (thermal stats --dense), and Mix views",
         "Supports 14+ agent harnesses: Devin, OpenCode, MiMoCode, Codex, Claude Code, Antigravity/Agy, command-code, codewhale, Droid, DeepSeek (DSH), Grok CLI, Muse, Nous Hermes, and ZCode",
-        "Unified cross-agent token accounting with recorded vs estimated cost breakdown",
-        "Aggregated period reports (--chart, daily, weekly, monthly)",
-        "Zero-telemetry, offline-first design using read-only SQLite mmap"
+        "Unified cross-agent disjoint token accounting (input, output, reasoning, cache read/write) with recorded vs estimated cost breakdown via models.dev",
+        "Workload Replay (thermal replay): historical workload capacity simulation against subscription ceilings (ChatGPT Plus/Pro with 5h burst modeling, Claude Pro, Antigravity Pro, Kimi K2) and models.dev rate cards",
+        "Verifiable Work Receipts (thermal receipt): sandboxed test runners (go test, pytest, cargo test, npm test, Codex sandbox) and linter outcome extraction with 3-tier confidence and PR-ready GitHub Flavored Markdown (--format md)",
+        "Token Yield (thermal yield): code output delta telemetry from diffs and patches (tokens per net line added) with session fork/branch lineage analysis",
+        "Reasoning Effort Telemetry: cognitive intensity breakdowns across low, medium, and high reasoning tiers",
+        "Context & Setup Health Audit (thermal audit): repository AGENTS.md context tax, MCP server density, database mmap-readiness, and custom path checks",
+        "Embedded Local Web Dashboard & Live Monitor (thermal web, thermal live): zero-cloud localhost UI with live SSE token streaming, velocity sparklines, and NDJSON export",
+        "Instant Shell Statusline Helper (thermal statusline): prompt-composable terminal helper for tmux and shell statuslines",
+        "Zero-telemetry, offline-first design using read-only SQLite mmap and sub-10ms delta snapshot caching (~/.cache/thermal/)",
+        "Global configuration overrides via ~/.config/thermal/thermal.config (INI/JSON) for custom tool and database paths"
       ],
       "install_command": "curl -fsSL https://jadmadi.net/thermal/install.sh | sh"
     },

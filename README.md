@@ -1,5 +1,7 @@
 # Jad Madi - Founder & toolsmith
 
+[![jadmadi's GitHub badges](https://gitshine.com/badges/jadmadi)](https://gitshine.com/stats/jadmadi#badges)
+
 Salam there 👋 I'm Jad. I build tools for Arabic AI fluency benchmarking
 ([Mahak مِحَكّ](https://mahak.waqf.dev)) and multi-agent governance & memory
 ([Sila صِلَة](https://jadmadi.net/contact/), private preview).

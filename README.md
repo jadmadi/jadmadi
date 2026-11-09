@@ -64,6 +64,10 @@ eval annotators for Mahak.
   GitHub-style terminal activity heatmap and streak tracker for OpenCode.
 - [mimo-streak](https://github.com/jadmadi/mimo-streak) (`TypeScript`, `CLI`):
   terminal activity heatmap, model breakdown, and cost tracking for MiMoCode.
+- [agentmeter](https://github.com/jadmadi/agentmeter) (`Go`, `CLI`, `Web`):
+  local-first analytics and cross-tool comparison for Command Code, OpenCode,
+  Muse, and DeepSeek Harness (dsh). Project page:
+  [jadmadi.net/project/agentmeter](https://jadmadi.net/project/agentmeter).
 
 ## OpenCode plugins and themes
 
@@ -98,6 +102,12 @@ and OpenCode 2.0.16 compatibility:
   fixed Codex plugin installation command syntax in official documentation.
 - [zed-industries/extensions](https://github.com/zed-industries/extensions) (PR [#7409](https://github.com/zed-industries/extensions/pull/7409), merged):
   upstreamed `mimo-code-theme` to the official Zed extension registry.
+- [muayyad-alsadi/fs-relay](https://github.com/muayyad-alsadi/fs-relay) (PRs [#2](https://github.com/muayyad-alsadi/fs-relay/pull/2)–[#40](https://github.com/muayyad-alsadi/fs-relay/pull/40), merged):
+  advisory record locks across mounts, lock-race and write-behind fixes, CLI
+  hardening, and a race-detector CI job for a networked filesystem.
+- [danicat/kungfu](https://github.com/danicat/kungfu) (PR [#2](https://github.com/danicat/kungfu/pull/2), merged):
+  subcommand help, flag parsing, and exit-code fixes for a zero-dependency
+  Agent Skills CLI gateway.
 
 ## WaqfTech: Islamic tech (وقف تك)
 
@@ -115,6 +125,14 @@ and OpenCode 2.0.16 compatibility:
   (`Legal`, `Spec`): Waqf-DPL 1.0 (رُخصة وَقْف الرَّقْمِيَّة العامَّة), a digital
   public license framework governing software and content released as
   continuous endowment (وقف لله تعالى) across 7 tiered levels.
+- [waqf-mcp](https://github.com/WaqfTech/waqf-mcp)
+  (`Astro`, `TypeScript`, `MCP`): edge-native Islamic MCP federation gateway
+  connecting Muslim developers and AI assistants to authentic Islamic sources.
+  Live at [mcp.waqf.dev](https://mcp.waqf.dev).
+- [Athan.waqf.app](https://github.com/WaqfTech/Athan.waqf.app)
+  (`TypeScript`, `Web`): interactive 3D planetary observatory visualizing
+  global Islamic prayer fronts and adhan continuity. Live at
+  [athan.waqf.dev](https://athan.waqf.dev).
 
 ## Tooling and themes
 
@@ -127,6 +145,10 @@ and OpenCode 2.0.16 compatibility:
 - [91 Places to Launch](https://jadmadi.net/projects/91places/) (`Web Tool`):
   interactive distribution workbench ranking 91 high-authority startup directories
   and launch platforms by Domain Rating (DR 38–98) with real-time submission tracking.
+- [SwapAudit](https://github.com/jadmadi/SwapAudit) (`Go`, `CLI`):
+  swap and volatile memory auditor with surgical cleanup for Linux developer
+  machines. Project page:
+  [jadmadi.net/project/swapaudit](https://jadmadi.net/project/swapaudit/).
 
 ## Live proof
 
@@ -143,6 +165,10 @@ and OpenCode 2.0.16 compatibility:
   [subsy/skill-cabinet](https://github.com/subsy/skill-cabinet).
 - Documentation fix merged in Google's official
   [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills).
+- Advisory record locks and lock-race fixes merged upstream in
+  [muayyad-alsadi/fs-relay](https://github.com/muayyad-alsadi/fs-relay).
+- Global prayer-front observatory is live:
+  [open Athan](https://athan.waqf.dev).
 
 ## Connect
 

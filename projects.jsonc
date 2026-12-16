@@ -7,7 +7,7 @@
     "website": "https://jadmadi.net",
     "x": "https://x.com/jadmadi"
   },
-  "last_edit": "2026-12-16T17:58:10+03:00",
+  "last_edit": "2026-12-16T19:37:01+03:00",
   "projects": [
     {
       "URL_on_jadmadi": "/project/thermal/",
@@ -234,7 +234,7 @@
         "docs": "https://github.com/jadmadi/sila/blob/main/README.md",
         "github": "https://github.com/jadmadi/sila",
         "package": null,
-        "website": "https://sila.jadmadi.net"
+        "website": "https://github.com/jadmadi/sila"
       },
       "problem_statement": "Autonomous coding agents operate in ephemeral, amnesiac silos: architectural decisions, debugging lessons, and institutional directives evaporate between sessions or when switching harnesses (Claude Code, Cursor, OpenCode, Codex, Antigravity, Devin, Zed). Furthermore, uncontrolled global skill bloat injects tens of thousands of redundant tokens into agent prompts, triggering silent harness truncation and semantic confusion.",
       "published_on_jadmadi": true,
@@ -805,7 +805,7 @@
       ],
       "features": [
         "7 distinct operational levels from permissive attribution (Isnad) to non-commercial copyleft (Khayri-Mulzim) and custom stipulations (Muqayyad)",
-        "Official web platform at license.waqftech.org featuring interactive 7-level license chooser, comparison matrix, and 9-path migration guide",
+        "Official web platform at waqftech.org/license featuring interactive 7-level license chooser, comparison matrix, and 9-path migration guide",
         "Interactive CLI wizard (npx @waqftechorg/create-waqf) auto-detecting project type, endower, and generating LICENSE, waqf.json, and README sections",
         "Repository compliance analyzer (npx @waqftechorg/waqf-analyze) scoring repos across 8 dimensions (100 pts) with 25 license detection patterns and JSON output",
         "Self-hosted SVG badge generator with DejaVu Sans metrics producing 14 badge variations (standard and flat) for README integration",
@@ -821,10 +821,10 @@
         "windows": "npx @waqftechorg/create-waqf"
       },
       "links": {
-        "docs": "https://license.waqftech.org/legal",
+        "docs": "https://github.com/WaqfTech/waqf-license-draft/blob/main/WaqfDPL-1.0.md",
         "github": "https://github.com/WaqfTech/waqf-license-draft",
-        "package": "https://www.npmjs.com/package/@waqftechorg/create-waqf",
-        "website": "https://license.waqftech.org"
+        "package": null,
+        "website": "https://waqftech.org/license"
       },
       "problem_statement": "Mainstream open-source and Creative Commons licenses lack native support for Islamic waqf concepts (حبس الأصل وتسبيل المنفعة), omitting perpetual digital endowment, ethical-use prohibitions, data trusteeship (أمانة البيانات), and designated Nazir oversight.",
       "published_on_jadmadi": true,
@@ -903,7 +903,7 @@
       },
       "links": {
         "docs": "https://mahak.waqf.dev/en/docs",
-        "github": "https://github.com/waqftech/mahak-bench",
+        "github": null,
         "package": null,
         "website": "https://mahak.waqf.dev"
       },
@@ -1457,7 +1457,7 @@
       "links": {
         "docs": "https://github.com/jadmadi/agentmeter/blob/main/README.md",
         "github": "https://github.com/jadmadi/agentmeter",
-        "package": "https://pkg.go.dev/github.com/jadmadi/agentmeter",
+        "package": null,
         "website": "https://jadmadi.net/project/agentmeter"
       },
       "problem_statement": "Developers running more than one AI coding agent cannot see how token spend, cache efficiency, latency, and session health compare across tools. The evidence sits in different local stores, in different shapes, and usually only surfaces one vendor at a time.",

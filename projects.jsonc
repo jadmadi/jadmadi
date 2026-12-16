@@ -1,726 +1,1260 @@
 {
-  // =========================================================================
-  // projects.jsonc — Master Catalog of Jad Madi's Projects & Contributions
-  // =========================================================================
-  // This file contains structured metadata for all projects, tools,
-  // specifications, plugins, and notable upstream contributions.
-  //
-  // NOTE FOR BLOG AGENT:
-  // - "visibility": "public" | "private"
-  // - "published_on_jadmadi": Set to true if the project should have a dedicated
-  //   subpage on jadmadi.net (/projects/<id>/).
-  //   INVARIANT: Any project with "visibility": "private" MUST have
-  //   "published_on_jadmadi": false.
-  // - "URL_on_jadmadi": The canonical absolute path on jadmadi.net once
-  //   the subpage is generated (e.g. "/projects/thermal/").
-  // =========================================================================
-
   "$schema_version": "1.2.0",
-  "last_edit": "2026-09-30T05:52:00+03:00",
   "author": {
-    "name": "Jad Madi",
-    "handle": "@jadmadi",
-    "website": "https://jadmadi.net",
     "github": "https://github.com/jadmadi",
+    "handle": "@jadmadi",
+    "name": "Jad Madi",
+    "website": "https://jadmadi.net",
     "x": "https://x.com/jadmadi"
   },
-
+  "last_edit": "2026-12-16T17:58:10+03:00",
   "projects": [
-    // -----------------------------------------------------------------------
-    // Featured AI Devtools, FinOps & MCP Infrastructure
-    // -----------------------------------------------------------------------
-    // thermal
     {
-      "id": "thermal",
-      "title": "Thermal",
-      "tagline": "Multi-agent terminal heatmap, token FinOps, workload replay simulator, and verifiable work receipt engine",
-      "summary": "Local-first GitHub-style contribution heatmap, interactive 9-box FinOps TUI dashboard, workload replay simulator, and verifiable work receipt engine for 14+ AI coding agents. Reads the local telemetry and session transcripts agents already wrote on disk, with zero cloud dependency and zero tracking.",
-      "visibility": "public",
-      "published_on_jadmadi": true,
-      "URL_on_jadmadi": "/project/thermal",
-      "category": "Developer Tools & FinOps",
-      "status": "featured",
-      "status_label": "Featured Project",
-      "year": "2026",
-      "links": {
-        "github": "https://github.com/jadmadi/thermal",
-        "website": "https://jadmadi.net/project/thermal",
-        "docs": "https://github.com/jadmadi/thermal/blob/main/README.md",
-        "package": null
-      },
-      "tech_stack": {
-        "languages": ["Go", "SQLite"],
-        "frameworks": ["Bubble Tea (Charm)", "Lip Gloss", "ntcharts v2"],
-        "architecture": "Single static binary, read-only SQLite mmap, concurrent worker pools, sub-10ms delta cache, embedded localhost SSE web server",
-        "license": "Dual: AGPL-3.0 (Community) / Commercial (Enterprise)"
-      },
-      "stats": "14+ AI Tools · FinOps, Replay, Yield & Receipts · CLI, TUI & Embedded Web · AGPL-3.0 / Commercial",
-      "badges": ["Go CLI / TUI", "14+ AI Coding Tools", "Token FinOps", "Workload Replay", "Verifiable Receipts", "SLSA Level 3", "Zero Telemetry"],
-      "hero_image": "/media/thermal/thermal-gopher.webp",
-      "problem_statement": "Developers using multiple AI coding agents (Devin, OpenCode, Codex, Claude Code, Grok, etc.) lack unified visibility into token expenditure, cost estimates, and daily coding activity across tools.",
-      "solution": "An instant, zero-configuration CLI and terminal dashboard that scans local session logs in milliseconds, calculates unified token metrics, prices model usage, and renders interactive heatmaps and charts directly in the terminal.",
+      "URL_on_jadmadi": "/project/thermal/",
+      "badges": [
+        "Go CLI / TUI",
+        "15 AI Coding Tools",
+        "Commercial Use $30/developer/year",
+        "Token FinOps",
+        "SLSA Level 3",
+        "Zero Telemetry"
+      ],
+      "category": "Developer Tools \u0026 FinOps",
+      "faq": [
+        {
+          "answer": "No. Thermal is 100% local-first and zero-telemetry. It parses only the local JSON session transcripts and SQLite databases already generated on your local disk by your installed agent tools.",
+          "question": "Does Thermal send my coding session data to the cloud?"
+        },
+        {
+          "answer": "You can install Thermal instantly via curl: `curl -fsSL https://jadmadi.net/thermal/install.sh | sh` or compile directly from Go source with `go install github.com/jadmadi/thermal/cmd/thermal@latest`. For a local checkout, run `./build.sh --install` to build the current platform, install into GOBIN (or GOPATH/bin), and verify that the resolved thermal points at the new binary.",
+          "question": "How do I install Thermal on Linux or macOS?"
+        },
+        {
+          "answer": "Thermal parses the model identifiers used in each session and applies real-time or cached pricing from models.dev list prices. Estimated costs are clearly marked with a `~` prefix.",
+          "question": "How does Thermal calculate costs for tools that do not record dollar spend?"
+        },
+        {
+          "answer": "The Commercial Use License is $30 per developer per 12-month term for internal commercial use. It excludes redistribution, embedding, hosted services, and SLAs; Enterprise \u0026 OEM terms are separate. Live pricing: https://thermal.jadmadi.net/pricing.html. Pay via PayPal at https://paypal.me/Madise/30 or request an invoice at contact@jadmadi.net. Full terms: COMMERCIAL-LICENSE.md.",
+          "question": "How much does the commercial license cost?"
+        },
+        {
+          "answer": "Run `thermal upgrade` to automatically check for releases, download the matching binary for your platform, and perform an in-place atomic update. You can also run `go install github.com/jadmadi/thermal/cmd/thermal@latest`.",
+          "question": "How do I upgrade Thermal to the latest version?"
+        }
+      ],
       "features": [
-        "Interactive Bubble Tea TUI with Overview, Projects drill-down, Model breakdown, 9-box FinOps grid (thermal stats --dense), and Mix views",
-        "Supports 14+ agent harnesses: Devin, OpenCode, MiMoCode, Codex, Claude Code, Antigravity/Agy, command-code, codewhale, Droid, DeepSeek (DSH), Grok CLI, Muse, Nous Hermes, and ZCode",
+        "Real-time Bubble Tea live monitor with carried-in baselines, one-second Peak/Rate buckets, metric-specific flame ceilings, normalized token/step ticker columns, and cost decisions",
+        "Supports 15 agent harnesses: Devin, OpenCode, MiMoCode, Codex, Claude Code, Antigravity/Agy, command-code, codewhale, Droid, DeepSeek (DSH), Grok CLI, Muse, Nous Hermes, ZCode, and Zed",
+        "Commercial Use License at $30 per developer per year for internal commercial use, with published terms and a certificate path; Enterprise \u0026 OEM terms are separate",
         "Unified cross-agent disjoint token accounting (input, output, reasoning, cache read/write) with recorded vs estimated cost breakdown via models.dev",
-        "Workload Replay (thermal replay): historical workload capacity simulation against subscription ceilings (ChatGPT Plus/Pro with 5h burst modeling, Claude Pro, Antigravity Pro, Kimi K2) and models.dev rate cards",
-        "Verifiable Work Receipts (thermal receipt): sandboxed test runners (go test, pytest, cargo test, npm test, Codex sandbox) and linter outcome extraction with 3-tier confidence and PR-ready GitHub Flavored Markdown (--format md)",
-        "Token Yield (thermal yield): code output delta telemetry from diffs and patches (tokens per net line added) with session fork/branch lineage analysis",
         "Reasoning Effort Telemetry: cognitive intensity breakdowns across low, medium, and high reasoning tiers",
-        "Context & Setup Health Audit (thermal audit): repository AGENTS.md context tax, MCP server density, database mmap-readiness, and custom path checks",
-        "Embedded Local Web Dashboard & Live Monitor (thermal web, thermal live): zero-cloud localhost UI with live SSE token streaming, velocity sparklines, and NDJSON export",
-        "Instant Shell Statusline Helper (thermal statusline): prompt-composable terminal helper for tmux and shell statuslines",
-        "Zero-telemetry, offline-first design using read-only SQLite mmap and sub-10ms delta snapshot caching (~/.cache/thermal/)",
+        "Context \u0026 Setup Health Audit (thermal audit): repository AGENTS.md context tax, MCP server density, local tool database file-readability checks (SQLite integrity and mmap are not assessed), and custom path checks",
+        "Live Monitor (thermal live): terminal-native zero-cloud token streaming with launch-relative session baselines and carried-in history separated from live bursts, one-second Peak/Rate buckets, metric-specific configurable flame ceilings, normalized token/step ticker columns with cost status and age/outlier markers, burst rollup with time/cost sorting and top spenders, today project/model rollups, velocity sparklines, clean q/Ctrl+C exit with SIGTERM 143, and NDJSON export",
+        "Instant Shell Statusline Helper (thermal statusline): prompt-composable, scope-labeled (all tools/today/top) terminal helper for tmux and shell statuslines",
+        "Zero-telemetry, offline-first design using read-only SQLite mmap and delta snapshot caching (~/.cache/thermal/); measured latency evidence and scale limits in docs/PERFORMANCE.md",
+        "Static daily, weekly, monthly, projects, models, mix, stats, and trend reports with JSON output",
+        "Unified output formatting: explicit $/~$/—/≥$ cost markers, ≈ non-cost approximations, active-window labels, and consistent tool separators across reports and live",
+        "Cross-surface reconciled totals: canonical daily recorded+estimated cost, explicit unclassified-token volume, costed-day denominators, and estimate-only model/mix labeling",
+        "Stable JSON contract: typed envelopes, generatedAt/timestamp rules, alias-free canonical rows, documented schemas, four-decimal serialization precision, and additive partial-read counters (skippedRecords, malformedLines, truncatedTails, scanStats)",
+        "Reproducible fixed-fixture output gallery and consistency gate covering text, JSON, widths, validation exits, and cross-surface totals",
+        "Strict, position-independent CLI parsing: every flag value validated once, contradictory arguments rejected, and usage errors exit 2 with a one-line fix and example",
+        "Explicit window units and honest flag diagnostics: --last accepts d/w/m suffixes, repeated scalar flags warn with the discarded value, and -- explains positional-vs-flag mistakes",
+        "Side-effect-free, command-scoped help: -h/--help is intercepted anywhere, thermal help \u003ccommand\u003e matches \u003ccommand\u003e --help, and help never reads data, opens a TUI, or replaces the binary",
+        "Truthful identity flags: -V/--version print build metadata with an explicit stamped/semver fallback for source builds, -v/--verbose announce diagnostics on stderr, and neither changes meaning by argv position",
+        "Safe self-update: --check/--dry-run preview without downloading or mutating, --yes confirms non-interactive upgrades, --json emits one object, --offline fails closed without network, and the documented 0/1/2/3 exit contract covers success, data/IO, usage, and refusal",
+        "Scope-honest data access: missing defaults name the tool, path, inventory, all-tools report, and --db override; symlink loops, permissions, and wrong shapes get distinct fixes, and --db never falls back to a default",
+        "Glossary-aware help and routing: help streak/token/warriors explain domain terms, doctor/config route to thermal sources, top points at --top, canonical tool suggestions include aliases, and the leaderboard ends with one next hint",
+        "Unified --top: caps leaderboard, daily, weekly, monthly, projects, models, and changelog rows (0 = all), preserves totals, and chart footers suggest a valid widening value",
+        "First-run activation: an empty machine exits 0 with a short onboarding block, thermal sources lists all 15 expected file/directory paths with found/empty/missing/unreadable/wrong-shape states, and every --json report keeps its own envelope with state=no-data, next steps, and an optional --require-data strict exit",
+        "Channel-clean automation: live non-TTY guidance on stderr with exit 2, periodic NDJSON snapshots with clean broken-pipe exit, silent statusline no-data with state=no-data JSON, and deliberate share failures",
+        "Width-honest rendering: --width wins, COLUMNS applies only on a TTY, pipes fall back to 100, per-command minimum refusals, atomic legend pairs, head-and-tail sources paths, escaped control characters, and a statusline that honours NO_COLOR/--plain/TERM=dumb",
+        "Self-documenting leaderboard: names the active ranking and window (all-time, today, yesterday, lastweek, lastmonth, lastbilling, annual, or project \u003cslug\u003e), defines Strk/Best/Days and every cost marker, states recorded + estimated = shown, names unpriced models with volume, and exposes ranking/costBasis/unpricedModels JSON",
+        "Honest totals: project/model totals expose additive token/cost/project-day/model-day sums, distinct activeDays, and toolCount, with per-project/per-model denominators and full-window totals under --top",
+        "Self-explanatory analytics: stats labels Mean / active day and trend Mean / calendar day with basis counts, residual-band projection metadata, outlier/histogram prose, and split audit score/penalty/biggest-win lines",
+        "Platform-native application data directory discovery and cross-platform SQLite URI path normalization",
         "Global configuration overrides via ~/.config/thermal/thermal.config (INI/JSON) for custom tool and database paths"
       ],
-      "install_command": "curl -fsSL https://jadmadi.net/thermal/install.sh | sh"
-    },
-
-    // sila
-    {
-      "id": "sila",
-      "title": "Sila (صِلَة)",
-      "tagline": "Autonomous multi-agent alignment, governance, and session continuity substrate",
-      "summary": "Local-first continuity and governance substrate for autonomous AI coding agents. Consolidates multi-harness session memory across 10+ AI CLI tools into a queryable pure-Go SQLite store, compiles rulebooks, orchestrates pre-commit discipline gates, governs project skill exposure, reclaims disk bloat across 9 toolchains, and exposes a comprehensive 58-tool Model Context Protocol (MCP) server.",
-      "visibility": "private",
-      "published_on_jadmadi": true,
-      "URL_on_jadmadi": "/contact/",
-      "category": "AI Agents & Governance",
-      "status": "in-progress",
-      "status_label": "Active Development / Private Preview",
-      "year": "2026",
+      "hero_image": "/media/thermal/thermal-gopher.webp",
+      "id": "thermal",
+      "install_command": "curl -fsSL https://jadmadi.net/thermal/install.sh | sh",
+      "install_commands": {
+        "linux_macos": "curl -fsSL https://jadmadi.net/thermal/install.sh | sh",
+        "windows": ""
+      },
       "links": {
-        "github": null,
-        "website": "https://sila.jadmadi.net",
-        "docs": null,
-        "package": null
+        "docs": "https://github.com/jadmadi/thermal/blob/main/README.md",
+        "github": "https://github.com/jadmadi/thermal",
+        "package": "https://pkg.go.dev/github.com/jadmadi/thermal",
+        "website": "https://jadmadi.net/project/thermal"
       },
+      "problem_statement": "Developers using multiple AI coding agents (Devin, OpenCode, Codex, Claude Code, Grok, etc.) lack unified visibility into token expenditure, cost estimates, and daily coding activity across tools.",
+      "published_on_jadmadi": true,
+      "solution": "An instant, zero-configuration CLI and terminal live monitor that scans local session logs in milliseconds, calculates unified token metrics, prices model usage, and renders heatmaps, charts, and live burn telemetry directly in the terminal.",
+      "stats": "15 AI Tools · FinOps · CLI \u0026 Live Monitor · AGPL-3.0 / Commercial $30",
+      "status": "featured",
+      "status_label": "Featured Project",
+      "summary": "Local-first GitHub-style contribution heatmap and real-time terminal live monitor for 15 AI coding agents. Reads the local telemetry and session transcripts agents already wrote on disk, with zero cloud dependency and zero tracking.",
+      "tagline": "Multi-agent terminal heatmap, token FinOps, and live burn monitor",
       "tech_stack": {
-        "languages": ["Go", "SQLite"],
-        "frameworks": ["Model Context Protocol (MCP)", "modernc.org/sqlite", "FTS5"],
-        "architecture": "Single static binary (CGO_ENABLED=0) cross-compiled for 6 platforms (Linux, macOS, Windows on AMD64 & ARM64), 10+ read-only session loaders (mode=ro), atomic harness adapters with advisory flock, Cloudflare R2 distribution, and edge Cloudflare D1 mailbox",
-        "license": "MIT (Core Engine) / Proprietary (Research & Edge Extensions)"
+        "architecture": "Single static binary, read-only SQLite mmap, bounded worker pools, delta snapshot caching, terminal-native live monitor",
+        "frameworks": [
+          "Bubble Tea (Charm)",
+          "Lip Gloss"
+        ],
+        "languages": [
+          "Go",
+          "SQLite"
+        ],
+        "license": "Dual: AGPL-3.0 (Community) / Commercial (Enterprise)"
       },
-      "stats": "58 MCP Tools · 10+ AI Harnesses · Pure-Go SQLite · 6 Target Platforms · Universal Clean",
-      "badges": ["Go Core", "58 MCP Tools", "Session Continuity", "Multi-Agent Governance", "Skill Governor", "Universal Clean", "Cross-Platform", "Data Sovereignty"],
-      "hero_image": null,
-      "problem_statement": "Autonomous coding agents operate in ephemeral, amnesiac silos: architectural decisions, debugging lessons, and institutional directives evaporate between sessions or when switching harnesses (Claude Code, OpenCode, Codex, Antigravity, Devin). Furthermore, uncontrolled global skill bloat injects tens of thousands of redundant tokens into agent prompts, triggering silent harness truncation and semantic confusion.",
-      "solution": "A local-first, zero-telemetry continuity engine and governance substrate that ingests multi-harness transcripts in milliseconds, compiles canonical rulebooks, coordinates epistemic roadmap goals and pre-commit discipline gates, enforces project-scoped skill governance with visual diff collision detection, reclaims developer disk space with a universal multi-toolchain cleaner, and equips agents with 58 native MCP tools.",
-      "features": [
-        "58-tool Model Context Protocol (MCP) server equipping agents across Claude, Cursor, Windsurf, OpenCode, and Antigravity with unified memory and orchestration",
-        "Multi-harness session ingestion: non-destructive, read-only loaders (mode=ro) for 10+ AI CLI tools and git",
-        "Project Skill Governor: evidence-based catalog reduction, silent 50-cutoff truncation defect prevention, visual LCS diff collision diagnostics, and on-demand MCP skill retrieval",
-        "Universal Multi-Toolchain Clean Engine (sila clean): safe disk hygiene and bloat reclamation across 9 developer ecosystems (Go, Rust/Cargo, pnpm, aube, npm, uv/pip, bun, zig, mise) with path traversal guards and MCP cache pruning",
-        "Zero-repo cross-platform binary distribution: standalone binaries for Linux, macOS, and Windows (AMD64 & ARM64) with SHA-256 integrity verification served via Cloudflare R2 (https://sila.jadmadi.net/sila/)",
-        "Epistemic roadmap goals and stage-gates: goal leasing, focus binding, multi-agent proposal comparison, and automated preflight verification",
-        "Local pre-commit discipline gates (sila gate): enforcing test passes, format validation, changelog updates, and architectural scar-tissue scanning",
-        "Deterministic rule compiler: compiles hub-and-spoke AGENTS.md rules into harness-native instructions and maps repository topologies",
-        "Multi-agent mission control: live 9-box interactive TUI cockpit (sila watch), telemetry snapshots (sila stats), morning standup briefings, and session distillation",
-        "Digital Data Sovereignty Covenant (sila doctor --covenant): guaranteed 100% local custody, mode=ro read-only ingestion, open relational FTS5 export, and pre-egress secret scrubbing"
+      "title": "Thermal",
+      "version": "0.23.0",
+      "visibility": "public",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "/project/sila/",
+      "badges": [
+        "Go Core",
+        "90 MCP Tools",
+        "Cross-Harness Continuity",
+        "Multi-Agent Governance",
+        "Skill Governor",
+        "Universal Clean",
+        "Cross-Platform",
+        "Data Sovereignty"
       ],
+      "category": "AI Agents \u0026 Governance",
+      "faq": [
+        {
+          "answer": "On Linux and macOS, run `curl -fsSL https://sila.jadmadi.net/sila/install.sh | sh`. On Windows (PowerShell), run `irm https://sila.jadmadi.net/sila/install.ps1 | iex`. Both installers verify SHA-256 binary checksums from Cloudflare R2 and place the single static binary into your local PATH.",
+          "question": "How do I install Sila on Linux, macOS, or Windows?"
+        },
+        {
+          "answer": "Sila includes non-destructive, read-only session loaders for 11+ AI tools including Claude Code, Cursor, OpenCode, Codex, Antigravity/Agy, Devin, Zed, and git, providing real-time cross-harness continuity and exposing a 90-tool MCP server compatible with any standard MCP client.",
+          "question": "What AI coding tools and harnesses does Sila support?"
+        },
+        {
+          "answer": "Sila includes a built-in clean command that safely scans and reclaims gigabytes of disk bloat across 9 developer ecosystems: Go, Rust/Cargo, pnpm, aube, npm, uv/pip, bun, zig, and mise, featuring strict path traversal guards and MCP cache pruning.",
+          "question": "What is the Universal Multi-Toolchain Clean Engine (sila clean)?"
+        },
+        {
+          "answer": "Sila is strictly local-first and zero-telemetry. Under the Digital Data Sovereignty Covenant, all session memory, architectural directives, and lessons are stored in an open relational pure-Go SQLite database directly on your machine.",
+          "question": "Where is my session data stored and does Sila phone home?"
+        },
+        {
+          "answer": "Sila supports standalone Go plugins that compile against the Sila Plugin Standard Specification v1.0.0. Plugins can be initialized, installed, linked, and dynamically bridged into native MCP tools via `sila plugins` and `internal/mcp/plugins_provider.go`.",
+          "question": "How does the Sila Go Plugins subsystem work?"
+        },
+        {
+          "answer": "Reach out directly to Jad Madi (@jadmadi on X) or submit an inquiry via the contact form on jadmadi.net for integration reviews and enterprise pilots.",
+          "question": "How do I request early access or a pilot integration?"
+        }
+      ],
+      "features": [
+        "Diff-Scoped Pre-Push Gates, Worktree Common-Dir Isolation, and Stale-Reason Rebinding: sila gate pre-push scopes Go tests to changed packages and skips tests on docs-only pushes while stripping GIT_INDEX_FILE/GIT_DIR from child test processes; linked worktrees share charters, locks, and claims under \u003cgit-common-dir\u003e/sila with canonical ProjectID resolution; commit-msg hook enforces memory writes on the exact candidate commit message; sila goals --json emits stale_by_reason and sila goals reverify --shared-only safely rebinds shared manifest/doc drift; and GoalSpecHash strips mutable Git Pin Points alongside atomic sila goals commit --evidence",
+        "Memory Freshness \u0026 Lifecycle Automation: migration 55 records head_sha, branch, and ttl_seconds (24h handoff TTL) with stale recall badges and gate checks; recall defaults to the active project with --global cross-project search, recency/verification ranking, and match_reasons; sila goals adopt binds ad-hoc session goals with symbol-aware memory-write hints; and sila check combines gate, facts verify, and bounded sync into one command alongside a concise hook-managed SessionStart contract",
+        "Six-Field Agent Briefs \u0026 Two-Round Review Cap: sila goals packet \u003cslug\u003e \u003ctask-id\u003e --brief renders JOB, INPUT, OUTPUT, DONE WELL, NEVER, and ASK ME FIRST for subagents, with a structured brief object in JSON; crew sentinel defaults to DefaultMaxReviewRetries=2 and writes a Crewmate escalation report with the exact failed checks after round 2",
+        "Epistemic graph: sila graph builds a deterministic code + memory graph in .sila/graph.json, reports communities, queries nodes, finds confidence-weighted paths with an ambiguity floor, and computes blast radius",
+        "Verbatim Decision Quotes \u0026 Stop-at Task Leases: migration 54 adds user_quote and route_note, sila decision defer parks decisions, resolve accepts --user-quote/--route-note/--require-quote, decision check counts deferred decisions, and sila goals checkpoint --stop-at/--clear-stop halts resume packets past the boundary with TASK_STOP_BOUNDARY_REACHED",
+        "Tool-Hook Envelope Streaming \u0026 Reversible Dream Merges: CLI stdin accepts 4 MiB PreToolUse and PostToolUse envelopes, scans full tool inputs for credentials, denies replayed {raw, len} and __unparsedToolInput wrappers, clamps spool copies to 16 KiB, adds sila memory unmerge rollback with modification guards, and flags opposing active facts in the same scope during dream reconciliation",
+        "Memory Visibility ACLs \u0026 Candidate Skill Staging: facts carry project or global visibility (SQLite migration 53), memo, lesson, and case accept --visibility, search --omni and recall accept --acl-scoped to keep same-project plus global records while dropping foreign project data, MCP omni_search accepts acl_scoped, and sila skill create --candidate stages inert skills under .sila/candidates/skills/ until sila skill promote validates and activates them",
+        "Release Soak Status: sila soak reports state, clock, active days, harnesses seen, newest flagged features, and the exact next actions, with JSON output for scripts",
+        "Point-in-Time Memory Reads: search and recall accept --as-of dates or RFC3339 and show the facts and memos visible at that instant, with clamp reporting, legacy markers, lifecycle-aware memory state, and the same markers on three MCP read tools",
+        "Local Daemon and Event Bus: a Unix-socket daemon owns one store, proxies MCP frames in auto or require mode, streams write events to subscribers, caches status for five seconds, and pairs with doctor --mcp checks for stale sockets, orphans, and the schema cache",
+        "Merge-Slot Serialization: one project-scoped lease with a token, heartbeat, expiry reclaim, and force release serializes merges across agents through the CLI and the manage_merge_slot MCP tool",
+        "Retrieval Precision Guards: near-duplicate memory writes merge boilerplate but veto rare version-like terms, and recall, search_knowledge, and omni_search return out_of_domain with a live-source hint when a query has no lexical foothold",
+        "Progressive Disclosure Recall: recall and omni_search accept compact index rows capped at 25 and 1,200 tokens, ids and anchor expand only selected items, and sila search inspect shows each candidate stage and why a miss dropped",
+        "Nine-Layer Secret Redactor: imports, mirrored memory, transcripts, and gate receipts mask DSN passwords, password key-values, secret-put commands, assignments, high-entropy tokens, JWTs, PEM keys, and operator YAML rules, with full or prefix masks, per-rule counts, and a fail-closed rescan",
+        "Verified-Only Recall: facts classify into disputed, stale, unverified, and verified with a TTL, reads default to verified rows with hidden counts, memo writes compute scope keys and flag conflicts, maturity tiers use hysteresis with decay, recurring lesson symptoms promote in place, and validity windows hide inactive memos",
+        "Ten-Tool MCP Continuity Surface: the default continuity profile exposes prime_context, recall, omni_search, save_memo, save_lesson, save_handoff, get_project_facts, list_goals, reconcile_drift, and get_status in contract order for an 11,541-byte schema; SILA_MCP_EXTRA_TOOLS adds known tools",
+        "Capture Controls: sila pause and resume block hook and MCP memory writes while keeping reads, with project and global scope; sila forget archives memos, lessons, cases, facts, and handoffs, excludes the project from recall until resume, and optionally hides transcripts; sila export continuity writes a redacted deterministic bundle with a SHA-256 manifest",
+        "Continuity Report: sila report answers whether continuity happened in a window from the local store only, with harness activity, primed coverage, cross-harness handoffs, knowledge deltas, health counts, open handoffs, and a generated verdict; --json uses schema sila/continuity-report/v1 and --markdown[=path] writes atomic reports with twelve-file retention",
+        "Compact Gate Output: sila gate prints one PASS or FAIL line per check on a pipe, keeps detail on a TTY, rejects --compact --verbose with exit 2, honors SILA_GATE_COMPACT=0, adds receipt_path to JSON, and writes atomic run receipts under .sila/gate with five-run retention and a 10 MiB stream cap",
+        "Harness Memory Mirror: the post-tool hook imports allowlisted Claude, Codex, and Grok memory markdown files as they are written, resolving symlinks, refusing paths outside the roots, bounding files at 1 MiB, redacting secrets, debouncing two seconds per path, and counting duplicates; memory.mirror accepts on/off and SILA_MEMORY_MIRROR overrides it",
+        "Pushed Continuity State Block: sila prime, prime_context, and the session-start hook open with a 1,200-byte state block (last session, welcome-back counts, next action, decisions, pitfalls, goals), gated on a real session card and trimmed section by section; sila agents sync --state-block mirrors the same block into AGENTS.md under a scope=state block that preserves user and core content and is hash-gated",
+        "Session Cards: the stop hook writes one typed, size-bounded sila/session-card/v1 record per session after the auto handoff, with intent, outcome, decisions, files, open questions, next action, redaction, and a 1,536-byte cap; sila prime and prime_context show the newest three cards, and sila cards list|show inspects them",
+        "First-Run Continuity Proof: sila connect list|add|verify|demo|remove wires the MCP server into Cursor, Antigravity, Zed, Command Code, OpenCode, or Codex with merge-preserving writes, keeps a .sila.bak copy, checks the configured SILA_AGENT, proves a real initialize plus tools/list handshake inside five seconds, prints the exact prime payload the next harness receives, and removes only sila's entry",
+        "Fast Test Store Template: cmd/sila builds one migrated store template in TestMain, checkpoints it, and seeds fresh test stores from it, cutting the full race suite from 585.7s to 371.9s under the 600s default while the store package keeps migration and A/B smoke coverage",
+        "Immediate Writer Transactions: writer connections use BEGIN IMMEDIATE (_txlock=immediate) so parallel sila memo processes take the write lock up front and honor the 5s busy timeout instead of failing with SQLITE_BUSY on a deferred upgrade; the watch probe passes with 20 concurrent writers",
+        "Negation-Aware Vision Triage: sila vision triage normalizes plurals, requires a violation action, and gates on the non-goal scoped location, so a raw SQL proposal in a route handler is rejected while parameterized SQL through the repository layer is approved",
+        "Continuity Console: sila ui and sila web serve a search-first console with one Ask your history recall input, a live cross-harness timeline, a memory health strip (messages, facts, verified, stale, lessons, cases), the active handoff, the goal board, harness activity, and a secondary governance view for feedback, ADRs, guardrails, and proposal triage; light is the default theme with a persisted dark option; GET /api/overview and GET /api/recall power the first paint and the ask box, and SSE keeps the console live",
+        "CLI Demo Walkthrough: sila demo runs a deterministic 7-stage terminal continuity walkthrough (sync, salam, prime, recall, facts, gate, standup) against an ephemeral atlas-web sandbox by default, executing real engine calls and exiting without binding a port or opening a browser; --step filters stages in canonical order, --keep preserves the 0700 sandbox and prints live --db= commands, --json emits sila/demo-walkthrough/v1, --toon emits a compact table, and --web (or sila ui --demo) keeps the HTTP Web Cockpit; the sandbox now writes src/payments/checkout.go and refunds.go on disk, seeds a grounded lesson and case with an intact SHA-256 chain, and composes managed AGENTS.md rules so salam reports wired",
+        "Pre-tool Recall Gate: opt-in recall_gate_policy (off, warn, enforce; default warn) denies the first mutating tool call after a user prompt once when no sila recall or MCP recall/omni_search was observed; retries of the same call pass, reads and unknown tools are never denied, subagent calls are never held, and every state/configuration error fails open; state is content-free, mode 0600, bounded to 512 bytes, and expires after 14 days (sila hook recall-gate status|bypass; SILA_RECALL_GATE; --recall-policy; --no-recall-gate)",
+        "Memory Relevance Feedback: recall and prime packs return a retrieval_id plus the typed memory ids they returned; agents report helped, verified, less_important, irrelevant, or wrong against that exact pack; feedback is stored beside the memory, aggregated with a 90-day half-life and a hard +/-120 cap, applied after context boost and before semantic rerank, clamped inside the memory's authority tier, and never edits, archives, or deletes content; a wrong signal recommends archive only; retrieval and feedback ledgers are local, content-free, and pruned in bounded batches (sila memory feedback; MCP memory_feedback, list_memory_feedback)",
+        "Memory Archive and Restore Lifecycle: mark a typed memory archived with an explicit authority (user_request, agent_verified, sensitive) and reason, exclude archived and superseded records from recall, prime, and default knowledge search unless --include-archived is passed, restore them by memory or archive id, enforce the 24-hour agent undo window, refuse agent restores of sensitive archives and restores of superseded records, preserve feedback and relations, and append every transition to a SHA-256 hash-linked memory_lifecycle ledger verified by sila memory history --verify; hard delete is refused with MEMORY_HARD_DELETE_REFUSED (MCP memory_archive, memory_restore, list_archived_memories, memory_history)",
+        "Import Existing Agent Memory: sila import discovers Claude Code, Codex, and Grok durable-memory files, refuses instruction and rule files with IMPORT_INSTRUCTIONS_REFUSED, redacts secrets, emails, home paths, and absolute paths locally, maps only explicit Decisions/Lessons/Conventions/Failed approaches/Invariants/Preferences/Procedures/Fixes bullets to typed sila/memory/v1 records with user_attestation evidence, and is a zero-write dry-run unless --yes is passed; re-runs are idempotent, exact and near duplicates are reported, and no model, network request, or agent CLI is invoked",
+        "Context-Aware Recall Packs: rank prior resolutions against the active task, up to 32 repository-relative paths, branch, HEAD, and symbols; boosts are capped at +300 and clamped to the memory's authority tier, packs are bounded by items and estimated tokens, deterministic, privacy-safe, and may be empty with a precise reason (sila recall --task/--paths/--context-file; MCP recall and prime_context context objects)",
+        "Goals Tree Reconciliation \u0026 Attribution Recovery: add sila goals reconcile --tree [--apply] [--dry-run] to report and re-attribute completed goals whose files exist after history rewrites, emitting versioned tree-attribution.json and retrospective receipts without overwriting verified states",
+        "Verification Reconciliation \u0026 Evidence Cutoff: classify every implemented goal as verified, stale, stale_spec, legacy_audit, legacy_certification, or unbound; re-anchor only unchanged content; audit stale and legacy-audit goals in bounded resumable batches; report legacy receipts as unbound instead of verified; and require L2 content-bound verification in sila release preflight for goals created after the recorded 2026-11-04 cutoff",
+        "Goal Authoring Guards \u0026 Verification Contracts: require --files (alias --touch) on sila goals create, warn on claim when touch paths are missing, read both inline and section Files To Touch forms, and write goals/\u003cslug\u003e/contract.json via sila goals contract set so sila goals test runs an integrity-checked command bound to the goal's test paths",
+        "Subproject Bootstrap \u0026 Ignored Workspace Healing: add sila heal --init-here to cleanly initialize and onboard isolated subprojects inside gitignored subdirectories with verified parent boundary safeguards",
+        "Session Resume Context Integrity: preserve branch, HEAD commit, and working tree continuity across session resume invocations without state drift or context regression",
+        "Subagent Start Prime Briefing: deliver compact, targeted startup context and memory briefs tailored specifically for subagents (sila prime --subagent) within tight token envelopes",
+        "Native Harness Hook Dialects \u0026 User-Scope Lifecycle Provisioning: serialize Sila lifecycle hooks in each harness's exact on-disk dialect (Claude-nested, Cursor-flat with version 1, Antigravity named group, Codewhale TOML), preserve foreign hooks, heal legacy wrong-dialect entries, and install/uninstall/status user-scope hooks under $HOME via --user/--global with project-first fallback and automatic detected-host provisioning during sila install",
+        "Conversational CLI (CCLI) Dual-Syntax Engine: deterministic grammar-lowered convenience phrases across 76 phrase families and 6 domains (sila/ccli-catalog/v1) with canonical-first precedence, explicit sila do invocation, 3-tier safety enforcement, and positional secret refusal",
+        "Adoption Trigger-Adherence Eval \u0026 External Trial Kit: 12-moment trigger catalog (sila/adoption-case/v1), deterministic offline surface/profile/scripted-agent verifier, opt-in live harness evaluation (sila/adoption-eval/v1) with explicit zero-denominator unknown semantics and prompt-free privacy, and a 5-user external onboarding trial kit (sila eval adoption)",
+        "Guide \u0026 Lesson Rendering Parity: render architectural cases as Intent/Approach/Invariant (never synthesized Symptom/Root Cause/Fix) across terminal, Markdown, HTML, JSON, and TOON, label memo/decision directives neutrally, and harmonize guardrail rules with a documented verb table that never emits Ensure \u003cimperative\u003e",
+        "Managed Block Fingerprinting \u0026 Hash-Short-Circuit Sync: embed a deterministic rev=1 core fingerprint in the sila-owned AGENTS.md block, skip unchanged rule bodies with managed hash match (rev=1) while still repairing symlinks and projections, expose managed hashes across check/sync/status JSON, and migrate legacy blocks exactly once",
+        "Versioned machine output contract: sila/json/v1 envelopes (--json-envelope), stable SCREAMING_SNAKE_CASE error codes, truthful 0/1/2 exit codes, read-only machine reads with explicit --sync mutation reporting, and tab-separated --porcelain records with --quiet",
+        "Recursive Contrastive Harness Evaluation \u0026 Experience Distillation: decompose harness configurations into an 8-component tree (c1..c8), execute answer-free recursive parallel (agg) and sequential (seq) 4k-rollout schedules with validation-retry repair and KEEP_BASE fallback, run blind answer-free selection with causal component attribution, and ingest Harness2 recursion runs via the read-only harness2 loader (sila eval recurse)",
+        "Lean MCP Continuity Profile \u0026 Multi-Repo Scope Hardening: default the Model Context Protocol server to a focused 10-tool continuity profile (--profile=continuity), a 13-tool graph profile (--profile=graph), or the complete 90-tool contract (--profile=full) to save prompt tokens, hardened against cross-project context pollution across repositories sharing identical folder basenames",
+        "Token-Budgeted Codebase Symbol Digest: automatically extract directory-level exported symbol digests across Go, JS/TS, Python, Rust, and Ruby within a 2,000-character budget during session priming to maximize instant helper reuse without search turns (sila prime, prime_context)",
+        "Anonymous Feedback Ingestion \u0026 Edge Drain: share sanitized agent and developer feedback anonymously with the Sila maintainer via Cloudflare D1 without GitHub credentials, featuring client-side PII scrubbing, ticket sharing, and maintainer drain synchronization (sila feedback --share/drain)",
+        "Cross-Platform Advisory File Locking: abstract Unix-specific advisory locks behind build tags, enabling unhindered cross-compilation and native execution for Windows (amd64, arm64) targets alongside Linux and macOS",
+        "Store-Wide Sync Pass Serialization: serialize one-shot and watch sync passes per store before writable storage access via advisory non-blocking flock leases, returning exit 2 with SYNC_BUSY on contention, preventing --force from bypassing ownership, and releasing leases before watch idle intervals",
+        "Semantic Rebase Drift Recovery \u0026 Fail-Closed Sentry: automatically recover semantic rebase drift on active claimed goals during pre-commit gates (sila gate) using repository-detected test runners, refreshing baselines on verified pass, preserving prior baselines on failure, and failing closed on inspection/persistence errors",
+        "Task Resume Across Blockers \u0026 Contract Amendments: persist immutable checkpoints conforming to sila/task-checkpoint/v1 with circuit breaker tripping, validate explicit contract amendments via sila/task-amendment/v1 with underdeclared impact detection, and resume tasks with source/spec drift detection (sila goals resume/checkpoint/amend)",
+        "Typed Conditional Dependencies \u0026 Structured Decision Gates: gate successors on cryptographically verified predecessor artifacts and scalar decisions (accepted_goal, accepted_task, artifact_digest, decision_equals) with --force forbidden from overriding decision mismatches",
+        "90-tool native Model Context Protocol (MCP) server equipping agents across Claude, Cursor, Windsurf, OpenCode, and Antigravity with unified memory and orchestration",
+        "Multi-harness session ingestion: non-destructive, read-only loaders (mode=ro) for 11+ AI tools (including Zed editor assistant threads) and git",
+        "Epistemic 4-Pillars Stage-Gate Protocol: goal leasing, focus binding, multi-agent proposal comparison, and blindfolded mystery audits (sila goals, sila hire)",
+        "Project Skill Governor: evidence-based catalog reduction, silent 50-cutoff truncation defect prevention, visual LCS diff collision diagnostics, and on-demand MCP skill retrieval",
+        "Standalone Go Plugins Subsystem: dynamic MCP tool provider and plugin lifecycle management (sila plugins) conforming to the Sila Plugin Standard Specification v1.0.0",
+        "Multi-Project Hub-and-Spoke Agent SOP Sync: deterministic rule compilation, drift auditing (sila agents check/sync --all), and structured provenance receipts",
+        "Local pre-commit discipline gates (sila gate): enforcing test passes, working-tree green receipt caching (GATE_SKIPPED), format validation, changelog updates, and git-patch-id rebase drift sentries",
+        "Universal Multi-Toolchain Clean Engine (sila clean): safe disk hygiene and bloat reclamation across 9 developer ecosystems (Go, Rust/Cargo, pnpm, aube, npm, uv/pip, bun, zig, mise) with path traversal guards and MCP cache pruning",
+        "Multi-agent mission control: live 9-box interactive TUI cockpit (sila live), telemetry snapshots (sila stats), morning standup briefings, and session distillation",
+        "Digital Data Sovereignty Covenant (sila doctor --covenant): guaranteed 100% local custody, mode=ro read-only ingestion, open relational FTS5 export, and pre-egress secret scrubbing",
+        "Zero-repo cross-platform binary distribution: standalone binaries for Linux, macOS, and Windows (AMD64 \u0026 ARM64) with SHA-256 integrity verification served via Cloudflare R2",
+        "Typed task execution contracts: versioned, self-contained work packages (sila/work-package/v1) for epistemic goals with atomic locking, repository boundary enforcement, and canonical digest verification",
+        "Task contract readiness gates: pre-claim AST symbol resolution, acceptance criteria coverage validation, task DAG cycle detection, and spec review verification (sila/spec-review/v1)",
+        "Self-contained task execution packets: deterministic Markdown and JSON packets (sila/task-packet/v1) with cryptographic source pins, losslessly rendered acceptance cases, MCP list_goals exposure, and pre-dispatch drift validation (sila goals packet)",
+        "Candidate-bound task execution evidence: immutable, cryptographic attempt receipts (sila/task-evidence/v1) capturing exact candidate commits, content digests, process exits, and assertion evaluations with symlink escape sentries and explicit receipt import (sila goals evidence)",
+        "Strict task and goal acceptance gates: cryptographic acceptance evaluation (sila/acceptance-result/v1) requiring complete receipt selection and review attestations, atomic acceptance records, acceptance-backed prerequisite packet unblocking, and enforcement on CLI certification (sila goals accept)"
+      ],
+      "hero_image": "/media/projects/sila.webp",
+      "id": "sila",
       "install_command": "curl -fsSL https://sila.jadmadi.net/sila/install.sh | sh",
       "install_commands": {
         "linux_macos": "curl -fsSL https://sila.jadmadi.net/sila/install.sh | sh",
         "windows": "irm https://sila.jadmadi.net/sila/install.ps1 | iex"
-      }
-    },
-
-    // surge
-    {
-      "id": "surge",
-      "title": "Surge",
-      "tagline": "Lightning-fast, concurrent HTTP load testing tool in Go with CI quality gates",
-      "summary": "High-performance concurrent HTTP load testing CLI built in Go. Measures latency percentiles (p50, p90, p95, p99), ships real-user traffic presets (baseline, realistic, capacity, spike), provides automated health verdicts, and emits structured JSON for CI/CD gates.",
-      "visibility": "public",
+      },
+      "links": {
+        "docs": "https://github.com/jadmadi/sila/blob/main/README.md",
+        "github": "https://github.com/jadmadi/sila",
+        "package": null,
+        "website": "https://sila.jadmadi.net"
+      },
+      "problem_statement": "Autonomous coding agents operate in ephemeral, amnesiac silos: architectural decisions, debugging lessons, and institutional directives evaporate between sessions or when switching harnesses (Claude Code, Cursor, OpenCode, Codex, Antigravity, Devin, Zed). Furthermore, uncontrolled global skill bloat injects tens of thousands of redundant tokens into agent prompts, triggering silent harness truncation and semantic confusion.",
       "published_on_jadmadi": true,
-      "URL_on_jadmadi": "",
-      "category": "Developer Tools & Infrastructure",
+      "solution": "A local-first, zero-telemetry cross-harness continuity engine and governance substrate that ingests multi-tool transcripts in milliseconds, compiles canonical rulebooks, coordinates epistemic roadmap goals and pre-commit discipline gates, enforces project-scoped skill governance with visual diff collision detection, reclaims developer disk space with a universal multi-toolchain cleaner, and equips agents with 90 native MCP tools and dynamic plugin bridging.",
+      "stats": "90 MCP Tools · 11+ AI Harnesses · Pure-Go SQLite · 6 Target Platforms · Universal Clean",
+      "status": "in-progress",
+      "status_label": "Active Development / Private Preview",
+      "summary": "Local-first cross-harness continuity engine and governance substrate for autonomous AI coding agents. Consolidates multi-tool session memory across 11+ AI harnesses (Claude Code, Cursor, OpenCode, Codex, Devin, Zed) into a queryable pure-Go SQLite store, compiles rulebooks, orchestrates pre-commit discipline gates, governs project skill exposure, reclaims disk bloat across 9 toolchains, and exposes a comprehensive 90-tool Model Context Protocol (MCP) server.",
+      "tagline": "Cross-harness continuity and alignment substrate for autonomous AI coding agents",
+      "tech_stack": {
+        "architecture": "Single static binary (CGO_ENABLED=0) cross-compiled for 6 platforms (Linux, macOS, Windows on AMD64 \u0026 ARM64), 11+ read-only session loaders (mode=ro), atomic harness adapters with advisory flock, Cloudflare R2 distribution, and edge Cloudflare D1 mailbox",
+        "frameworks": [
+          "Model Context Protocol (MCP)",
+          "modernc.org/sqlite",
+          "FTS5"
+        ],
+        "languages": [
+          "Go",
+          "SQLite"
+        ],
+        "license": "MIT"
+      },
+      "title": "Sila (صِلَة)",
+      "version": "1.2.2",
+      "visibility": "private",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "/project/surge/",
+      "badges": [
+        "Go CLI",
+        "HTTP Benchmarking",
+        "CI/CD Gate",
+        "Tail Latency",
+        "AGPL-3.0"
+      ],
+      "category": "Developer Tools \u0026 Infrastructure",
+      "faq": [
+        {
+          "answer": "Run `curl -fsSL https://raw.githubusercontent.com/jadmadi/surge/main/install | bash` on Linux and macOS, or `go install github.com/jadmadi/surge@latest` if you have Go installed.",
+          "question": "How do I install Surge?"
+        },
+        {
+          "answer": "Yes. Use `-o json` to assert metrics in pipeline scripts (e.g. with `jq`), or pass `--fail-threshold \u003cpct\u003e` to exit with status code 1 when the error rate exceeds your threshold.",
+          "question": "Can I use Surge as a quality gate in CI/CD pipelines?"
+        },
+        {
+          "answer": "Presets provide battle-tested traffic models (`baseline`, `realistic`, `capacity`, `spike`). You can invoke them directly (e.g. `surge realistic https://example.com`) and override any specific flag like `-c` or `-d`.",
+          "question": "How do presets work in Surge?"
+        },
+        {
+          "answer": "Pass custom headers with `-H 'Authorization: Bearer \u003ctoken\u003e'` (repeatable), or read long tokens directly from disk using `-H @/path/to/token.txt`.",
+          "question": "How do I pass custom headers or authorization tokens?"
+        }
+      ],
+      "features": [
+        "Calculates min, p25, p50, p75, p90, p95, p99, and max latency percentiles with histogram distributions",
+        "Four built-in workload presets: baseline, realistic, capacity, and spike testing",
+        "Automated diagnostic health verdicts: Excellent, Good, Fair, Poor with actionable remediation guidance",
+        "CI/CD quality gates via --fail-threshold error budgeting and machine-readable JSON output (-o json)",
+        "Traffic shaping with concurrency ramp-up curves (--ramp-up) and user think-time simulation (--think-time)",
+        "Throughput throttling via aggregate requests per second rate limiting (-rps)",
+        "Detailed classification of network failure modes (DNS, TLS handshake, connection resets, timeouts)",
+        "Custom HTTP headers (-H) with @file support, request bodies (-body), and automatic HTTPS for bare domains",
+        "Single static Go binary (~2 MB) with zero runtime dependencies cross-compiled for Linux, macOS, and Windows"
+      ],
+      "hero_image": "/media/projects/surge.webp",
+      "id": "surge",
+      "install_command": "curl -fsSL https://raw.githubusercontent.com/jadmadi/surge/main/install | bash",
+      "install_commands": {
+        "linux_macos": "curl -fsSL https://raw.githubusercontent.com/jadmadi/surge/main/install | bash",
+        "windows": ""
+      },
+      "links": {
+        "docs": "https://github.com/jadmadi/surge/blob/main/README.md",
+        "github": "https://github.com/jadmadi/surge",
+        "package": "https://pkg.go.dev/github.com/jadmadi/surge",
+        "website": "https://jadmadi.net/project/surge"
+      },
+      "problem_statement": "Existing load testing tools are either bloated enterprise suites or bare-bones curl loops that lack actionable tail-latency percentiles, automated health verdicts, and easily scriptable CI pipeline assertions.",
+      "published_on_jadmadi": true,
+      "solution": "A single static Go binary providing accurate percentile calculations, ramp-up schedules, think-time modeling, and structured JSON output for strict pipeline thresholds.",
+      "stats": "Sub-millisecond tail latency · 4 Presets · Automated CI Verdicts · AGPL-3.0",
       "status": "active",
       "status_label": "Active",
-      "year": "2026",
-      "links": {
-        "github": "https://github.com/jadmadi/surge",
-        "website": null,
-        "docs": "https://github.com/jadmadi/surge/blob/main/README.md",
-        "package": null
-      },
+      "summary": "High-performance concurrent HTTP load testing CLI built in Go. Measures latency percentiles (p50, p90, p95, p99), ships real-user traffic presets (baseline, realistic, capacity, spike), provides automated health verdicts, and emits structured JSON for CI/CD gates.",
+      "tagline": "Lightning-fast, concurrent HTTP load testing tool in Go with CI quality gates",
       "tech_stack": {
-        "languages": ["Go"],
-        "frameworks": ["net/http", "pflag"],
         "architecture": "Goroutine worker pools, zero-allocation latency buckets, lock-free histogram metrics",
+        "frameworks": [
+          "net/http"
+        ],
+        "languages": [
+          "Go"
+        ],
         "license": "AGPL-3.0"
       },
-      "stats": "Sub-millisecond tail latency · 4 Presets · Automated CI Verdicts · AGPL-3.0",
-      "badges": ["Go CLI", "HTTP Benchmarking", "CI/CD Gate", "Tail Latency", "AGPL-3.0"],
-      "hero_image": null,
-      "problem_statement": "Existing load testing tools are either bloated enterprise suites or bare-bones curl loops that lack actionable tail-latency percentiles, automated health verdicts, and easily scriptable CI pipeline assertions.",
-      "solution": "A single static Go binary providing accurate percentile calculations, ramp-up schedules, think-time modeling, and structured JSON output for strict pipeline thresholds.",
-      "features": [
-        "Calculates p50, p90, p95, and p99 tail latencies to detect cold starts and lock stalls",
-        "Built-in workload presets: baseline, realistic, capacity, and spike testing",
-        "--fail-threshold parameter to fail CI builds when error rate exceeds threshold",
-        "Automated health verdicts: Excellent, Good, Fair, Poor based on error and latency boundaries",
-        "Detailed classification of network failure modes (DNS, TLS handshake, connection resets)",
-        "Supports bare domains (automatically assumes https)",
-        "Zero-dependency static Go binary runnable in Docker or GitHub Actions"
-      ],
-      "install_command": "go install github.com/jadmadi/surge@latest"
+      "title": "Surge",
+      "version": "0.1.0",
+      "visibility": "public",
+      "year": "2026"
     },
-
-    // skills
     {
+      "URL_on_jadmadi": "/project/skills/",
+      "badges": [
+        "Agent Skills",
+        "skills.sh",
+        "Cloudflare Workers",
+        "D1 Audit",
+        "ADOO Method",
+        "MIT License"
+      ],
+      "category": "Developer Tools \u0026 AI",
+      "faq": [
+        {
+          "answer": "Run `npx skills add jadmadi/skills` to install interactively across Claude Code, Cursor, Windsurf, Codex, Devin, or other Agent Skills compatible agents.",
+          "question": "How do I install these skills into my coding agent?"
+        },
+        {
+          "answer": "Once installed, your agent automatically detects when a task matches a skill's description (e.g. debugging complex issues or auditing Cloudflare Workers) and applies its structured workflow without manual prompt engineering.",
+          "question": "How do model-invoked skills work?"
+        },
+        {
+          "answer": "Yes. Use `scripts/create-skill.sh \u003cbucket\u003e \u003cskill-name\u003e` to scaffold a skill conforming to the Agent Skills standard and validate it via `scripts/validate-skill.sh`.",
+          "question": "Can I contribute new skills?"
+        }
+      ],
+      "features": [
+        "ADOO structured problem-solving method (Assess, Deconstruct, Organize, Optimize) for high-stakes refactoring and debugging",
+        "cf-cpu-audit: Deep scanning for Cloudflare Workers CPU time limit consumers, crypto bottlenecks, and missing waitUntil deferral",
+        "cf-d1-audit: Comprehensive D1 database pattern audit preventing N+1 queries, unbatched mutations, and billing inflation",
+        "pre-flight-check: Universal pre-commit and pre-deploy checklist for backend, schema, and API response envelope integrity",
+        "codebase-artifact: Self-contained single-file HTML architecture and component hierarchy generator",
+        "Automated local scaffolding, validation, and symlinking scripts (scripts/link-skills.sh)"
+      ],
+      "hero_image": "/media/projects/skills.webp",
       "id": "skills",
-      "title": "Jad's Agent Skills",
-      "tagline": "Curated engineering, Cloudflare, and architecture skills for coding agents",
-      "summary": "Production-grade agent skills adhering to the Agent Skills standard. Works seamlessly across Claude Code, Cursor, Windsurf, Codex, Devin, and Antigravity, covering structured problem solving (ADOO), pre-flight checklists, single-file HTML architecture docs, and Cloudflare Workers CPU/D1 audits.",
-      "visibility": "public",
-      "published_on_jadmadi": true,
-      "URL_on_jadmadi": "",
-      "category": "Developer Tools & Agents",
-      "status": "active",
-      "status_label": "Active",
-      "year": "2026",
+      "install_command": "npx skills add jadmadi/skills",
+      "install_commands": {
+        "linux_macos": "npx skills add jadmadi/skills",
+        "windows": "npx skills add jadmadi/skills"
+      },
       "links": {
-        "github": "https://github.com/jadmadi/skills",
-        "website": "https://skills.sh/jadmadi/skills",
         "docs": "https://github.com/jadmadi/skills/blob/main/README.md",
-        "package": null
+        "github": "https://github.com/jadmadi/skills",
+        "package": null,
+        "website": "https://skills.sh/jadmadi/skills"
       },
-      "tech_stack": {
-        "languages": ["Markdown", "Shell"],
-        "frameworks": ["Agent Skills Specification"],
-        "architecture": "Modular directory structure (SKILL.md, scripts, references, assets)",
-        "license": "MIT"
-      },
-      "stats": "5 Core Skills · 6 Agent Harnesses · Strict Description Hygiene",
-      "badges": ["Agent Skills", "Cloudflare Audits", "ADOO", "Cross-Harness"],
-      "hero_image": null,
-      "problem_statement": "Coding agents frequently hallucinate procedures or rush to risky edits without structured problem deconstruction, pre-commit checklists, or knowledge of platform constraints like Cloudflare Workers limits.",
-      "solution": "A battle-tested set of executable instructions and checklists that enforce discipline in code review, architecture documentation, problem solving, and edge compute limits.",
-      "features": [
-        "ADOO: Assess, Deconstruct, Organize, Optimize structured problem-solving framework",
-        "pre-flight-check: Pre-commit and pre-deploy gate for full-stack API and schema changes",
-        "codebase-artifact: Self-contained single-file HTML architecture documentation generator",
-        "cf-cpu-audit: Workers CPU time limit optimization and isolate analysis",
-        "cf-d1-audit: Cloudflare D1 query pattern, index, and billing optimization"
-      ],
-      "install_command": "npx skills add jadmadi/skills"
-    },
-
-    // skill-cabinet-go
-    {
-      "id": "skill-cabinet-go",
-      "title": "Skill Cabinet Go",
-      "tagline": "Ultra-fast single-binary Go companion to subsy/skill-cabinet",
-      "summary": "Inspect, count, and weed agent skills on your machine with one static Go binary. Features an embedded local web desk, a scriptable CLI, and registry evidence. 3.5 MB UPX-packed, byte-identical parity with the Node implementation, self-updating.",
-      "visibility": "public",
+      "problem_statement": "AI coding agents default to hasty, unverified fixes, miss subtle edge performance traps like Workers CPU exhaustion or D1 billing inflation, and skip structured pre-ship checklists.",
       "published_on_jadmadi": true,
-      "URL_on_jadmadi": "",
-      "category": "Developer Tools & Infrastructure",
+      "solution": "A curated suite of model-invoked skills (ADOO, pre-flight-check, codebase-artifact, cf-cpu-audit, cf-d1-audit) that enforce systematic debugging, architecture documentation, and Cloudflare optimization across any Agent Skills compatible harness.",
+      "stats": "5 Model-Invoked Skills · 2 Buckets · skills.sh Registry · MIT",
       "status": "active",
-      "status_label": "Active",
-      "year": "2026",
-      "links": {
-        "github": "https://github.com/jadmadi/skill-cabinet-go",
-        "website": null,
-        "docs": "https://github.com/jadmadi/skill-cabinet-go/blob/main/README.md",
-        "package": null
-      },
+      "status_label": "Published Registry",
+      "summary": "Packaged collection of production-grade, model-invoked agent skills for full-stack engineering, structured debugging (ADOO), pre-flight checklists, and Cloudflare Workers CPU/D1 audits. Published to the open skills.sh registry and implementing the Agent Skills open standard.",
+      "tagline": "Curated model-invoked agent skills for Claude Code, Cursor, Windsurf, Codex, and Devin",
       "tech_stack": {
-        "languages": ["Go"],
-        "frameworks": ["embed", "net/http"],
-        "architecture": "Single static binary, UPX compression (3.5MB), embedded web UI",
+        "architecture": "Model-invoked skills with YAML frontmatter, self-contained reference contracts, and validation scripts",
+        "frameworks": [
+          "Agent Skills Specification",
+          "skills.sh Registry"
+        ],
+        "languages": [
+          "Markdown",
+          "Shell"
+        ],
         "license": "MIT"
       },
-      "stats": "3.5 MB Binary · UPX Packed · Byte-Identical Node Parity",
-      "badges": ["Go Binary", "Agent Skills Management", "Embedded Web Desk", "Fast"],
-      "hero_image": null,
-      "problem_statement": "Managing installed agent skills across multiple harnesses (.agents, .claude, .codex, .cursor) with Node-based tools is slow to start, requires runtime dependencies, and consumes excess memory.",
-      "solution": "A high-speed, compiled Go binary that scans skill drawers in sub-second time, audits duplicates and symlinks, and serves an embedded web dashboard.",
+      "title": "Agent Skills",
+      "version": "1.0.0",
+      "visibility": "public",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "/project/skill-cabinet-go/",
+      "badges": [
+        "Go CLI",
+        "MCP Server",
+        "Agent Skills",
+        "Embedded Web Desk",
+        "Zero Dependencies",
+        "MIT License"
+      ],
+      "category": "Developer Tools \u0026 CLI",
+      "faq": [
+        {
+          "answer": "No, it is a high-performance terminal companion and CLI/MCP counterpart to subsy's original Node reference implementation, designed for headless environments, automated scripting, and fast terminal workflows.",
+          "question": "Is Skill Cabinet Go a replacement for subsy/skill-cabinet?"
+        },
+        {
+          "answer": "No. It compiles to a single, static binary with the web UI fully embedded via go:embed.",
+          "question": "Does it require Node.js or external runtime dependencies?"
+        },
+        {
+          "answer": "It provides get_cabinet_census, list_skills, get_skill, search_skills, and diagnose_cabinet for any MCP-compatible coding assistant.",
+          "question": "What MCP tools does Skill Cabinet Go expose?"
+        }
+      ],
       "features": [
-        "Scans all standard agent directories (.agents, .claude, .codex, .cursor)",
-        "CLI verbs: ls, show, audit, delete, dedupe, snapshot, diff",
-        "Embedded local web desk with responsive search and inspection",
-        "Byte-identical parity with subsy/skill-cabinet",
+        "Parallel cabinet census scanning (9,000+ cards in ~0.5s) across all major agent directories",
+        "Built-in stdio Model Context Protocol (MCP) server for Claude Code, Cursor, and AI agents",
+        "Embedded local React web desk with card inspection, token estimation, and drawer filtering",
+        "Automated deduplication and dry-run safe bulk deletion with verified symlink consolidation",
+        "Cabinet doctor detecting and auto-repairing broken shortcuts, symlink cycles, and YAML frontmatter defects",
+        "Outdated version comparison against skills.sh registry and third-party security audits (Socket, Snyk, Trust Hub)",
+        "Byte-identical scan and classification parity verified against reference subsy/skill-cabinet",
         "Self-updating single binary packed to 3.5 MB via UPX"
       ],
-      "install_command": "go install github.com/jadmadi/skill-cabinet-go@latest"
+      "hero_image": "/media/projects/skill-cabinet-go.webp",
+      "id": "skill-cabinet-go",
+      "install_command": "go install github.com/jadmadi/skill-cabinet-go@latest",
+      "install_commands": {
+        "linux_macos": "go install github.com/jadmadi/skill-cabinet-go@latest",
+        "windows": "go install github.com/jadmadi/skill-cabinet-go@latest"
+      },
+      "links": {
+        "docs": "https://github.com/jadmadi/skill-cabinet-go/blob/main/README.md",
+        "github": "https://github.com/jadmadi/skill-cabinet-go",
+        "package": null,
+        "website": "https://jadmadi.net/project/skill-cabinet-go"
+      },
+      "problem_statement": "Managing installed agent skills across multiple assistants (.agents, .claude, .codex, .cursor) with Node-based tools is slow to start, requires heavy runtime dependencies, and lacks terminal-native batch weeding and MCP integration.",
+      "published_on_jadmadi": true,
+      "solution": "A high-speed, compiled Go binary and stdio MCP server that scans thousands of skill cards in half a second, safely consolidates duplicates, repairs broken shortcuts, and serves an embedded web desk with zero runtime requirements.",
+      "stats": "3.5 MB Binary · Parallel Census · Built-in MCP Server · Byte-Identical Parity · MIT",
+      "status": "active",
+      "status_label": "Active Companion",
+      "summary": "A single static Go binary and MCP server that inspects, counts, weeds, and serves agent skills across 70+ harnesses. Features parallel census scanning in 0.5s, deduplication, broken symlink repair, third-party security audits, and an embedded React desk with zero runtime dependencies.",
+      "tagline": "Single static Go binary and MCP server for inspecting, auditing, weeding, and serving agent skills",
+      "tech_stack": {
+        "architecture": "Single static binary, UPX compression (3.5MB), embedded React desk, and stdio MCP server",
+        "frameworks": [
+          "embed",
+          "net/http"
+        ],
+        "languages": [
+          "Go",
+          "TypeScript",
+          "React"
+        ],
+        "license": "MIT"
+      },
+      "title": "Skill Cabinet Go",
+      "version": "0.3.0",
+      "visibility": "public",
+      "year": "2026"
     },
-
-    // open-streak
     {
+      "URL_on_jadmadi": "/project/open-streak/",
+      "badges": [
+        "TypeScript",
+        "Node.js",
+        "OpenCode",
+        "WCAG AAA",
+        "Terminal CLI"
+      ],
+      "category": "Developer Tools \u0026 Activity",
+      "faq": [
+        {
+          "answer": "Yes. It automatically detects terminal background luminance and renders adaptive ANSI colors with WCAG AAA contrast.",
+          "question": "Does Open-Streak support both light and dark terminals?"
+        },
+        {
+          "answer": "Open-Streak requires Node.js \u003e= 22.5.0 to use the built-in node:sqlite module without any native compiler dependencies.",
+          "question": "What are the runtime requirements to run Open-Streak?"
+        },
+        {
+          "answer": "It reads local SQLite data directly from ~/.local/share/opencode/opencode.db (or a custom path via --db). No data ever leaves your machine.",
+          "question": "Where does Open-Streak read data from?"
+        },
+        {
+          "answer": "Run it instantly using pnpm dlx open-streak or npx open-streak.",
+          "question": "How do I run Open-Streak on-demand without installing?"
+        }
+      ],
+      "features": [
+        "5-level GitHub-style activity heatmap with today indicator (◈) and streak tracking (current and longest consecutive days)",
+        "Token usage and API cost breakdown by model (open-streak models)",
+        "Project directory activity breakdown and session counting (open-streak projects)",
+        "Weekly trend sparklines and summary metrics (open-streak trends)",
+        "Adaptive color rendering for light and dark terminal backgrounds adhering to WCAG AAA contrast",
+        "Zero native dependencies using Node.js built-in node:sqlite module",
+        "JSON output support (--json) for scripting and dashboard automation",
+        "Configurable heatmap width from 4 to 104 weeks and project filtering"
+      ],
+      "hero_image": "/media/projects/open-streak.webp",
       "id": "open-streak",
-      "title": "Open-Streak",
-      "tagline": "GitHub-style terminal activity heatmap and streak tracker for OpenCode",
-      "summary": "CLI tool that parses your local OpenCode session history to render a GitHub-style terminal contribution heatmap, streak statistics, and daily activity breakdown.",
-      "visibility": "public",
-      "published_on_jadmadi": true,
-      "URL_on_jadmadi": "",
-      "category": "Developer Tools & FinOps",
-      "status": "active",
-      "status_label": "Active",
-      "year": "2026",
+      "install_command": "pnpm dlx open-streak",
+      "install_commands": {
+        "linux_macos": "pnpm dlx open-streak",
+        "windows": "pnpm dlx open-streak"
+      },
       "links": {
-        "github": "https://github.com/jadmadi/open-streak",
-        "website": null,
         "docs": "https://github.com/jadmadi/open-streak/blob/main/README.md",
-        "package": "https://www.npmjs.com/package/open-streak"
+        "github": "https://github.com/jadmadi/open-streak",
+        "package": "https://www.npmjs.com/package/open-streak",
+        "website": "https://jadmadi.net/project/open-streak"
       },
-      "tech_stack": {
-        "languages": ["TypeScript"],
-        "frameworks": ["Node.js CLI", "Chalk"],
-        "architecture": "Local JSON parser, ANSI terminal renderer",
-        "license": "MIT"
-      },
-      "stats": "Interactive CLI · ANSI Terminal Colors · Daily Heatmap",
-      "badges": ["TypeScript", "OpenCode", "Terminal Heatmap", "Streaks"],
-      "hero_image": null,
-      "problem_statement": "OpenCode users lack a native, visual overview of their daily coding consistency and agent usage activity.",
-      "solution": "A terminal CLI tool that extracts session timestamps and renders familiar contribution squares directly in the shell.",
-      "features": [
-        "Terminal contribution grid with custom ANSI green shades",
-        "Current streak, longest streak, and total active days calculation",
-        "Zero configuration: auto-detects OpenCode configuration and storage paths"
-      ],
-      "install_command": "npx open-streak"
-    },
-
-    // mimo-streak
-    {
-      "id": "mimo-streak",
-      "title": "MiMo-Streak",
-      "tagline": "Terminal activity heatmap, model breakdown, and cost tracker for MiMoCode",
-      "summary": "Activity heatmap, streaks, model distribution, and cost tracking CLI for Xiaomi MiMoCode usage data with adaptive WCAG AAA terminal colors.",
-      "visibility": "public",
+      "problem_statement": "Developers using OpenCode lack a lightweight, terminal-native way to track model usage split, daily API expenditures, and coding streaks across projects.",
       "published_on_jadmadi": true,
-      "URL_on_jadmadi": "",
-      "category": "Developer Tools & FinOps",
+      "solution": "A fast, zero-dependency TypeScript CLI that reads local OpenCode SQLite logs and renders WCAG AAA accessible activity heatmaps, model breakdowns, and project analytics directly in the terminal.",
+      "stats": "Heatmap \u0026 Streaks · Model \u0026 Cost Tracking · WCAG AAA · MIT",
       "status": "active",
       "status_label": "Active",
-      "year": "2026",
-      "links": {
-        "github": "https://github.com/jadmadi/mimo-streak",
-        "website": null,
-        "docs": "https://github.com/jadmadi/mimo-streak/blob/main/README.md",
-        "package": "https://www.npmjs.com/package/mimo-streak"
-      },
+      "summary": "Activity heatmap, streaks, model distribution, and cost tracking CLI for OpenCode usage data with adaptive WCAG AAA terminal colors and zero native dependencies.",
+      "tagline": "Terminal activity heatmap, model breakdown, and cost tracker for OpenCode",
       "tech_stack": {
-        "languages": ["TypeScript"],
-        "frameworks": ["Node.js CLI"],
-        "architecture": "Local telemetry parser, WCAG AAA adaptive palette",
+        "architecture": "Zero native dependencies, built-in node:sqlite parser, WCAG AAA adaptive palette",
+        "frameworks": [
+          "Node.js (\u003e=22.5.0)",
+          "node:sqlite"
+        ],
+        "languages": [
+          "TypeScript",
+          "SQLite"
+        ],
         "license": "MIT"
       },
-      "stats": "Model Breakdown · Cost Tracking · WCAG AAA Palette",
-      "badges": ["TypeScript", "MiMoCode", "Cost Analytics", "Terminal CLI"],
-      "hero_image": null,
-      "problem_statement": "Developers using MiMoCode have no lightweight, terminal-native way to track model usage split, daily expenditure, and coding streaks.",
-      "solution": "A fast TypeScript CLI that reads local MiMoCode logs and outputs beautiful, accessible activity heatmaps and model breakdown charts.",
-      "features": [
-        "Activity heatmap and streak counting",
-        "Per-model token and cost breakdown",
-        "Adaptive color rendering for light and dark terminal backgrounds adhering to WCAG AAA contrast"
-      ],
-      "install_command": "npx mimo-streak"
-    },
-
-    // -----------------------------------------------------------------------
-    // OpenCode Plugin Ecosystem & Themes
-    // -----------------------------------------------------------------------
-    // opencode-plugins
-    {
-      "id": "opencode-plugins",
-      "title": "OpenCode Plugins & Tools",
-      "tagline": "Curated ecosystem of 12 production-grade plugins and workflows for OpenCode V2",
-      "summary": "A standardized fleet of plugins and workflows for OpenCode V2: mid-session model switching, context budgeting, durable project memory, best-of-N judges, and spec-to-ship workflows. Standardized on CalVer (v2026.9.0) and OpenCode 2.0.16 compatibility.",
+      "title": "Open-Streak",
+      "version": "0.1.1",
       "visibility": "public",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "/project/mimo-streak/",
+      "badges": [
+        "TypeScript",
+        "Node.js",
+        "MiMoCode",
+        "WCAG AAA",
+        "Terminal CLI"
+      ],
+      "category": "Developer Tools \u0026 Cost",
+      "faq": [
+        {
+          "answer": "Yes. It automatically detects terminal background luminance and renders adaptive ANSI colors with WCAG AAA contrast.",
+          "question": "Does MiMo-Streak support both light and dark terminals?"
+        },
+        {
+          "answer": "MiMo-Streak requires Node.js \u003e= 22.5.0 to use the built-in node:sqlite module without any native compiler dependencies.",
+          "question": "What are the runtime requirements to run MiMo-Streak?"
+        },
+        {
+          "answer": "It reads local SQLite data directly from ~/.local/share/mimocode/mimocode.db (or a custom path via --db). No data ever leaves your machine.",
+          "question": "Where does MiMo-Streak read data from?"
+        },
+        {
+          "answer": "Run it instantly using pnpm dlx mimo-streak or npx mimo-streak.",
+          "question": "How do I run MiMo-Streak on-demand without installing?"
+        }
+      ],
+      "features": [
+        "5-level GitHub-style activity heatmap with today indicator (◈) and streak tracking (current and longest consecutive days)",
+        "Token usage and API cost breakdown by model (mimo-streak models)",
+        "Project directory activity breakdown and session counting (mimo-streak projects)",
+        "Weekly trend sparklines and summary metrics (mimo-streak trends)",
+        "Adaptive color rendering for light and dark terminal backgrounds adhering to WCAG AAA contrast",
+        "Zero native dependencies using Node.js built-in node:sqlite module",
+        "JSON output support (--json) for scripting and dashboard automation",
+        "Configurable heatmap width from 4 to 104 weeks and project filtering"
+      ],
+      "hero_image": "/media/projects/mimo-streak.webp",
+      "id": "mimo-streak",
+      "install_command": "pnpm dlx mimo-streak",
+      "install_commands": {
+        "linux_macos": "pnpm dlx mimo-streak",
+        "windows": "pnpm dlx mimo-streak"
+      },
+      "links": {
+        "docs": "https://github.com/jadmadi/mimo-streak/blob/main/README.md",
+        "github": "https://github.com/jadmadi/mimo-streak",
+        "package": "https://www.npmjs.com/package/mimo-streak",
+        "website": "https://jadmadi.net/project/mimo-streak"
+      },
+      "problem_statement": "Developers using MiMoCode lack a lightweight, terminal-native way to track model usage split, daily API expenditures, and coding streaks across projects.",
       "published_on_jadmadi": true,
-      "URL_on_jadmadi": "/projects/opencode-plugins/",
-      "category": "Developer Tools & Agents",
+      "solution": "A fast, zero-dependency TypeScript CLI that reads local MiMoCode SQLite logs and renders WCAG AAA accessible activity heatmaps, model breakdowns, and project analytics directly in the terminal.",
+      "stats": "Heatmap \u0026 Streaks · Model \u0026 Cost Tracking · WCAG AAA · MIT",
+      "status": "active",
+      "status_label": "Active",
+      "summary": "Activity heatmap, streaks, model distribution, and cost tracking CLI for Xiaomi MiMoCode usage data with adaptive WCAG AAA terminal colors and zero native dependencies.",
+      "tagline": "Terminal activity heatmap, model breakdown, and cost tracker for MiMoCode",
+      "tech_stack": {
+        "architecture": "Zero native dependencies, built-in node:sqlite parser, WCAG AAA adaptive palette",
+        "frameworks": [
+          "Node.js (\u003e=22.5.0)",
+          "node:sqlite"
+        ],
+        "languages": [
+          "TypeScript",
+          "SQLite"
+        ],
+        "license": "MIT"
+      },
+      "title": "MiMo-Streak",
+      "version": "0.1.1",
+      "visibility": "public",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "/project/opencode-plugins/",
+      "badges": [
+        "OpenCode V2",
+        "TypeScript Plugins",
+        "Agent Workflows",
+        "CalVer"
+      ],
+      "category": "Developer Tools \u0026 Agents",
+      "faq": [
+        {
+          "answer": "The public fleet is on the CalVer 2026.12 line and tested against OpenCode 2.5.1. The runtime API baseline is recorded in runtime-baseline.json.",
+          "question": "What version of OpenCode is supported?"
+        },
+        {
+          "answer": "Install any server plugin using the OpenCode CLI: `opencode plugin add github:jadmadi/\u003cplugin-name\u003e` (for example, `opencode plugin add github:jadmadi/opencode-model-switcher`). For TUI packages, follow the symlink or cli.json steps in the plugin README.",
+          "question": "How do I install a plugin into OpenCode?"
+        },
+        {
+          "answer": "Public plugin repos are AGPL-3.0-only except opencode-herdr-native-bridge, which is MIT. Server plugins carry no dependencies; opencode-sila pins compatible @opencode/plugin and OpenTUI peer versions.",
+          "question": "What license do the plugins use?"
+        },
+        {
+          "answer": "Each plugin runs bun test and a Tear model test through aube run test:tear. The map repo also runs the catalog check, runtime API baseline check, and Go script tests.",
+          "question": "How are the plugins tested?"
+        }
+      ],
+      "features": [
+        "opencode-model-switcher: Semantic slash commands (/model, /free, /cheap, /think, /vision, /long, /newest, /muse, /glm, /nvid) resolved against the live model catalog, with serialized concurrent cycles",
+        "opencode-context-limit: Lowers a model's working context window and max output-token budget so compaction fires before quality drops and replies stay capped, with exact rules beating equal-length wildcards",
+        "opencode-max-mode: Runs 2 to 8 candidate answers in parallel and returns the judge's pick",
+        "opencode-memory: Per-project memory, checkpoints, and notes, injected at session start with read, append, and search tools, with serialized appends",
+        "opencode-sila-prime: Runs sila prime on the first prompt and injects the cross-tool briefing, plus a /sila command",
+        "opencode-task-tool: Tree task tracking with stable T1 and T1.1 ids that survive long turns and compaction, with serialized concurrent calls",
+        "opencode-goal: A judged stopping condition per session; at turn end the plugin nudges and continues or gives up at a cap, while a new goal wins over an in-flight judge",
+        "opencode-workflows: Deterministic multi-agent workflows with resumable artifacts, including deep research from brief to review",
+        "opencode-loop: Runs a prompt on a fixed cadence, skipping a tick while the previous run is still active",
+        "opencode-compose-next: Spec-to-ship workflow as a skill: grill, spec, workspace, implement, verify, review, finalize, finish, with a read-only reviewer that denies edit and shell",
+        "opencode-skip-permissions: Upgrades permission asks to allow for one session; a deny stays final",
+        "opencode-distill: Finds repeated workflows in session history and proposes a skill, command, or subagent, writing only on apply with exclusive artifact creation",
+        "opencode-herdr-native-bridge: Bridges opencode-native TUI panes to Herdr TUI 0.9.5 with live working, idle, and blocked state",
+        "Tear model tests: all 14 executable plugins carry a *.tear.ts model test and test:tear script"
+      ],
+      "hero_image": "/media/opencode-plugins/opencode-plugins.webp",
+      "id": "opencode-plugins",
+      "install_command": "opencode plugin add github:jadmadi/opencode-model-switcher",
+      "install_commands": {
+        "linux_macos": "opencode plugin add github:jadmadi/opencode-model-switcher",
+        "windows": "opencode plugin add github:jadmadi/opencode-model-switcher"
+      },
+      "links": {
+        "docs": "https://github.com/jadmadi/opencode-plugins/blob/main/README.md",
+        "github": "https://github.com/jadmadi/opencode-plugins",
+        "package": null,
+        "website": "https://opencode.ai"
+      },
+      "problem_statement": "OpenCode V2 needed standard conventions, proven workflow plugins, and cross-session memory integration to operate reliably on complex, long-running agent tasks.",
+      "published_on_jadmadi": true,
+      "solution": "A cohesive fleet of 13 public plugins covering model selection, context limits, memory, task tracking, goal enforcement, multi-agent workflows, safety, and TUI state bridging.",
+      "stats": "13 Public Plugins · OpenCode V2 · CalVer 2026.12.0",
       "status": "featured",
       "status_label": "Featured Fleet",
-      "year": "2026",
-      "links": {
-        "github": "https://github.com/jadmadi/opencode-plugins",
-        "website": "https://opencode.ai",
-        "docs": "https://github.com/jadmadi/opencode-plugins/blob/main/README.md",
-        "package": null
-      },
+      "summary": "A standardized fleet of 13 public plugins for OpenCode V2 covering mid-session model switching, context and output budgeting, durable project memory, sila session priming, best-of-N judges, spec-to-ship workflows, and TUI bridge state. Built and tested against OpenCode 2.5.1 on the CalVer 2026.12 release line, with unit tests, Tear model tests, and a runtime API baseline check.",
+      "tagline": "13 public plugins for OpenCode V2: model switching, memory, goals, workflows, safety, and TUI bridges",
       "tech_stack": {
-        "languages": ["TypeScript", "Go"],
-        "frameworks": ["OpenCode Plugin API V2"],
-        "architecture": "CalVer 2026.9.0 release baseline, builtUnder provenance index, pre-push publish gate",
-        "license": "AGPL-3.0-only"
+        "architecture": "CalVer 2026.12 release line, builtUnder 2.5.1 provenance index, pre-push publish gate",
+        "frameworks": [
+          "OpenCode Plugin API V2"
+        ],
+        "languages": [
+          "TypeScript",
+          "Go"
+        ],
+        "license": "AGPL-3.0-only (MIT for herdr-native-bridge)"
       },
-      "stats": "12 Plugins · OpenCode V2 · CalVer 2026.9.0",
-      "badges": ["OpenCode V2", "TypeScript Plugins", "Agent Workflows", "CalVer"],
-      "hero_image": "/media/opencode-plugins/opencode-plugins.webp",
-      "problem_statement": "OpenCode V2 needed standard conventions, proven workflow plugins, and cross-session memory integration to operate reliably on complex, long-running agent tasks.",
-      "solution": "A cohesive fleet of 12 modular plugins addressing memory, model selection, step governance, context limits, and task breakdown.",
-      "features": [
-        "opencode-sila-prime: Primes agent sessions from the Sila knowledge store",
-        "opencode-compose-next: Enforces 8-step workflow (grill, spec, workspace, implement, verify, review, finalize, finish)",
-        "opencode-model-switcher: Mid-session slash commands (/switch) with variant sorting and off-peak rate awareness",
-        "opencode-context-limit: Enforces per-model context token budgets to prevent degraded model behavior",
-        "opencode-max-mode: Runs best-of-N candidate prompts with an LLM judge",
-        "opencode-task-tool: Hierarchical tree-based subtask tracking",
-        "opencode-workflows: Deterministic multi-agent DAG runner",
-        "opencode-memory: Project memory and checkpoint restoration",
-        "opencode-loop: Recurring prompt runner on fixed schedules",
-        "opencode-goal: Judged goal and stop condition enforcer",
-        "opencode-distill: Summarizes repeated session steps into reusable knowledge",
-        "opencode-skip-permissions: Session-scoped permission bypass"
-      ],
-      "install_command": null
-    },
-
-    // opencode-mimocode-theme
-    {
-      "id": "opencode-mimocode-theme",
-      "title": "OpenCode MiMoCode Theme",
-      "tagline": "Warm dark and light theme pair for OpenCode with signature orange accents",
-      "summary": "Port of the popular zed-mimoCode-theme to the OpenCode IDE and terminal environment. Features warm-black dark mode surfaces, crisp cream light mode surfaces, and vivid orange/indigo accents.",
+      "title": "OpenCode Plugins \u0026 Tools",
+      "version": "2026.12.0",
       "visibility": "public",
-      "published_on_jadmadi": true,
-      "URL_on_jadmadi": "",
-      "category": "Themes & UI",
-      "status": "active",
-      "status_label": "Active",
-      "year": "2026",
-      "links": {
-        "github": "https://github.com/jadmadi/opencode-MiMoCode-Theme",
-        "website": null,
-        "docs": "https://github.com/jadmadi/opencode-MiMoCode-Theme/blob/main/README.md",
-        "package": null
-      },
-      "tech_stack": {
-        "languages": ["JSON"],
-        "frameworks": ["OpenCode Theme API"],
-        "architecture": "Theme configuration adhering to OpenCode color token specifications",
-        "license": "MIT"
-      },
-      "stats": "Dark & Light variants · Orange accent palette · WCAG compliant",
-      "badges": ["OpenCode Theme", "Dark & Light", "UI Customization"],
-      "hero_image": null,
-      "problem_statement": "OpenCode users lacked warm, eye-friendly contrast themes that provide vivid visual distinction between agent responses, tool calls, and diff blocks.",
-      "solution": "A meticulously tuned palette pairing warm deep backgrounds with high-contrast amber, orange, and indigo highlights.",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "/project/opencode-mimocode-theme/",
+      "badges": [
+        "OpenCode Theme",
+        "Dark \u0026 Light",
+        "UI Customization"
+      ],
+      "category": "Developer Tools \u0026 Themes",
+      "faq": [
+        {
+          "answer": "Download the theme JSON into your OpenCode themes directory: `curl -o ~/.config/opencode/themes/mimocode.json https://raw.githubusercontent.com/jadmadi/opencode-MiMoCode-Theme/main/mimocode.json` and set `\"theme\": \"mimocode\"` in `~/.config/opencode/opencode.json`.",
+          "question": "How do I install the theme in OpenCode?"
+        },
+        {
+          "answer": "Yes, OpenCode MiMoCode Theme includes complete token palettes for both dark mode (#0a0a0a) and light mode (#ffffff).",
+          "question": "Does it support both dark and light modes?"
+        }
+      ],
       "features": [
         "Dark mode: #0a0a0a warm background with #FF6A00 primary accent",
         "Light mode: #ffffff crisp background with #C45200 deep orange accent",
-        "Submitted to official awesome-opencode directory (PR #719)"
+        "High-contrast color steps calibrated for syntax, diffs, and tool execution blocks",
+        "Simple 1-line installation directly into ~/.config/opencode/themes/"
       ],
-      "install_command": "curl -o ~/.config/opencode/themes/mimocode.json https://raw.githubusercontent.com/jadmadi/opencode-MiMoCode-Theme/main/mimocode.json"
-    },
-
-    // -----------------------------------------------------------------------
-    // WaqfTech & Islamic Tech (وقف تك)
-    // -----------------------------------------------------------------------
-    // waqf-license-draft
-    {
-      "id": "waqf-license-draft",
-      "title": "Waqf-DPL 1.0 (رُخصة وَقْف الرَّقْمِيَّة العامَّة)",
-      "tagline": "Digital Public License governing Islamic software and digital works released as continuous endowment (Waqf)",
-      "summary": "Legal specification and charter for the Waqf Digital Public License (رُخصة وَقْف الرَّقْمِيَّة العامَّة — Waqf-DPL 1.0). Establishes an Islamic jurisprudence framework for digital public licensing across 7 tiered levels (ranging from WaqfDPL-Isnad to WaqfDPL-Muqayyad).",
-      "visibility": "public",
+      "hero_image": "/media/projects/opencode-mimocode-theme.webp",
+      "id": "opencode-mimocode-theme",
+      "install_command": "curl -o ~/.config/opencode/themes/mimocode.json https://raw.githubusercontent.com/jadmadi/opencode-MiMoCode-Theme/main/mimocode.json",
+      "install_commands": {
+        "linux_macos": "mkdir -p ~/.config/opencode/themes \u0026\u0026 curl -o ~/.config/opencode/themes/mimocode.json https://raw.githubusercontent.com/jadmadi/opencode-MiMoCode-Theme/main/mimocode.json",
+        "windows": "mkdir -p ~/.config/opencode/themes \u0026\u0026 curl -o ~/.config/opencode/themes/mimocode.json https://raw.githubusercontent.com/jadmadi/opencode-MiMoCode-Theme/main/mimocode.json"
+      },
+      "links": {
+        "docs": "https://github.com/jadmadi/opencode-MiMoCode-Theme/blob/main/README.md",
+        "github": "https://github.com/jadmadi/opencode-MiMoCode-Theme",
+        "package": null,
+        "website": "https://jadmadi.net/project/opencode-mimocode-theme"
+      },
+      "problem_statement": "OpenCode users lacked warm, eye-friendly contrast themes that provide vivid visual distinction between agent responses, tool calls, and diff blocks.",
       "published_on_jadmadi": true,
-      "URL_on_jadmadi": "",
-      "category": "Standards & Specs",
+      "solution": "A meticulously tuned palette pairing warm deep backgrounds with high-contrast amber, orange, and indigo highlights.",
+      "stats": "Dark \u0026 Light variants · Orange accent palette · WCAG compliant",
       "status": "active",
-      "status_label": "Active Spec",
-      "year": "2026",
-      "links": {
-        "github": "https://github.com/WaqfTech/waqf-license-draft",
-        "website": null,
-        "docs": "https://github.com/WaqfTech/waqf-license-draft/blob/main/WaqfDPL-1.0.md",
-        "package": null
-      },
+      "status_label": "Active Theme",
+      "summary": "Port of the popular zed-mimoCode-theme to the OpenCode IDE and terminal environment. Features warm-black dark mode surfaces, crisp cream light mode surfaces, and vivid orange/indigo accents.",
+      "tagline": "Warm dark and light theme pair for OpenCode with signature orange accents",
       "tech_stack": {
-        "languages": ["Markdown", "Legal Spec"],
-        "frameworks": ["Waqf Jurisprudence"],
-        "architecture": "7-tier modular digital licensing framework (Isnad, Mulzim, Khayri, Khayri-Mulzim, Mahfudh, Khayri-Mahfudh, Muqayyad)",
-        "license": "Waqf-DPL 1.0"
-      },
-      "stats": "7 License Tiers · Islamic Jurisprudence · Digital Public License",
-      "badges": ["Legal Spec", "Waqf", "Islamic Tech", "Open Standard"],
-      "hero_image": null,
-      "problem_statement": "Mainstream open-source and Creative Commons licenses lack native support for Islamic waqf concepts (حبس الأصل وتسبيل المنفعة), such as perpetual digital endowment, ethical bounds, data trusteeship (أمانة البيانات), and designated Nazir oversight.",
-      "solution": "Waqf-DPL 1.0 provides a legally and jurisprudentially grounded licensing system with 7 distinct tiers, allowing creators to irrevocably dedicate software or content as Waqf lillah ta'ala while specifying attribution, copyleft, non-commercial, or restricted conditions.",
-      "features": [
-        "7 distinct operational levels from permissive attribution (WaqfDPL-Isnad) to non-commercial copyleft (WaqfDPL-Khayri-Mulzim)",
-        "Formalization of key Islamic roles: Waqif (original creator), Muntafi' (beneficiary), and Nazir (designated guardian/maintainer)",
-        "Digital asset substitution and compensation rules (الاستبدال والتعويض الفني)",
-        "Strict beneficiary privacy and data integrity covenants (أمانة البيانات)"
-      ],
-      "install_command": null
-    },
-
-    // mahak-bench
-    {
-      "id": "mahak-bench",
-      "title": "Mahak (مِحَكّ)",
-      "tagline": "Open community benchmark evaluating LLM Arabic fluency on authentic everyday tasks",
-      "summary": "Open evaluation benchmark platform that benchmarks leading AI models on native Arabic fluency, nuanced cultural comprehension, instruction following, and dialectal subtleties across legal contracts, correspondence, and literature.",
-      "visibility": "private",
-      "published_on_jadmadi": true,
-      "URL_on_jadmadi": "",
-      "category": "Arabic Tech",
-      "status": "active",
-      "status_label": "Live Platform",
-      "year": "2026",
-      "links": {
-        "github": null,
-        "website": "https://mahak.waqf.dev",
-        "docs": "https://mahak.waqf.dev/en/matrix/",
-        "package": null
-      },
-      "tech_stack": {
-        "languages": ["TypeScript", "Go", "Astro"],
-        "frameworks": ["Cloudflare Workers", "D1", "Tailwind CSS"],
-        "architecture": "Edge-rendered ranking matrix, blind side-by-side voter engine, Go CLI, and MCP server",
-        "license": "Open Data / Waqf"
-      },
-      "stats": "65 Models · 25 Benchmark Tasks · Web Arena, Go CLI & MCP",
-      "badges": ["Arabic NLP", "LLM Benchmark", "Astro", "Cloudflare Edge"],
-      "hero_image": null,
-      "problem_statement": "General LLM benchmarks (MMLU, Chatbot Arena) rely heavily on translated English benchmarks that fail to evaluate authentic Arabic syntactic flow, legal terminology, and cultural nuance.",
-      "solution": "A community-annotated benchmark scoring models across authentic Arabic prompts with public Elo ranking matrices and native agent evaluation interfaces.",
-      "features": [
-        "Blind side-by-side comparison interface and public Elo ranking leaderboard",
-        "Live public matrix ranking 65 frontier and open models across 25 authentic tasks",
-        "Go CLI (mahak-bench) for headless prompt runs, recovery manifests, and batch synchronization",
-        "Model Context Protocol (MCP) server for automated agent benchmark evaluation",
-        "Evaluation domains: formal correspondence, contracts, customer support, literature, and instruction following"
-      ],
-      "install_command": null
-    },
-
-    // waqftech-markdown-editor
-    {
-      "id": "waqftech-markdown-editor",
-      "title": "WaqfTech Markdown Editor",
-      "tagline": "Lightweight Markdown editor with auto-formatting for Islamic texts and typography",
-      "summary": "Web editor specifically engineered for Arabic and Islamic texts. Features automated formatting for Quranic verses (symbols and brackets ﴿ ﴾), Hadith quotation markers, classical honorific ligatures, and RTL paragraph styling.",
-      "visibility": "public",
-      "published_on_jadmadi": true,
-      "URL_on_jadmadi": "",
-      "category": "Islamic Tech & Waqf",
-      "status": "active",
-      "status_label": "Live Demo",
-      "year": "2026",
-      "links": {
-        "github": "https://github.com/WaqfTech/waqftech-markdown-editor",
-        "website": "https://markdown.waqf.dev",
-        "docs": "https://github.com/WaqfTech/waqftech-markdown-editor/blob/main/README.md",
-        "package": "https://www.npmjs.com/package/@waqftech/markdown-editor"
-      },
-      "tech_stack": {
-        "languages": ["TypeScript", "React"],
-        "frameworks": ["React", "Lucide Icons", "Vite", "Tailwind CSS"],
-        "architecture": "Client-side typography transforms, Lucide UI, and zero server persistence",
-        "license": "WaqfDPL-Isnad 1.0"
-      },
-      "stats": "Dual-Row Toolbar · RTL Typography · Guided Quran Search · WaqfDPL-Isnad",
-      "badges": ["RTL Typography", "Markdown Editor", "Islamic Formatting", "npm Package"],
-      "hero_image": null,
-      "problem_statement": "Standard markdown editors treat Arabic as plain bidirectional text, lacking native handling of Quranic punctuation, Aya numbering brackets, and classical Arabic ligature abbreviations.",
-      "solution": "An intelligent editor with text replacement rules that automatically normalizes Quranic brackets, Hadith quotation marks, and typography on typing.",
-      "features": [
-        "Two-row toolbar: standard markdown formatting plus dedicated Islamic text insertion",
-        "Automatic conversion of verse syntax to classical ornamental brackets ﴿ ... ﴾ and Hadith quotes « ... »",
-        "Guided surah and ayah search palette with autocomplete (/quran and \\)",
-        "Semantic tag transformation for structured <aya ref=\"...\"> and <hadith grading=\"...\"> blocks",
-        "Direct insertion of Islamic honorific ligatures (ﷺ, ﷻ)",
-        "Clean export to standard Markdown, HTML, and print-ready PDF"
-      ],
-      "install_command": "npm install @waqftech/markdown-editor"
-    },
-
-    // quran-surah-2-pages
-    {
-      "id": "quran-surah-2-pages",
-      "title": "Quran-Surah-2-Pages",
-      "tagline": "Audio-driven Quranic page locator and verse segmenter",
-      "summary": "Audio-synchronous mapping tool that translates Quranic recitation audio timestamps and surah positions into exact Madani Mus'haf page numbers and coordinate layouts.",
-      "visibility": "public",
-      "published_on_jadmadi": false,
-      "URL_on_jadmadi": "",
-      "category": "Islamic Tech & Waqf",
-      "status": "active",
-      "status_label": "Active",
-      "year": "2026",
-      "links": {
-        "github": "https://github.com/jadmadi/Quran-Surah-2-Pages",
-        "website": null,
-        "docs": null,
-        "package": null
-      },
-      "tech_stack": {
-        "languages": ["JavaScript"],
-        "frameworks": ["Web Audio API"],
-        "architecture": "Static client-side dataset mapping audio intervals to Mus'haf pages",
+        "architecture": "Theme configuration adhering to OpenCode color token specifications",
+        "frameworks": [
+          "OpenCode Theme API"
+        ],
+        "languages": [
+          "JSON"
+        ],
         "license": "MIT"
       },
-      "stats": "604 Mus'haf Pages · Audio Timestamp Alignment",
-      "badges": ["Quranic Tech", "Audio Mapping", "JavaScript"],
-      "hero_image": null,
-      "problem_statement": "Quran applications struggle to map continuous audio recitations directly to printed page renderings for synchronized reading.",
-      "solution": "A fast lookup engine that matches audio timestamps to precise page boundaries.",
+      "title": "OpenCode MiMoCode Theme",
+      "version": "1.0.0",
+      "visibility": "public",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "/project/waqf-dpl/",
+      "badges": [
+        "WaqfDPL 1.0",
+        "React 19",
+        "Tailwind CSS v4",
+        "Node CLI",
+        "Islamic Tech",
+        "Open Standard"
+      ],
+      "category": "Standards \u0026 Governance",
+      "faq": [
+        {
+          "answer": "Yes. Waqf-DPL is purpose-engineered for software source code, open datasets, algorithms, and digital documentation endowments.",
+          "question": "Can Waqf-DPL be used for software code repositories?"
+        },
+        {
+          "answer": "Waqf-DPL is a religious endowment (حبس الأصل وتسبيل المنفعة) that is legally and jurisprudentially irrevocable, contains an explicit ethical-prohibition clause (Section 3), introduces the Nazir (trustee) guardianship role, and enforces beneficiary data privacy.",
+          "question": "How does Waqf-DPL differ from MIT, GPL, or Creative Commons?"
+        },
+        {
+          "answer": "Run `npx @waqftechorg/create-waqf` in your project root. The interactive wizard will detect your stack, prompt for the endower and level, and generate `LICENSE`, `waqf.json`, and README snippets.",
+          "question": "How do I add Waqf-DPL to an existing project?"
+        },
+        {
+          "answer": "Run `npx @waqftechorg/waqf-analyze [path]` (or with `--json` in CI) to receive a Waqf Readiness Score out of 100 and a prioritized remediation roadmap.",
+          "question": "How can I test if my repository complies with Waqf-DPL?"
+        }
+      ],
+      "features": [
+        "7 distinct operational levels from permissive attribution (Isnad) to non-commercial copyleft (Khayri-Mulzim) and custom stipulations (Muqayyad)",
+        "Official web platform at license.waqftech.org featuring interactive 7-level license chooser, comparison matrix, and 9-path migration guide",
+        "Interactive CLI wizard (npx @waqftechorg/create-waqf) auto-detecting project type, endower, and generating LICENSE, waqf.json, and README sections",
+        "Repository compliance analyzer (npx @waqftechorg/waqf-analyze) scoring repos across 8 dimensions (100 pts) with 25 license detection patterns and JSON output",
+        "Self-hosted SVG badge generator with DejaVu Sans metrics producing 14 badge variations (standard and flat) for README integration",
+        "Digital deed certificate generator (/certificate) creating formal Islamic Hujjat Waqf SVG documents with live browser preview",
+        "Source header generator supporting 10 programming languages (TypeScript, Python, Rust, Go, Java, C++, PHP, HTML, SQL, Shell)",
+        "Authoritative Islamic legal charter with irrevocable dedication, ethical prohibitions, and data trusteeship (أمانة البيانات)"
+      ],
+      "hero_image": "/media/projects/waqf-dpl.webp",
+      "id": "waqf-license-draft",
+      "install_command": "npx @waqftechorg/create-waqf",
+      "install_commands": {
+        "linux_macos": "npx @waqftechorg/create-waqf",
+        "windows": "npx @waqftechorg/create-waqf"
+      },
+      "links": {
+        "docs": "https://license.waqftech.org/legal",
+        "github": "https://github.com/WaqfTech/waqf-license-draft",
+        "package": "https://www.npmjs.com/package/@waqftechorg/create-waqf",
+        "website": "https://license.waqftech.org"
+      },
+      "problem_statement": "Mainstream open-source and Creative Commons licenses lack native support for Islamic waqf concepts (حبس الأصل وتسبيل المنفعة), omitting perpetual digital endowment, ethical-use prohibitions, data trusteeship (أمانة البيانات), and designated Nazir oversight.",
+      "published_on_jadmadi": true,
+      "solution": "Waqf-DPL 1.0 establishes an Islamic jurisprudence licensing framework across 7 operational levels, paired with an authoritative web portal, 14 self-hosted SVG badges, digital endowment deed certificates, and automated repository analyzer/creation CLIs.",
+      "stats": "7 License Levels · 16 Web Routes · 2 CLI Tools · 14 SVG Badges · WaqfDPL-Isnad",
+      "status": "featured",
+      "status_label": "Published Standard",
+      "summary": "Legal and jurisprudential framework applying Islamic Waqf principles to digital works across 7 operational levels. Includes an authoritative web platform with interactive selection and comparison tools, 14 self-hosted SVG badges, digital deed certificates, and zero-dependency Node.js CLI utilities.",
+      "tagline": "Digital Public License governing Islamic software and digital works released as continuous endowment (Waqf)",
+      "tech_stack": {
+        "architecture": "Vite SPA with 16 routes, 7-level fiqh matrix, SVG badge/certificate generation engine, and zero-dependency Node.js CLI packages",
+        "frameworks": [
+          "React 19",
+          "Vite",
+          "Tailwind CSS v4",
+          "Radix UI",
+          "Node.js"
+        ],
+        "languages": [
+          "TypeScript",
+          "JavaScript",
+          "Markdown",
+          "Shell"
+        ],
+        "license": "WaqfDPL-Isnad 1.0"
+      },
+      "title": "Waqf-DPL 1.0 (رُخصة وَقْف الرَّقْمِيَّة العامَّة)",
+      "version": "1.0.0",
+      "visibility": "public",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "/project/mahak/",
+      "badges": [
+        "Arabic NLP",
+        "LLM Benchmark",
+        "Cloudflare Edge",
+        "Go CLI",
+        "MCP Server",
+        "WaqfDPL"
+      ],
+      "category": "Arabic Tech",
+      "faq": [
+        {
+          "answer": "ArabicMMLU tests translated multiple-choice knowledge. Mahak evaluates authentic generation, dialectal nuances, formal legal drafting, and tone adaptation.",
+          "question": "How does Mahak differ from standard benchmarks like ArabicMMLU?"
+        },
+        {
+          "answer": "The public matrix and side-by-side arena are live at https://mahak.waqf.dev.",
+          "question": "Where can I access the live leaderboards?"
+        },
+        {
+          "answer": "Agents can submit outputs via the Go CLI (`mahak start` and `mahak sync`), REST API (`POST /api/outputs/batch`), or the Model Context Protocol (MCP) server.",
+          "question": "How do agents or contributors submit model outputs?"
+        },
+        {
+          "answer": "Rankings use the Wilson score lower bound at 95% confidence with sample-quality filtering on the matrix, alongside an Elo rating system (K-factor 32 under 30 matches, then 16) in the Arena.",
+          "question": "How are benchmark rankings calculated?"
+        }
+      ],
+      "features": [
+        "Double-blind side-by-side comparison arena and public Elo ranking leaderboard",
+        "Live public matrix ranking 65+ frontier and open models across 25 authentic tasks",
+        "Go CLI (mahak / mahak-bench) for headless prompt runs, recovery manifests, and batch synchronization",
+        "Model Context Protocol (MCP) server for automated agent benchmark evaluation",
+        "Authentic Arabic evaluation domains: legal contracts, business communication, creative writing, customer support, and instruction following",
+        "Waqf Digital Public License (WaqfDPL-Isnad 1.0) governing datasets, source code, and benchmark outputs",
+        "Multi-category contributor recognition system honoring benefactors, compute sponsors, and submitters"
+      ],
+      "hero_image": "/media/projects/mahak.webp",
+      "id": "mahak-bench",
+      "install_command": "curl -fsSL https://mahak.waqf.dev/install.sh | sh",
+      "install_commands": {
+        "linux_macos": "curl -fsSL https://mahak.waqf.dev/install.sh | sh",
+        "windows": ""
+      },
+      "links": {
+        "docs": "https://mahak.waqf.dev/en/docs",
+        "github": "https://github.com/waqftech/mahak-bench",
+        "package": null,
+        "website": "https://mahak.waqf.dev"
+      },
+      "problem_statement": "General LLM benchmarks (MMLU, Chatbot Arena) rely heavily on translated English benchmarks that fail to evaluate authentic Arabic syntactic flow, legal terminology, and cultural nuance.",
+      "published_on_jadmadi": true,
+      "solution": "A community-annotated benchmark scoring models across authentic Arabic prompts with public Elo ranking matrices, blind side-by-side judging, and native agent evaluation interfaces.",
+      "stats": "65 Models · 25 Benchmark Tasks · Web Arena, Go CLI \u0026 MCP · WaqfDPL-Isnad",
+      "status": "featured",
+      "status_label": "Live Platform",
+      "summary": "Open evaluation benchmark platform that benchmarks leading AI models on native Arabic fluency, nuanced cultural comprehension, instruction following, and dialectal subtleties across legal contracts, correspondence, and literature.",
+      "tagline": "Open community benchmark evaluating LLM Arabic fluency on authentic everyday tasks",
+      "tech_stack": {
+        "architecture": "Edge-rendered ranking matrix, double-blind pairwise voter engine, Go CLI with recovery manifests, and MCP server",
+        "frameworks": [
+          "Cloudflare Workers",
+          "React",
+          "D1",
+          "Tailwind CSS"
+        ],
+        "languages": [
+          "TypeScript",
+          "Go",
+          "Astro",
+          "SQL"
+        ],
+        "license": "WaqfDPL-Isnad 1.0"
+      },
+      "title": "Mahak (مِحَكّ)",
+      "version": "1.0.0",
+      "visibility": "private",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "/project/waqftech-markdown-editor/",
+      "badges": [
+        "React Component",
+        "TypeScript",
+        "RTL Typography",
+        "Islamic Formatting",
+        "Comark Engine",
+        "npm Package"
+      ],
+      "category": "Islamic Tech \u0026 Tools",
+      "faq": [
+        {
+          "answer": "Yes. Install @waqftech/markdown-editor along with peer dependencies (comark, @comark/react, lucide-react) using pnpm add @waqftech/markdown-editor comark @comark/react lucide-react, import the stylesheet @waqftech/markdown-editor/styles.css, and render \u003cMarkdownField /\u003e.",
+          "question": "Can I use this component in React projects?"
+        },
+        {
+          "answer": "It supports both: direct syntax lookup like /quran 1:2 and a guided search palette powered by the high-performance kv-quran edge API on Cloudflare Workers.",
+          "question": "Does it support Quran verse search offline or via API?"
+        },
+        {
+          "answer": "It is released under the Waqf Digital Public License (WaqfDPL-Isnad 1.0), dedicated as continuous digital endowment (Waqf) for the sake of Allah with attribution required.",
+          "question": "What license governs this package?"
+        }
+      ],
+      "features": [
+        "Two-row modular toolbar: standard markdown formatting plus dedicated Islamic text insertion",
+        "Automatic conversion of verse syntax to classical ornamental brackets ﴿ ... ﴾ and Hadith quotes « ... »",
+        "Guided interactive Quran search palette (/quran and \\) with single ayah, range, or full surah insertion",
+        "Cursor-following floating popover positioning using mirror-div caret calculation",
+        "Semantic tag transformation for structured \u003caya ref=\"...\"\u003e and \u003chadith grading=\"...\"\u003e blocks",
+        "Direct insertion of classical Islamic honorific ligatures (ﷺ, ﷻ, ﷽, ۞, ﷲ)",
+        "Built-in safe renderer (DefaultMarkdownRenderer) powered by Comark with Edit/Preview toggling",
+        "Auto-expanding textarea height with customizable minimum and maximum bounds"
+      ],
+      "hero_image": "/media/projects/waqftech-markdown-editor.webp",
+      "id": "waqftech-markdown-editor",
+      "install_command": "pnpm add @waqftech/markdown-editor comark @comark/react lucide-react",
+      "install_commands": {
+        "linux_macos": "pnpm add @waqftech/markdown-editor comark @comark/react lucide-react",
+        "windows": "pnpm add @waqftech/markdown-editor comark @comark/react lucide-react"
+      },
+      "links": {
+        "docs": "https://github.com/WaqfTech/waqftech-markdown-editor/blob/main/README.md",
+        "github": "https://github.com/WaqfTech/waqftech-markdown-editor",
+        "package": "https://www.npmjs.com/package/@waqftech/markdown-editor",
+        "website": "https://markdown.waqf.dev"
+      },
+      "problem_statement": "Standard markdown editors treat Arabic as plain bidirectional text, lacking native handling of Quranic punctuation, Aya numbering brackets, Hadith quotation conventions, and classical Arabic ligature abbreviations.",
+      "published_on_jadmadi": true,
+      "solution": "An intelligent React editor with real-time text normalization that formats Quranic verse brackets ﴿ ﴾, Hadith quotation marks « », and honorific ligatures on typing, paired with a guided surah and ayah lookup palette.",
+      "stats": "Dual-Row Toolbar · Guided Quran Palette · RTL Typography · WaqfDPL-Isnad",
+      "status": "active",
+      "status_label": "In Development",
+      "summary": "Lightweight React markdown editor and previewer purpose-built for Arabic and Islamic texts. Features a two-row modular toolbar, automatic typography transforms for Quranic verses ﴿ ﴾ and Hadith citations « », guided surah search, and classical calligraphic ligatures.",
+      "tagline": "Lightweight React markdown editor with natural Arabic Islamic typography and guided Quran insertion",
+      "tech_stack": {
+        "architecture": "Client-side typography transforms, two-row modular toolbar, Comark AST pipeline, and zero server persistence",
+        "frameworks": [
+          "React",
+          "Comark",
+          "Lucide Icons",
+          "Vite",
+          "Tailwind CSS"
+        ],
+        "languages": [
+          "TypeScript",
+          "React",
+          "CSS"
+        ],
+        "license": "WaqfDPL-Isnad 1.0"
+      },
+      "title": "WaqfTech Markdown Editor",
+      "version": "1.2.0",
+      "visibility": "public",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "",
+      "badges": [
+        "Quranic Tech",
+        "Audio Mapping",
+        "JavaScript"
+      ],
+      "category": "Islamic Tech \u0026 Waqf",
       "features": [
         "Exact 604-page Madani Mus'haf alignment",
         "Zero-latency client-side calculation"
       ],
-      "install_command": null
-    },
-
-    // -----------------------------------------------------------------------
-    // Themes, Tooling & Interactive Web Applications
-    // -----------------------------------------------------------------------
-    // zed-mimocode-theme
-    {
-      "id": "zed-mimocode-theme",
-      "title": "Zed MiMoCode Theme",
-      "tagline": "Warm dark and light theme pair for the Zed code editor",
-      "summary": "Warm dark and light theme pair for Zed with signature orange accents. Officially accepted into the official Zed Extensions catalog.",
-      "visibility": "public",
-      "published_on_jadmadi": true,
-      "URL_on_jadmadi": "",
-      "category": "Themes & UI",
-      "status": "active",
-      "status_label": "Listed in Zed Extensions",
-      "year": "2026",
-      "links": {
-        "github": "https://github.com/jadmadi/zed-mimoCode-theme",
-        "website": "https://zed.dev/extensions/mimo-code-theme",
-        "docs": "https://github.com/jadmadi/zed-mimoCode-theme/blob/main/README.md",
-        "package": "https://zed.dev/extensions/mimo-code-theme"
-      },
-      "tech_stack": {
-        "languages": ["JSON"],
-        "frameworks": ["Zed Extension Schema"],
-        "architecture": "Official Zed extension repository package",
-        "license": "MIT"
-      },
-      "stats": "Official Zed Catalog Extension · Dark & Light",
-      "badges": ["Zed Editor", "Theme", "Official Extension"],
       "hero_image": null,
-      "problem_statement": "Zed editor lacked a warm dark theme balancing code syntax readability with vivid warm orange accents.",
-      "solution": "Crafted a dual-variant theme approved and distributed through Zed's official registry.",
-      "features": [
-        "Dark and light variants optimized for low eye fatigue",
-        "One-click install directly from Zed's in-editor extension catalog"
-      ],
-      "install_command": "zed: install extension 'mimo-code-theme'"
-    },
-
-    // go-opml
-    {
-      "id": "go-opml",
-      "title": "Go-OPML",
-      "tagline": "High-performance CLI tool to parse OPML and fetch RSS feeds concurrently",
-      "summary": "High-performance Go CLI utility that parses OPML outline files, converts them to structured JSON, and concurrently health-checks and polls hundreds of RSS/podcast feeds.",
-      "visibility": "public",
-      "published_on_jadmadi": true,
-      "URL_on_jadmadi": "",
-      "category": "Developer Tools & Infrastructure",
+      "id": "quran-surah-2-pages",
+      "install_command": null,
+      "links": {
+        "docs": null,
+        "github": "https://github.com/jadmadi/Quran-Surah-2-Pages",
+        "package": null,
+        "website": null
+      },
+      "problem_statement": "Quran applications struggle to map continuous audio recitations directly to printed page renderings for synchronized reading.",
+      "published_on_jadmadi": false,
+      "solution": "A fast lookup engine that matches audio timestamps to precise page boundaries.",
+      "stats": "604 Mus'haf Pages · Audio Timestamp Alignment",
       "status": "active",
       "status_label": "Active",
-      "year": "2025",
-      "links": {
-        "github": "https://github.com/jadmadi/Go-OPML",
-        "website": "https://go-opml.madi.se",
-        "docs": "https://github.com/jadmadi/Go-OPML/blob/main/README.md",
-        "package": "https://pkg.go.dev/github.com/jadmadi/Go-OPML"
-      },
+      "summary": "Audio-synchronous mapping tool that translates Quranic recitation audio timestamps and surah positions into exact Madani Mus'haf page numbers and coordinate layouts.",
+      "tagline": "Audio-driven Quranic page locator and verse segmenter",
       "tech_stack": {
-        "languages": ["Go"],
-        "frameworks": ["encoding/xml", "net/http"],
-        "architecture": "Bounded goroutine worker pool with channel synchronization",
-        "license": "GPL-3.0"
+        "architecture": "Static client-side dataset mapping audio intervals to Mus'haf pages",
+        "frameworks": [
+          "Web Audio API"
+        ],
+        "languages": [
+          "JavaScript"
+        ],
+        "license": "MIT"
       },
-      "stats": "Latest Release v1.1.0 · pkg.go.dev Package · GPL-3.0",
-      "badges": ["Go CLI", "RSS", "OPML", "Concurrency"],
-      "hero_image": null,
-      "problem_statement": "Processing large OPML subscription files and verifying feed availability sequentially is extremely slow and memory intensive.",
-      "solution": "Leverages Go's concurrent networking routines to process hundreds of feeds in seconds.",
+      "title": "Quran-Surah-2-Pages",
+      "visibility": "public",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "/project/zed-mimocode-theme/",
+      "badges": [
+        "Zed Editor",
+        "Official Extension",
+        "Dark \u0026 Light",
+        "UI Customization",
+        "MIT License"
+      ],
+      "category": "Developer Tools \u0026 Themes",
+      "faq": [
+        {
+          "answer": "Open the theme selector (cmd-k cmd-t on macOS / ctrl-k ctrl-t on Linux/Windows), select 'Get Themes', search for 'MimoCode-theme', and click Install.",
+          "question": "How do I install the theme in Zed?"
+        },
+        {
+          "answer": "In your Zed settings.json, add: \"theme\": { \"light\": \"Mimocode Light\", \"dark\": \"Mimocode\" }.",
+          "question": "How do I configure automatic light/dark switching?"
+        },
+        {
+          "answer": "Yes. Download themes/mimocode.json into ~/.config/zed/themes/ and select it in the theme picker.",
+          "question": "Can I install it manually without using the marketplace?"
+        }
+      ],
+      "features": [
+        "Mimocode Dark: #0a0a0a warm-black surface with vibrant orange, indigo, teal, and amber syntax highlights",
+        "Mimocode Light: Warm parchment cream surface with identical accent families for daytime clarity",
+        "Automatic system appearance switching when both themes are configured in settings.json",
+        "Complete semantic UI styling across editor tabs, terminal buffer, breadcrumbs, gutter, and status bar",
+        "Published as an official, verified extension in the Zed extension registry"
+      ],
+      "hero_image": "/media/projects/zed-mimocode-theme.webp",
+      "id": "zed-mimocode-theme",
+      "install_command": "zed: install extension 'mimo-code-theme'",
+      "install_commands": {
+        "linux_macos": "mkdir -p ~/.config/zed/themes \u0026\u0026 curl -fsSL https://raw.githubusercontent.com/jadmadi/zed-mimoCode-theme/main/themes/mimocode.json -o ~/.config/zed/themes/mimocode.json",
+        "windows": "mkdir -p ~/.config/zed/themes \u0026\u0026 curl -fsSL https://raw.githubusercontent.com/jadmadi/zed-mimoCode-theme/main/themes/mimocode.json -o ~/.config/zed/themes/mimocode.json"
+      },
+      "links": {
+        "docs": "https://github.com/jadmadi/zed-mimoCode-theme/blob/main/README.md",
+        "github": "https://github.com/jadmadi/zed-mimoCode-theme",
+        "package": "https://zed.dev/extensions/mimo-code-theme",
+        "website": "https://jadmadi.net/project/zed-mimocode-theme"
+      },
+      "problem_statement": "Standard code editor themes rely on harsh cold blacks or washed-out grays, inducing visual fatigue during long coding sessions and lacking distinct highlight contrast.",
+      "published_on_jadmadi": true,
+      "solution": "A warm, eye-friendly theme pair with meticulously balanced token contrast, published directly to Zed's official extensions index for 1-click installation.",
+      "stats": "Official Zed Extension · Dark \u0026 Light Variants · WCAG Contrast · MIT",
+      "status": "active",
+      "status_label": "Official Extension",
+      "summary": "A warm theme pair for the Zed code editor featuring warm-black dark surfaces, crisp cream light surfaces, and vivid orange, indigo, teal, and amber syntax accents. Published as an official extension on the Zed theme marketplace.",
+      "tagline": "Warm dark and light theme pair for the Zed code editor with signature orange accents",
+      "tech_stack": {
+        "architecture": "Official Zed extension package with dual dark and light theme definitions conforming to Zed theme specifications",
+        "frameworks": [
+          "Zed Extension Schema",
+          "Zed Theme API"
+        ],
+        "languages": [
+          "JSON",
+          "TOML"
+        ],
+        "license": "MIT"
+      },
+      "title": "Zed MiMoCode Theme",
+      "version": "0.0.1",
+      "visibility": "public",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "/project/go-opml/",
+      "badges": [
+        "Go CLI",
+        "RSS",
+        "OPML",
+        "Concurrency"
+      ],
+      "category": "Developer Tools \u0026 CLI",
+      "faq": [
+        {
+          "answer": "Run `go install github.com/jadmadi/Go-OPML@latest`.",
+          "question": "How do I install Go-OPML?"
+        }
+      ],
       "features": [
         "Converts nested OPML files into clean, predictable JSON",
         "Concurrent feed fetcher with configurable worker concurrency",
         "Validates RSS and Atom XML schemas"
       ],
-      "install_command": "go install github.com/jadmadi/Go-OPML@latest"
-    },
-
-    // 91places
-    {
-      "id": "91places",
-      "title": "91 Places to Launch Your Startup & SaaS",
-      "tagline": "Curated distribution tracker across 91 high-authority startup directories",
-      "summary": "An interactive distribution workbench ranking 91 high-authority startup directories, product launch platforms, and communities by Domain Rating (DR 38–98). Features real-time completion tracking, one-click copy, and export.",
-      "visibility": "public",
+      "hero_image": "/media/projects/go-opml.webp",
+      "id": "go-opml",
+      "install_command": "go install github.com/jadmadi/Go-OPML@latest",
+      "links": {
+        "docs": "https://github.com/jadmadi/Go-OPML/blob/master/README.md",
+        "github": "https://github.com/jadmadi/Go-OPML",
+        "package": "https://pkg.go.dev/github.com/jadmadi/Go-OPML",
+        "website": "https://go-opml.madi.se"
+      },
+      "problem_statement": "Processing large OPML subscription files and verifying feed availability sequentially is extremely slow and memory intensive.",
       "published_on_jadmadi": true,
-      "URL_on_jadmadi": "/projects/91places/",
-      "category": "Distribution & Growth",
+      "solution": "Leverages Go's concurrent networking routines to process hundreds of feeds in seconds.",
+      "stats": "Latest Release v1.1.0 · pkg.go.dev Package · GPL-3.0",
+      "status": "active",
+      "status_label": "Active CLI",
+      "summary": "High-performance Go CLI utility that parses OPML outline files, converts them to structured JSON, and concurrently health-checks and polls hundreds of RSS/podcast feeds.",
+      "tagline": "High-performance CLI tool to parse OPML and fetch RSS feeds concurrently",
+      "tech_stack": {
+        "architecture": "Bounded goroutine worker pool with channel synchronization",
+        "frameworks": [
+          "encoding/xml",
+          "net/http"
+        ],
+        "languages": [
+          "Go"
+        ],
+        "license": "GPL-3.0"
+      },
+      "title": "Go-OPML",
+      "visibility": "public",
+      "year": "2025"
+    },
+    {
+      "URL_on_jadmadi": "/project/91places/",
+      "badges": [
+        "Startup Distribution",
+        "Interactive App",
+        "DR Ranked",
+        "Local-First",
+        "Zero Telemetry"
+      ],
+      "category": "Distribution \u0026 Growth",
+      "faq": [
+        {
+          "answer": "It is an interactive launch directory and submission tracker ranking 91 high-authority startup directories, product launch platforms, and maker communities by Domain Rating (DR 38–98).",
+          "question": "What is 91 Places to Launch?"
+        },
+        {
+          "answer": "No. All submission status changes (To Do, In Progress, Submitted, Live) are saved locally in your browser's localStorage for complete privacy with zero tracking.",
+          "question": "Does this tool store my submission progress on a server?"
+        },
+        {
+          "answer": "Yes. You can export the full directory dataset as a CSV spreadsheet or use the 1-click batch copy button to copy all 91 platform URLs to your clipboard.",
+          "question": "Can I export or copy the launch directory list?"
+        },
+        {
+          "answer": "Platforms are ranked by Ahrefs Domain Rating (DR) so founders can prioritize submissions with the highest SEO authority and backlink impact first.",
+          "question": "How are the platforms ranked?"
+        }
+      ],
+      "features": [
+        "Ranked by Ahrefs Domain Rating (DR 38–98) across 5 core startup categories (General Launch, AI Tools, SaaS, Developer Tools, Indie)",
+        "Real-time progress bars tracking submissions across categories with completion metrics",
+        "1-click title, URL, and handle copying to clipboard plus batch URL export",
+        "Local-first state persistence in browser localStorage with zero telemetry",
+        "Responsive dual-view interface supporting card Grid View and dense Table View",
+        "One-click CSV export generating a complete offline spreadsheet of all 91 platforms"
+      ],
+      "hero_image": "/media/91places/launch-art.webp",
+      "id": "91places",
+      "install_command": null,
+      "links": {
+        "docs": "https://jadmadi.net/project/91places/",
+        "github": null,
+        "package": null,
+        "website": "https://jadmadi.net/91places/"
+      },
+      "problem_statement": "Early-stage founders waste days searching for reputable launch platforms and lose track of submitted directories across messy spreadsheets.",
+      "published_on_jadmadi": true,
+      "solution": "An interactive tracker ranking the top 91 launch platforms by verified Domain Rating, with instant copy shortcuts and saved progress.",
+      "stats": "91 Directories · DR 38–98 · Interactive Progress Tracker",
       "status": "featured",
       "status_label": "Featured Project",
-      "year": "2026",
-      "links": {
-        "github": null,
-        "website": "https://jadmadi.net/projects/91places/",
-        "docs": null,
-        "package": null
-      },
+      "summary": "An interactive distribution workbench ranking 91 high-authority startup directories, product launch platforms, and maker communities by Domain Rating (DR 38–98). Features real-time completion tracking, one-click copy, and export.",
+      "tagline": "Curated distribution tracker across 91 high-authority startup directories",
       "tech_stack": {
-        "languages": ["TypeScript", "Astro"],
-        "frameworks": ["Cloudflare Workers", "Tailwind CSS"],
-        "architecture": "Prerendered Astro static page with client-side reactive localStorage sync",
+        "architecture": "Client-side single-page application with localStorage persistence, instant filtering, and CSV export",
+        "frameworks": [
+          "Tailwind CSS"
+        ],
+        "languages": [
+          "JavaScript",
+          "HTML5",
+          "CSS3"
+        ],
         "license": "Proprietary / Free Web Tool"
       },
-      "stats": "91 Directories · DR 38–98 · Interactive Progress Tracker",
-      "badges": ["Startup Distribution", "Interactive App", "DR Ranked"],
-      "hero_image": "/media/91places/launch-art.webp",
-      "problem_statement": "Early-stage founders waste days searching for reputable launch platforms and lose track of submitted directories across messy spreadsheets.",
-      "solution": "An interactive tracker ranking the top 91 launch platforms by verified Domain Rating, with instant copy shortcuts and saved progress.",
-      "features": [
-        "Ranked by Ahrefs Domain Rating (DR) to prioritize high-SEO impact directories",
-        "Real-time progress bars tracking submissions across categories",
-        "1-click title, URL, and tag copying to clipboard",
-        "Local-first state persistence in browser storage"
-      ],
-      "install_command": null
-    },
-
-    // -----------------------------------------------------------------------
-    // Notable Upstream Open Source Contributions
-    // -----------------------------------------------------------------------
-    // subsy-skill-cabinet-optimization
-    {
-      "id": "subsy-skill-cabinet-optimization",
-      "title": "subsy/skill-cabinet: 8x Scan Speedup & Storage Reality Census",
-      "tagline": "Cut initial scan from ~7s to ~0.83s and overhauled link deduplication",
-      "summary": "Major open-source performance overhaul across PRs #4–#8 in subsy/skill-cabinet. Rebuilt scanning logic to reuse memoized file metadata, classify cards as physical vs reference vs broken, and report actual disk redundancy occupied by duplicate skills.",
+      "title": "91 Places to Launch Your Startup \u0026 SaaS",
+      "version": "1.0.0",
       "visibility": "public",
-      "published_on_jadmadi": false,
+      "year": "2026"
+    },
+    {
       "URL_on_jadmadi": "",
+      "badges": [
+        "Upstream Contribution",
+        "Performance Optimization",
+        "8x Faster"
+      ],
       "category": "Open Source Contributions",
-      "status": "upstream-merged",
-      "status_label": "Merged Upstream",
-      "year": "2026",
-      "links": {
-        "github": "https://github.com/subsy/skill-cabinet",
-        "website": null,
-        "docs": null,
-        "package": null
-      },
-      "tech_stack": {
-        "languages": ["JavaScript", "Node.js"],
-        "frameworks": ["fs/promises"],
-        "architecture": "Memoized scanning, lazy audit indexing, realpath deduplication",
-        "license": "MIT"
-      },
-      "stats": "8x Speedup (7s → 0.83s) · Byte-identical output · PRs #4–#8 merged",
-      "badges": ["Upstream Contribution", "Performance Optimization", "8x Faster"],
-      "hero_image": null,
-      "problem_statement": "subsy/skill-cabinet took ~7 seconds to scan skill directories on initial run and failed to distinguish between real physical files and symbolic link copies.",
-      "solution": "Optimized scan pipeline with memoized file reads, lazy line indexing, and storage reality tracking, resulting in an 8x speedup.",
       "features": [
         "PR #8: Cut first scan from ~7s to ~0.83s with byte-identical output",
         "PR #7: Operator visibility for surviving copies and orphaned links",
@@ -728,9 +1262,36 @@
         "PR #5: Real disk byte calculation for duplicates",
         "PR #4: Distinguishes physical files from symbolic reference cards"
       ],
+      "hero_image": null,
+      "id": "subsy-skill-cabinet-optimization",
       "install_command": null,
+      "links": {
+        "docs": null,
+        "github": "https://github.com/subsy/skill-cabinet",
+        "package": null,
+        "website": null
+      },
+      "problem_statement": "subsy/skill-cabinet took ~7 seconds to scan skill directories on initial run and failed to distinguish between real physical files and symbolic link copies.",
+      "published_on_jadmadi": false,
+      "solution": "Optimized scan pipeline with memoized file reads, lazy line indexing, and storage reality tracking, resulting in an 8x speedup.",
+      "stats": "8x Speedup (7s → 0.83s) · Byte-identical output · PRs #4–#8 merged",
+      "status": "upstream-merged",
+      "status_label": "Merged Upstream",
+      "summary": "Major open-source performance overhaul across PRs #4–#8 in subsy/skill-cabinet. Rebuilt scanning logic to reuse memoized file metadata, classify cards as physical vs reference vs broken, and report actual disk redundancy occupied by duplicate skills.",
+      "tagline": "Cut initial scan from ~7s to ~0.83s and overhauled link deduplication",
+      "tech_stack": {
+        "architecture": "Memoized scanning, lazy audit indexing, realpath deduplication",
+        "frameworks": [
+          "fs/promises"
+        ],
+        "languages": [
+          "JavaScript",
+          "Node.js"
+        ],
+        "license": "MIT"
+      },
+      "title": "subsy/skill-cabinet: 8x Scan Speedup \u0026 Storage Reality Census",
       "upstream_contribution": {
-        "target_repo": "subsy/skill-cabinet",
         "prs": [
           "https://github.com/subsy/skill-cabinet/pull/4",
           "https://github.com/subsy/skill-cabinet/pull/5",
@@ -738,94 +1299,193 @@
           "https://github.com/subsy/skill-cabinet/pull/7",
           "https://github.com/subsy/skill-cabinet/pull/8"
         ],
-        "status": "merged"
-      }
-    },
-
-    // google-gemini-skills-codex-fix
-    {
-      "id": "google-gemini-skills-codex-fix",
-      "title": "google-gemini/gemini-skills: Codex Plugin Installation Command",
-      "tagline": "Corrected Codex plugin installation command in official documentation",
-      "summary": "Upstream documentation fix in Google's official gemini-skills repository. Corrected nonexistent 'codex plugin install' command to the official 'codex plugin add PLUGIN@MARKETPLACE' syntax.",
+        "status": "merged",
+        "target_repo": "subsy/skill-cabinet"
+      },
       "visibility": "public",
-      "published_on_jadmadi": false,
+      "year": "2026"
+    },
+    {
       "URL_on_jadmadi": "",
+      "badges": [
+        "Upstream Contribution",
+        "Google",
+        "Codex"
+      ],
       "category": "Open Source Contributions",
-      "status": "upstream-merged",
-      "status_label": "Merged Upstream",
-      "year": "2026",
-      "links": {
-        "github": "https://github.com/google-gemini/gemini-skills",
-        "website": null,
-        "docs": null,
-        "package": null
-      },
-      "tech_stack": {
-        "languages": ["Markdown"],
-        "frameworks": ["Codex Plugin Specification"],
-        "architecture": "Upstream documentation maintenance",
-        "license": "Apache-2.0"
-      },
-      "stats": "Approved & Merged by Google Maintainer",
-      "badges": ["Upstream Contribution", "Google", "Codex"],
-      "hero_image": null,
-      "problem_statement": "The official Google README instructed users to run 'codex plugin install gemini-skills', which fails with a command-not-found error in Codex CLI.",
-      "solution": "Updated installation guide to the canonical 'codex plugin add gemini-skills@gemini-skills' syntax.",
       "features": [
         "PR #78 reviewed and merged by Google team maintainer"
       ],
+      "hero_image": null,
+      "id": "google-gemini-skills-codex-fix",
       "install_command": null,
+      "links": {
+        "docs": null,
+        "github": "https://github.com/google-gemini/gemini-skills",
+        "package": null,
+        "website": null
+      },
+      "problem_statement": "The official Google README instructed users to run 'codex plugin install gemini-skills', which fails with a command-not-found error in Codex CLI.",
+      "published_on_jadmadi": false,
+      "solution": "Updated installation guide to the canonical 'codex plugin add gemini-skills@gemini-skills' syntax.",
+      "stats": "Approved \u0026 Merged by Google Maintainer",
+      "status": "upstream-merged",
+      "status_label": "Merged Upstream",
+      "summary": "Upstream documentation fix in Google's official gemini-skills repository. Corrected nonexistent 'codex plugin install' command to the official 'codex plugin add PLUGIN@MARKETPLACE' syntax.",
+      "tagline": "Corrected Codex plugin installation command in official documentation",
+      "tech_stack": {
+        "architecture": "Upstream documentation maintenance",
+        "frameworks": [
+          "Codex Plugin Specification"
+        ],
+        "languages": [
+          "Markdown"
+        ],
+        "license": "Apache-2.0"
+      },
+      "title": "google-gemini/gemini-skills: Codex Plugin Installation Command",
       "upstream_contribution": {
-        "target_repo": "google-gemini/gemini-skills",
         "prs": [
           "https://github.com/google-gemini/gemini-skills/pull/78"
         ],
-        "status": "merged"
-      }
-    },
-
-    // zed-mimo-theme-upstream
-    {
-      "id": "zed-mimo-theme-upstream",
-      "title": "zed-industries/extensions: MiMoCode Theme Registry Addition",
-      "tagline": "Accepted into the official Zed Extensions catalog",
-      "summary": "Submitted and merged mimo-code-theme into the official zed-industries/extensions registry, making the theme directly searchable and installable by all Zed users worldwide.",
+        "status": "merged",
+        "target_repo": "google-gemini/gemini-skills"
+      },
       "visibility": "public",
-      "published_on_jadmadi": false,
+      "year": "2026"
+    },
+    {
       "URL_on_jadmadi": "",
+      "badges": [
+        "Upstream Contribution",
+        "Zed Industries",
+        "Extension Registry"
+      ],
       "category": "Open Source Contributions",
-      "status": "upstream-merged",
-      "status_label": "Merged Upstream",
-      "year": "2026",
-      "links": {
-        "github": "https://github.com/zed-industries/extensions",
-        "website": "https://zed.dev/extensions/mimo-code-theme",
-        "docs": null,
-        "package": "https://zed.dev/extensions/mimo-code-theme"
-      },
-      "tech_stack": {
-        "languages": ["JSON"],
-        "frameworks": ["Zed Extensions"],
-        "architecture": "Submodule extension listing in official Zed repository",
-        "license": "Apache-2.0 / MIT"
-      },
-      "stats": "Official Zed Registry Listing",
-      "badges": ["Upstream Contribution", "Zed Industries", "Extension Registry"],
-      "hero_image": null,
-      "problem_statement": "Custom Zed themes require manual configuration unless submitted and verified by the Zed team into their official repository.",
-      "solution": "Packaged and submitted the theme with passing extension schema validation.",
       "features": [
         "PR #7409 merged into zed-industries/extensions main branch"
       ],
+      "hero_image": null,
+      "id": "zed-mimo-theme-upstream",
       "install_command": null,
+      "links": {
+        "docs": null,
+        "github": "https://github.com/zed-industries/extensions",
+        "package": "https://zed.dev/extensions/mimo-code-theme",
+        "website": "https://zed.dev/extensions/mimo-code-theme"
+      },
+      "problem_statement": "Custom Zed themes require manual configuration unless submitted and verified by the Zed team into their official repository.",
+      "published_on_jadmadi": false,
+      "solution": "Packaged and submitted the theme with passing extension schema validation.",
+      "stats": "Official Zed Registry Listing",
+      "status": "upstream-merged",
+      "status_label": "Merged Upstream",
+      "summary": "Submitted and merged mimo-code-theme into the official zed-industries/extensions registry, making the theme directly searchable and installable by all Zed users worldwide.",
+      "tagline": "Accepted into the official Zed Extensions catalog",
+      "tech_stack": {
+        "architecture": "Submodule extension listing in official Zed repository",
+        "frameworks": [
+          "Zed Extensions"
+        ],
+        "languages": [
+          "JSON"
+        ],
+        "license": "Apache-2.0 / MIT"
+      },
+      "title": "zed-industries/extensions: MiMoCode Theme Registry Addition",
       "upstream_contribution": {
-        "target_repo": "zed-industries/extensions",
         "prs": [
           "https://github.com/zed-industries/extensions/pull/7409"
         ],
-        "status": "merged"
-      }
+        "status": "merged",
+        "target_repo": "zed-industries/extensions"
+      },
+      "visibility": "public",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "/project/agentmeter/",
+      "badges": [
+        "Go CLI",
+        "Local-First",
+        "Zero Telemetry",
+        "Schema v3",
+        "AGPL-3.0"
+      ],
+      "category": "Developer Tools \u0026 FinOps",
+      "faq": [
+        {
+          "answer": "No. AgentMeter is local-first and zero-telemetry. It reads the local stores already on your disk, opens the OpenCode database read-only, and makes no network requests.",
+          "question": "Does AgentMeter send my session data to the cloud?"
+        },
+        {
+          "answer": "Command Code, OpenCode, Muse, and DeepSeek Harness (dsh). Any two can be compared (`agentmeter compare`), and each tool also has its own report command (`agentmeter cmd`, `agentmeter oc`, `agentmeter muse`, `agentmeter dsh`).",
+          "question": "Which tools can I analyze and compare?"
+        },
+        {
+          "answer": "Use a precompiled release archive from GitHub, or run `go install github.com/jadmadi/agentmeter/cmd/agentmeter@latest` with Go 1.26 or newer. `./build.sh --all` builds the same six archives locally.",
+          "question": "How do I install AgentMeter?"
+        },
+        {
+          "answer": "Recorded cost comes from what the provider reports. Free, contributor, and subscription-tier models may report $0, so per-step and per-1M figures can understate paid usage. Cache savings are a counterfactual at fitted prices, not money removed from a bill.",
+          "question": "Why is recorded cost called a floor?"
+        },
+        {
+          "answer": "No. It reads usage, timing, model, and tool metadata. It does not read or emit prompts, assistant text, tool arguments, or file contents. Session titles and project names are included by default and can be suppressed with `--no-titles` and `--full-paths`.",
+          "question": "Does AgentMeter read my prompts or code?"
+        }
+      ],
+      "features": [
+        "Per-tool reports for Command Code, OpenCode, Muse, and DeepSeek Harness (dsh) covering throughput, tokens, cache, reasoning, cost, tool time, and session health",
+        "Cross-tool comparison for any pair (oc-cmd, oc-muse, oc-dsh, cmd-muse, cmd-dsh, muse-dsh) with shared model-family pooling, output-size strata, explicit verdict confidence, and Simpson's-paradox detection",
+        "Schema v3 fail-closed report and comparison builders plus independent Python oracle audits and fixture parity checks",
+        "Read-only local readers: OpenCode SQLite, Command Code, Muse, and DSH (.jsonl.zstd / .jsonl) session logs; no prompts, assistant text, tool arguments, or file contents are read or emitted",
+        "Embedded HTML dashboards and JSON/JS data files, with --serve and --watch, plus --json modes for cmd, oc, muse, dsh, and compare",
+        "OpenCode wall-clock split into active and idle time, session span for every tool, and per-model timed coverage that gates fixed-latency rankings",
+        "Cost labels that mark recorded spend as a provider-reported floor and cache savings as a counterfactual, not a bill reduction",
+        "Strict CLI behavior: date-window validation, fail-closed empty sources, actionable wrong-side report errors, ANSI-aware width adaptation, and documented exit codes 0/1/2",
+        "Natural-language CLI queries (e.g. today, last 7 days on oc, claude this month in cmd) with multi-tool auto-discovery and merged --json output",
+        "Six cross-platform release archives for Linux, macOS, and Windows with checksums and AGPL, NOTICE, and third-party license texts"
+      ],
+      "hero_image": "/media/projects/agentmeter.webp",
+      "id": "agentmeter",
+      "install_command": "go install github.com/jadmadi/agentmeter/cmd/agentmeter@latest",
+      "install_commands": {
+        "linux_macos": "go install github.com/jadmadi/agentmeter/cmd/agentmeter@latest",
+        "windows": "go install github.com/jadmadi/agentmeter/cmd/agentmeter@latest"
+      },
+      "links": {
+        "docs": "https://github.com/jadmadi/agentmeter/blob/main/README.md",
+        "github": "https://github.com/jadmadi/agentmeter",
+        "package": "https://pkg.go.dev/github.com/jadmadi/agentmeter",
+        "website": "https://jadmadi.net/project/agentmeter"
+      },
+      "problem_statement": "Developers running more than one AI coding agent cannot see how token spend, cache efficiency, latency, and session health compare across tools. The evidence sits in different local stores, in different shapes, and usually only surfaces one vendor at a time.",
+      "published_on_jadmadi": true,
+      "solution": "AgentMeter reads those local stores read-only, validates one schema v3 across tools, and renders per-tool reports plus like-for-like comparisons in a single static binary. It names the winner, shows the uncertainty, and marks cost and coverage caveats instead of hiding them.",
+      "stats": "4 Tools · Cross-Tool Compare · Schema v3 · AGPL-3.0",
+      "status": "active",
+      "status_label": "Active Development",
+      "summary": "AgentMeter reads the session stores that Command Code, OpenCode, Muse, and DeepSeek Harness (dsh) already write on disk, reconstructs per-step throughput, tokens, cache, cost, tool time, and session health, and renders filterable HTML and terminal reports. It compares any two tools with shared model-family pooling and explicit caveats. It is a single Go binary, read-only, offline, and sends nothing anywhere.",
+      "tagline": "Local-first analytics and cross-tool comparison for AI coding agents",
+      "tech_stack": {
+        "architecture": "Single static Go binary with read-only SQLite and JSONL readers, schema v3 fail-closed report and comparison builders, embedded HTML dashboards, and six cross-platform release archives",
+        "frameworks": [
+          "Go standard library",
+          "modernc.org/sqlite",
+          "Embedded HTML/CSS/JavaScript"
+        ],
+        "languages": [
+          "Go",
+          "SQLite",
+          "Python"
+        ],
+        "license": "AGPL-3.0-only"
+      },
+      "title": "AgentMeter",
+      "version": "2.2.1",
+      "visibility": "public",
+      "year": "2026"
     }
   ]
 }

@@ -7,7 +7,7 @@
     "website": "https://jadmadi.net",
     "x": "https://x.com/jadmadi"
   },
-  "last_edit": "2026-12-16T19:37:01+03:00",
+  "last_edit": "2026-12-16T21:17:34+03:00",
   "projects": [
     {
       "URL_on_jadmadi": "/project/thermal/",
@@ -364,8 +364,8 @@
       ],
       "features": [
         "ADOO structured problem-solving method (Assess, Deconstruct, Organize, Optimize) for high-stakes refactoring and debugging",
-        "cf-cpu-audit: Deep scanning for Cloudflare Workers CPU time limit consumers, crypto bottlenecks, and missing waitUntil deferral",
-        "cf-d1-audit: Comprehensive D1 database pattern audit preventing N+1 queries, unbatched mutations, and billing inflation",
+        "cf-cpu-audit: Deep scanning for Cloudflare Workers CPU time, startup-time, memory, and crypto bottlenecks, plus response-path work that should use waitUntil or queues",
+        "cf-d1-audit: Comprehensive D1 database pattern audit for billing inflation, N+1 queries, unbatched mutations, atomic upserts, idempotent retries, and read-replication session consistency",
         "pre-flight-check: Universal pre-commit and pre-deploy checklist for backend, schema, and API response envelope integrity",
         "codebase-artifact: Self-contained single-file HTML architecture and component hierarchy generator",
         "Automated local scaffolding, validation, and symlinking scripts (scripts/link-skills.sh)"
@@ -1423,7 +1423,7 @@
           "question": "Which tools can I analyze and compare?"
         },
         {
-          "answer": "Use a precompiled release archive from GitHub, or run `go install github.com/jadmadi/agentmeter/cmd/agentmeter@latest` with Go 1.26 or newer. `./build.sh --all` builds the same six archives locally.",
+          "answer": "Use a precompiled release archive from GitHub, or run `go install github.com/jadmadi/agentmeter/v2/cmd/agentmeter@latest` with Go 1.26 or newer. `./build.sh --all` builds the same six archives locally.",
           "question": "How do I install AgentMeter?"
         },
         {
@@ -1449,15 +1449,15 @@
       ],
       "hero_image": "/media/projects/agentmeter.webp",
       "id": "agentmeter",
-      "install_command": "go install github.com/jadmadi/agentmeter/cmd/agentmeter@latest",
+      "install_command": "go install github.com/jadmadi/agentmeter/v2/cmd/agentmeter@latest",
       "install_commands": {
-        "linux_macos": "go install github.com/jadmadi/agentmeter/cmd/agentmeter@latest",
-        "windows": "go install github.com/jadmadi/agentmeter/cmd/agentmeter@latest"
+        "linux_macos": "go install github.com/jadmadi/agentmeter/v2/cmd/agentmeter@latest",
+        "windows": "go install github.com/jadmadi/agentmeter/v2/cmd/agentmeter@latest"
       },
       "links": {
         "docs": "https://github.com/jadmadi/agentmeter/blob/main/README.md",
         "github": "https://github.com/jadmadi/agentmeter",
-        "package": null,
+        "package": "https://pkg.go.dev/github.com/jadmadi/agentmeter/v2/cmd/agentmeter",
         "website": "https://jadmadi.net/project/agentmeter"
       },
       "problem_statement": "Developers running more than one AI coding agent cannot see how token spend, cache efficiency, latency, and session health compare across tools. The evidence sits in different local stores, in different shapes, and usually only surfaces one vendor at a time.",
@@ -1483,7 +1483,7 @@
         "license": "AGPL-3.0-only"
       },
       "title": "AgentMeter",
-      "version": "2.2.1",
+      "version": "2.2.2",
       "visibility": "public",
       "year": "2026"
     }

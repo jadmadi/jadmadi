@@ -7,7 +7,7 @@
     "website": "https://jadmadi.net",
     "x": "https://x.com/jadmadi"
   },
-  "last_edit": "2026-12-16T21:17:34+03:00",
+  "last_edit": "2026-12-23T07:22:22+03:00",
   "projects": [
     {
       "URL_on_jadmadi": "/project/thermal/",
@@ -183,7 +183,7 @@
       "solution": "Sila keeps continuity local: read-only ingestion of existing harness stores, grounded claims, local SQLite FTS5 search, explicit memory writes, session handoffs, goal and gate governance, project skill governance, and a native MCP server. Network access is opt-in.",
       "stats": "10-Tool Default MCP (91 Full) · 13 Session Sources · Pure-Go SQLite · 6 Target Platforms",
       "status": "stable",
-      "status_label": "Stable",
+      "status_label": "Local-First Continuity",
       "summary": "A single Pure-Go binary that unifies the session stores of 13 AI coding harnesses into one local SQLite knowledge store, grounds claims against repository files, and exposes continuity through a CLI and a focused 10-tool default MCP server.",
       "tagline": "Switch AI coding agents without losing your work",
       "tech_stack": {
@@ -306,11 +306,15 @@
         }
       ],
       "features": [
-        "ADOO structured problem-solving method (Assess, Deconstruct, Organize, Optimize) for high-stakes refactoring and debugging",
+        "ADOO structured problem-solving method (Assess, Deconstruct, Organize, Optimize) for high-stakes debugging, feature work, and refactoring",
         "cf-cpu-audit: Deep scanning for Cloudflare Workers CPU time, startup-time, memory, and crypto bottlenecks, plus response-path work that should use waitUntil or queues",
         "cf-d1-audit: Comprehensive D1 database pattern audit for billing inflation, N+1 queries, unbatched mutations, atomic upserts, idempotent retries, and read-replication session consistency",
-        "pre-flight-check: Universal pre-commit and pre-deploy checklist for backend, schema, and API response envelope integrity",
-        "codebase-artifact: Self-contained single-file HTML architecture and component hierarchy generator",
+        "pre-flight-check: Universal pre-commit and pre-deploy checklist for backend, schema, API response envelope, batch semantics, and ORM write integrity",
+        "codebase-artifact: Self-contained single-file HTML architecture, execution-flow, and component/module hierarchy generator",
+        "ui-interaction-sop: Living 11-rule Do/Don't UI interaction rulebook with pre-completion QA checklist and accessibility guardrails",
+        "cofounder: Opinionated startup copilot across validation, MVP scoping, repo/security audits, ICP/outbound, unit economics, and expansion gates",
+        "structured-thinking: Portable decision toolkit with 25 independently installable st-* method skills",
+        "us-incorporation: Delaware LLC/C-corp formation workflow wrapping upstream templates with legal safety gates",
         "Automated local scaffolding, validation, and symlinking scripts (scripts/link-skills.sh)"
       ],
       "hero_image": "/media/projects/skills.webp",
@@ -328,11 +332,11 @@
       },
       "problem_statement": "AI coding agents default to hasty, unverified fixes, miss subtle edge performance traps like Workers CPU exhaustion or D1 billing inflation, and skip structured pre-ship checklists.",
       "published_on_jadmadi": true,
-      "solution": "A curated suite of model-invoked skills (ADOO, pre-flight-check, codebase-artifact, cf-cpu-audit, cf-d1-audit) that enforce systematic debugging, architecture documentation, and Cloudflare optimization across any Agent Skills compatible harness.",
-      "stats": "5 Model-Invoked Skills · 2 Buckets · skills.sh Registry · MIT",
+      "solution": "A curated suite of model-invoked skills (ADOO, pre-flight-check, codebase-artifact, ui-interaction-sop, cf-cpu-audit, cf-d1-audit, cofounder, structured-thinking with 25 st-* methods, us-incorporation) that enforce systematic debugging, architecture documentation, UI craft, and Cloudflare optimization across any Agent Skills compatible harness.",
+      "stats": "34 Model-Invoked Skills · skills.sh Registry · MIT",
       "status": "active",
       "status_label": "Published Registry",
-      "summary": "Packaged collection of production-grade, model-invoked agent skills for full-stack engineering, structured debugging (ADOO), pre-flight checklists, and Cloudflare Workers CPU/D1 audits. Published to the open skills.sh registry and implementing the Agent Skills open standard.",
+      "summary": "Packaged collection of production-grade, model-invoked agent skills for full-stack engineering, structured debugging (ADOO), UI interaction craft, pre-flight checks, codebase artifacts, startup guidance, structured thinking, US incorporation, and Cloudflare Workers CPU/D1 audits. Published to the open skills.sh registry and implementing the Agent Skills open standard.",
       "tagline": "Curated model-invoked agent skills for Claude Code, Cursor, Windsurf, Codex, and Devin",
       "tech_stack": {
         "architecture": "Model-invoked skills with YAML frontmatter, self-contained reference contracts, and validation scripts",
@@ -347,7 +351,7 @@
         "license": "MIT"
       },
       "title": "Agent Skills",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "visibility": "public",
       "year": "2026"
     },
@@ -667,8 +671,12 @@
       "category": "Developer Tools \u0026 Themes",
       "faq": [
         {
-          "answer": "Download the theme JSON into your OpenCode themes directory: `curl -o ~/.config/opencode/themes/mimocode.json https://raw.githubusercontent.com/jadmadi/opencode-MiMoCode-Theme/main/mimocode.json` and set `\"theme\": \"mimocode\"` in `~/.config/opencode/opencode.json`.",
-          "question": "How do I install the theme in OpenCode?"
+          "answer": "Download the theme JSON into your OpenCode themes directory: `curl -o ~/.config/opencode/themes/mimocode.json https://raw.githubusercontent.com/jadmadi/opencode-MiMoCode-Theme/main/mimocode.json` and set `theme.name` to `mimocode` in `~/.config/opencode/cli.json`.",
+          "question": "How do I install the theme in OpenCode CLI?"
+        },
+        {
+          "answer": "Copy `desktop/plugin.toml` and `desktop/init.js` into `~/.config/opencode/plugins/mimocode-theme/`, approve the plugin if prompted, then pick MiMoCode in Settings \u003e Appearance \u003e Theme.",
+          "question": "How do I install the theme in OpenCode Desktop?"
         },
         {
           "answer": "Yes, OpenCode MiMoCode Theme includes complete token palettes for both dark mode (#0a0a0a) and light mode (#ffffff).",
@@ -679,7 +687,8 @@
         "Dark mode: #0a0a0a warm background with #FF6A00 primary accent",
         "Light mode: #ffffff crisp background with #C45200 deep orange accent",
         "High-contrast color steps calibrated for syntax, diffs, and tool execution blocks",
-        "Simple 1-line installation directly into ~/.config/opencode/themes/"
+        "Simple 1-line installation directly into ~/.config/opencode/themes/",
+        "OpenCode Desktop GUI plugin registers MiMoCode in Settings \u003e Appearance \u003e Theme"
       ],
       "hero_image": "/media/projects/opencode-mimocode-theme.webp",
       "id": "opencode-mimocode-theme",
@@ -697,23 +706,25 @@
       "problem_statement": "OpenCode users lacked warm, eye-friendly contrast themes that provide vivid visual distinction between agent responses, tool calls, and diff blocks.",
       "published_on_jadmadi": true,
       "solution": "A meticulously tuned palette pairing warm deep backgrounds with high-contrast amber, orange, and indigo highlights.",
-      "stats": "Dark \u0026 Light variants · Orange accent palette · WCAG compliant",
+      "stats": "Dark \u0026 Light variants · Orange accent palette · CLI + Desktop",
       "status": "active",
       "status_label": "Active Theme",
-      "summary": "Port of the popular zed-mimoCode-theme to the OpenCode IDE and terminal environment. Features warm-black dark mode surfaces, crisp cream light mode surfaces, and vivid orange/indigo accents.",
+      "summary": "Port of the popular zed-mimoCode-theme to the OpenCode terminal and OpenCode Desktop. Features warm-black dark mode surfaces, crisp cream light mode surfaces, and vivid orange/indigo accents.",
       "tagline": "Warm dark and light theme pair for OpenCode with signature orange accents",
       "tech_stack": {
         "architecture": "Theme configuration adhering to OpenCode color token specifications",
         "frameworks": [
-          "OpenCode Theme API"
+          "OpenCode Theme API",
+          "OpenCode GUI Plugin API"
         ],
         "languages": [
-          "JSON"
+          "JSON",
+          "JavaScript"
         ],
         "license": "MIT"
       },
       "title": "OpenCode MiMoCode Theme",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "visibility": "public",
       "year": "2026"
     },
@@ -764,8 +775,8 @@
         "windows": "npx @waqftechorg/create-waqf"
       },
       "links": {
-        "docs": "https://github.com/WaqfTech/Waqf-license/blob/main/README.en.md",
-        "github": "https://github.com/WaqfTech/Waqf-license",
+        "docs": "https://github.com/WaqfTech/waqf-license-draft/blob/main/WaqfDPL-1.0.md",
+        "github": "https://github.com/WaqfTech/waqf-license-draft",
         "package": null,
         "website": "https://waqftech.org/license"
       },
@@ -1508,7 +1519,7 @@
       "year": "2026"
     },
     {
-      "URL_on_jadmadi": "",
+      "URL_on_jadmadi": "/project/t3-mimocode-theme/",
       "badges": [
         "T3 Code",
         "Dark \u0026 Light",
@@ -1552,11 +1563,12 @@
       "links": {
         "docs": "https://github.com/jadmadi/t3-mimoCode-theme/blob/main/README.md",
         "github": "https://github.com/jadmadi/t3-mimoCode-theme",
+        "package": null,
         "source": "https://github.com/jadmadi/zed-mimoCode-theme",
         "website": "https://jadmadi.net/project/t3-mimocode-theme"
       },
       "problem_statement": "T3 Code ships one light default and one blue dark theme, so people who work in a warm orange palette across their editor and terminal lose that identity when they switch to the agent host.",
-      "published_on_jadmadi": false,
+      "published_on_jadmadi": true,
       "solution": "A complete environment theme pair that sets every T3 Code colour role, so the sidebar, composer, diffs, terminal, and syntax highlighting stay in the MiMoCode family.",
       "stats": "61 Colour Roles · Dark \u0026 Light · Syntax Tokens · MIT",
       "status": "active",

@@ -116,136 +116,78 @@
       "URL_on_jadmadi": "/project/sila/",
       "badges": [
         "Go Core",
-        "90 MCP Tools",
+        "10-Tool Default MCP",
         "Cross-Harness Continuity",
-        "Multi-Agent Governance",
-        "Skill Governor",
-        "Universal Clean",
-        "Cross-Platform",
-        "Data Sovereignty"
+        "Local-First",
+        "Data Sovereignty",
+        "MIT"
       ],
       "category": "AI Agents \u0026 Governance",
       "faq": [
         {
-          "answer": "On Linux and macOS, run `curl -fsSL https://sila.jadmadi.net/sila/install.sh | sh`. On Windows (PowerShell), run `irm https://sila.jadmadi.net/sila/install.ps1 | iex`. Both installers verify SHA-256 binary checksums from Cloudflare R2 and place the single static binary into your local PATH.",
-          "question": "How do I install Sila on Linux, macOS, or Windows?"
+          "answer": "On Linux or macOS run `curl -fsSL https://raw.githubusercontent.com/jadmadi/sila/main/install.sh | sh`. On Windows PowerShell run `irm https://raw.githubusercontent.com/jadmadi/sila/main/install.ps1 | iex`. You can also use `go install github.com/jadmadi/sila/cmd/sila@v1.2.8` or build from source with `./build.sh`.",
+          "question": "How do I install Sila?"
         },
         {
-          "answer": "Sila includes non-destructive, read-only session loaders for 11+ AI tools including Claude Code, Cursor, OpenCode, Codex, Antigravity/Agy, Devin, Zed, and git, providing real-time cross-harness continuity and exposing a 90-tool MCP server compatible with any standard MCP client.",
-          "question": "What AI coding tools and harnesses does Sila support?"
+          "answer": "Sila ingests Claude Code, Codex, OpenCode, MiMoCode, Devin, Command Code, Codewhale, Antigravity, ZCode, Muse, Zed, and Git. Cursor, Grok CLI, and Droid are detected but not indexed because their stores lack the required timestamps or assistant output. Run `sila sources` for live status.",
+          "question": "Which AI tools does Sila support?"
         },
         {
-          "answer": "Sila includes a built-in clean command that safely scans and reclaims gigabytes of disk bloat across 9 developer ecosystems: Go, Rust/Cargo, pnpm, aube, npm, uv/pip, bun, zig, and mise, featuring strict path traversal guards and MCP cache pruning.",
-          "question": "What is the Universal Multi-Toolchain Clean Engine (sila clean)?"
+          "answer": "No by default. Core commands run locally, sources are opened read-only, and the store is a 0600 SQLite file you own. Optional web search, semantic assistance, and the Cloudflare D1 edge mailbox require explicit configuration and consent.",
+          "question": "Does Sila send my data anywhere?"
         },
         {
-          "answer": "Sila is strictly local-first and zero-telemetry. Under the Digital Data Sovereignty Covenant, all session memory, architectural directives, and lessons are stored in an open relational pure-Go SQLite database directly on your machine.",
-          "question": "Where is my session data stored and does Sila phone home?"
+          "answer": "The default continuity profile exposes 10 tools: prime_context, recall, omni_search, save_memo, save_lesson, save_handoff, get_project_facts, list_goals, reconcile_drift, and get_status. The graph profile adds query_graph, shortest_path, and graph_report (13 tools). The full profile exposes all 90 tools, including administrative, external-network, and multi-agent coordination surfaces.",
+          "question": "What is the difference between the continuity and full MCP profiles?"
         },
         {
-          "answer": "Sila supports standalone Go plugins that compile against the Sila Plugin Standard Specification v1.0.0. Plugins can be initialized, installed, linked, and dynamically bridged into native MCP tools via `sila plugins` and `internal/mcp/plugins_provider.go`.",
-          "question": "How does the Sila Go Plugins subsystem work?"
+          "answer": "No. Sila separates implementation from verification. The local test suite is the release gate; hosted model quality, live harness behavior, and production-scale performance are not claimed unless separately measured. See docs/verification.md.",
+          "question": "Is every feature verified?"
         },
         {
-          "answer": "Reach out directly to Jad Madi (@jadmadi on X) or submit an inquiry via the contact form on jadmadi.net for integration reviews and enterprise pilots.",
-          "question": "How do I request early access or a pilot integration?"
+          "answer": "MIT. See LICENSE in the repository.",
+          "question": "What license is Sila under?"
         }
       ],
       "features": [
-        "Diff-Scoped Pre-Push Gates, Worktree Common-Dir Isolation, and Stale-Reason Rebinding: sila gate pre-push scopes Go tests to changed packages and skips tests on docs-only pushes while stripping GIT_INDEX_FILE/GIT_DIR from child test processes; linked worktrees share charters, locks, and claims under \u003cgit-common-dir\u003e/sila with canonical ProjectID resolution; commit-msg hook enforces memory writes on the exact candidate commit message; sila goals --json emits stale_by_reason and sila goals reverify --shared-only safely rebinds shared manifest/doc drift; and GoalSpecHash strips mutable Git Pin Points alongside atomic sila goals commit --evidence",
-        "Memory Freshness \u0026 Lifecycle Automation: migration 55 records head_sha, branch, and ttl_seconds (24h handoff TTL) with stale recall badges and gate checks; recall defaults to the active project with --global cross-project search, recency/verification ranking, and match_reasons; sila goals adopt binds ad-hoc session goals with symbol-aware memory-write hints; and sila check combines gate, facts verify, and bounded sync into one command alongside a concise hook-managed SessionStart contract",
-        "Six-Field Agent Briefs \u0026 Two-Round Review Cap: sila goals packet \u003cslug\u003e \u003ctask-id\u003e --brief renders JOB, INPUT, OUTPUT, DONE WELL, NEVER, and ASK ME FIRST for subagents, with a structured brief object in JSON; crew sentinel defaults to DefaultMaxReviewRetries=2 and writes a Crewmate escalation report with the exact failed checks after round 2",
-        "Epistemic graph: sila graph builds a deterministic code + memory graph in .sila/graph.json, reports communities, queries nodes, finds confidence-weighted paths with an ambiguity floor, and computes blast radius",
-        "Verbatim Decision Quotes \u0026 Stop-at Task Leases: migration 54 adds user_quote and route_note, sila decision defer parks decisions, resolve accepts --user-quote/--route-note/--require-quote, decision check counts deferred decisions, and sila goals checkpoint --stop-at/--clear-stop halts resume packets past the boundary with TASK_STOP_BOUNDARY_REACHED",
-        "Tool-Hook Envelope Streaming \u0026 Reversible Dream Merges: CLI stdin accepts 4 MiB PreToolUse and PostToolUse envelopes, scans full tool inputs for credentials, denies replayed {raw, len} and __unparsedToolInput wrappers, clamps spool copies to 16 KiB, adds sila memory unmerge rollback with modification guards, and flags opposing active facts in the same scope during dream reconciliation",
-        "Memory Visibility ACLs \u0026 Candidate Skill Staging: facts carry project or global visibility (SQLite migration 53), memo, lesson, and case accept --visibility, search --omni and recall accept --acl-scoped to keep same-project plus global records while dropping foreign project data, MCP omni_search accepts acl_scoped, and sila skill create --candidate stages inert skills under .sila/candidates/skills/ until sila skill promote validates and activates them",
-        "Release Soak Status: sila soak reports state, clock, active days, harnesses seen, newest flagged features, and the exact next actions, with JSON output for scripts",
-        "Point-in-Time Memory Reads: search and recall accept --as-of dates or RFC3339 and show the facts and memos visible at that instant, with clamp reporting, legacy markers, lifecycle-aware memory state, and the same markers on three MCP read tools",
-        "Local Daemon and Event Bus: a Unix-socket daemon owns one store, proxies MCP frames in auto or require mode, streams write events to subscribers, caches status for five seconds, and pairs with doctor --mcp checks for stale sockets, orphans, and the schema cache",
-        "Merge-Slot Serialization: one project-scoped lease with a token, heartbeat, expiry reclaim, and force release serializes merges across agents through the CLI and the manage_merge_slot MCP tool",
-        "Retrieval Precision Guards: near-duplicate memory writes merge boilerplate but veto rare version-like terms, and recall, search_knowledge, and omni_search return out_of_domain with a live-source hint when a query has no lexical foothold",
-        "Progressive Disclosure Recall: recall and omni_search accept compact index rows capped at 25 and 1,200 tokens, ids and anchor expand only selected items, and sila search inspect shows each candidate stage and why a miss dropped",
-        "Nine-Layer Secret Redactor: imports, mirrored memory, transcripts, and gate receipts mask DSN passwords, password key-values, secret-put commands, assignments, high-entropy tokens, JWTs, PEM keys, and operator YAML rules, with full or prefix masks, per-rule counts, and a fail-closed rescan",
-        "Verified-Only Recall: facts classify into disputed, stale, unverified, and verified with a TTL, reads default to verified rows with hidden counts, memo writes compute scope keys and flag conflicts, maturity tiers use hysteresis with decay, recurring lesson symptoms promote in place, and validity windows hide inactive memos",
-        "Ten-Tool MCP Continuity Surface: the default continuity profile exposes prime_context, recall, omni_search, save_memo, save_lesson, save_handoff, get_project_facts, list_goals, reconcile_drift, and get_status in contract order for an 11,541-byte schema; SILA_MCP_EXTRA_TOOLS adds known tools",
-        "Capture Controls: sila pause and resume block hook and MCP memory writes while keeping reads, with project and global scope; sila forget archives memos, lessons, cases, facts, and handoffs, excludes the project from recall until resume, and optionally hides transcripts; sila export continuity writes a redacted deterministic bundle with a SHA-256 manifest",
-        "Continuity Report: sila report answers whether continuity happened in a window from the local store only, with harness activity, primed coverage, cross-harness handoffs, knowledge deltas, health counts, open handoffs, and a generated verdict; --json uses schema sila/continuity-report/v1 and --markdown[=path] writes atomic reports with twelve-file retention",
-        "Compact Gate Output: sila gate prints one PASS or FAIL line per check on a pipe, keeps detail on a TTY, rejects --compact --verbose with exit 2, honors SILA_GATE_COMPACT=0, adds receipt_path to JSON, and writes atomic run receipts under .sila/gate with five-run retention and a 10 MiB stream cap",
-        "Harness Memory Mirror: the post-tool hook imports allowlisted Claude, Codex, and Grok memory markdown files as they are written, resolving symlinks, refusing paths outside the roots, bounding files at 1 MiB, redacting secrets, debouncing two seconds per path, and counting duplicates; memory.mirror accepts on/off and SILA_MEMORY_MIRROR overrides it",
-        "Pushed Continuity State Block: sila prime, prime_context, and the session-start hook open with a 1,200-byte state block (last session, welcome-back counts, next action, decisions, pitfalls, goals), gated on a real session card and trimmed section by section; sila agents sync --state-block mirrors the same block into AGENTS.md under a scope=state block that preserves user and core content and is hash-gated",
-        "Session Cards: the stop hook writes one typed, size-bounded sila/session-card/v1 record per session after the auto handoff, with intent, outcome, decisions, files, open questions, next action, redaction, and a 1,536-byte cap; sila prime and prime_context show the newest three cards, and sila cards list|show inspects them",
-        "First-Run Continuity Proof: sila connect list|add|verify|demo|remove wires the MCP server into Cursor, Antigravity, Zed, Command Code, OpenCode, or Codex with merge-preserving writes, keeps a .sila.bak copy, checks the configured SILA_AGENT, proves a real initialize plus tools/list handshake inside five seconds, prints the exact prime payload the next harness receives, and removes only sila's entry",
-        "Fast Test Store Template: cmd/sila builds one migrated store template in TestMain, checkpoints it, and seeds fresh test stores from it, cutting the full race suite from 585.7s to 371.9s under the 600s default while the store package keeps migration and A/B smoke coverage",
-        "Immediate Writer Transactions: writer connections use BEGIN IMMEDIATE (_txlock=immediate) so parallel sila memo processes take the write lock up front and honor the 5s busy timeout instead of failing with SQLITE_BUSY on a deferred upgrade; the watch probe passes with 20 concurrent writers",
-        "Negation-Aware Vision Triage: sila vision triage normalizes plurals, requires a violation action, and gates on the non-goal scoped location, so a raw SQL proposal in a route handler is rejected while parameterized SQL through the repository layer is approved",
-        "Continuity Console: sila ui and sila web serve a search-first console with one Ask your history recall input, a live cross-harness timeline, a memory health strip (messages, facts, verified, stale, lessons, cases), the active handoff, the goal board, harness activity, and a secondary governance view for feedback, ADRs, guardrails, and proposal triage; light is the default theme with a persisted dark option; GET /api/overview and GET /api/recall power the first paint and the ask box, and SSE keeps the console live",
-        "CLI Demo Walkthrough: sila demo runs a deterministic 7-stage terminal continuity walkthrough (sync, salam, prime, recall, facts, gate, standup) against an ephemeral atlas-web sandbox by default, executing real engine calls and exiting without binding a port or opening a browser; --step filters stages in canonical order, --keep preserves the 0700 sandbox and prints live --db= commands, --json emits sila/demo-walkthrough/v1, --toon emits a compact table, and --web (or sila ui --demo) keeps the HTTP Web Cockpit; the sandbox now writes src/payments/checkout.go and refunds.go on disk, seeds a grounded lesson and case with an intact SHA-256 chain, and composes managed AGENTS.md rules so salam reports wired",
-        "Pre-tool Recall Gate: opt-in recall_gate_policy (off, warn, enforce; default warn) denies the first mutating tool call after a user prompt once when no sila recall or MCP recall/omni_search was observed; retries of the same call pass, reads and unknown tools are never denied, subagent calls are never held, and every state/configuration error fails open; state is content-free, mode 0600, bounded to 512 bytes, and expires after 14 days (sila hook recall-gate status|bypass; SILA_RECALL_GATE; --recall-policy; --no-recall-gate)",
-        "Memory Relevance Feedback: recall and prime packs return a retrieval_id plus the typed memory ids they returned; agents report helped, verified, less_important, irrelevant, or wrong against that exact pack; feedback is stored beside the memory, aggregated with a 90-day half-life and a hard +/-120 cap, applied after context boost and before semantic rerank, clamped inside the memory's authority tier, and never edits, archives, or deletes content; a wrong signal recommends archive only; retrieval and feedback ledgers are local, content-free, and pruned in bounded batches (sila memory feedback; MCP memory_feedback, list_memory_feedback)",
-        "Memory Archive and Restore Lifecycle: mark a typed memory archived with an explicit authority (user_request, agent_verified, sensitive) and reason, exclude archived and superseded records from recall, prime, and default knowledge search unless --include-archived is passed, restore them by memory or archive id, enforce the 24-hour agent undo window, refuse agent restores of sensitive archives and restores of superseded records, preserve feedback and relations, and append every transition to a SHA-256 hash-linked memory_lifecycle ledger verified by sila memory history --verify; hard delete is refused with MEMORY_HARD_DELETE_REFUSED (MCP memory_archive, memory_restore, list_archived_memories, memory_history)",
-        "Import Existing Agent Memory: sila import discovers Claude Code, Codex, and Grok durable-memory files, refuses instruction and rule files with IMPORT_INSTRUCTIONS_REFUSED, redacts secrets, emails, home paths, and absolute paths locally, maps only explicit Decisions/Lessons/Conventions/Failed approaches/Invariants/Preferences/Procedures/Fixes bullets to typed sila/memory/v1 records with user_attestation evidence, and is a zero-write dry-run unless --yes is passed; re-runs are idempotent, exact and near duplicates are reported, and no model, network request, or agent CLI is invoked",
-        "Context-Aware Recall Packs: rank prior resolutions against the active task, up to 32 repository-relative paths, branch, HEAD, and symbols; boosts are capped at +300 and clamped to the memory's authority tier, packs are bounded by items and estimated tokens, deterministic, privacy-safe, and may be empty with a precise reason (sila recall --task/--paths/--context-file; MCP recall and prime_context context objects)",
-        "Goals Tree Reconciliation \u0026 Attribution Recovery: add sila goals reconcile --tree [--apply] [--dry-run] to report and re-attribute completed goals whose files exist after history rewrites, emitting versioned tree-attribution.json and retrospective receipts without overwriting verified states",
-        "Verification Reconciliation \u0026 Evidence Cutoff: classify every implemented goal as verified, stale, stale_spec, legacy_audit, legacy_certification, or unbound; re-anchor only unchanged content; audit stale and legacy-audit goals in bounded resumable batches; report legacy receipts as unbound instead of verified; and require L2 content-bound verification in sila release preflight for goals created after the recorded 2026-11-04 cutoff",
-        "Goal Authoring Guards \u0026 Verification Contracts: require --files (alias --touch) on sila goals create, warn on claim when touch paths are missing, read both inline and section Files To Touch forms, and write goals/\u003cslug\u003e/contract.json via sila goals contract set so sila goals test runs an integrity-checked command bound to the goal's test paths",
-        "Subproject Bootstrap \u0026 Ignored Workspace Healing: add sila heal --init-here to cleanly initialize and onboard isolated subprojects inside gitignored subdirectories with verified parent boundary safeguards",
-        "Session Resume Context Integrity: preserve branch, HEAD commit, and working tree continuity across session resume invocations without state drift or context regression",
-        "Subagent Start Prime Briefing: deliver compact, targeted startup context and memory briefs tailored specifically for subagents (sila prime --subagent) within tight token envelopes",
-        "Native Harness Hook Dialects \u0026 User-Scope Lifecycle Provisioning: serialize Sila lifecycle hooks in each harness's exact on-disk dialect (Claude-nested, Cursor-flat with version 1, Antigravity named group, Codewhale TOML), preserve foreign hooks, heal legacy wrong-dialect entries, and install/uninstall/status user-scope hooks under $HOME via --user/--global with project-first fallback and automatic detected-host provisioning during sila install",
-        "Conversational CLI (CCLI) Dual-Syntax Engine: deterministic grammar-lowered convenience phrases across 76 phrase families and 6 domains (sila/ccli-catalog/v1) with canonical-first precedence, explicit sila do invocation, 3-tier safety enforcement, and positional secret refusal",
-        "Adoption Trigger-Adherence Eval \u0026 External Trial Kit: 12-moment trigger catalog (sila/adoption-case/v1), deterministic offline surface/profile/scripted-agent verifier, opt-in live harness evaluation (sila/adoption-eval/v1) with explicit zero-denominator unknown semantics and prompt-free privacy, and a 5-user external onboarding trial kit (sila eval adoption)",
-        "Guide \u0026 Lesson Rendering Parity: render architectural cases as Intent/Approach/Invariant (never synthesized Symptom/Root Cause/Fix) across terminal, Markdown, HTML, JSON, and TOON, label memo/decision directives neutrally, and harmonize guardrail rules with a documented verb table that never emits Ensure \u003cimperative\u003e",
-        "Managed Block Fingerprinting \u0026 Hash-Short-Circuit Sync: embed a deterministic rev=1 core fingerprint in the sila-owned AGENTS.md block, skip unchanged rule bodies with managed hash match (rev=1) while still repairing symlinks and projections, expose managed hashes across check/sync/status JSON, and migrate legacy blocks exactly once",
-        "Versioned machine output contract: sila/json/v1 envelopes (--json-envelope), stable SCREAMING_SNAKE_CASE error codes, truthful 0/1/2 exit codes, read-only machine reads with explicit --sync mutation reporting, and tab-separated --porcelain records with --quiet",
-        "Recursive Contrastive Harness Evaluation \u0026 Experience Distillation: decompose harness configurations into an 8-component tree (c1..c8), execute answer-free recursive parallel (agg) and sequential (seq) 4k-rollout schedules with validation-retry repair and KEEP_BASE fallback, run blind answer-free selection with causal component attribution, and ingest Harness2 recursion runs via the read-only harness2 loader (sila eval recurse)",
-        "Lean MCP Continuity Profile \u0026 Multi-Repo Scope Hardening: default the Model Context Protocol server to a focused 10-tool continuity profile (--profile=continuity), a 13-tool graph profile (--profile=graph), or the complete 90-tool contract (--profile=full) to save prompt tokens, hardened against cross-project context pollution across repositories sharing identical folder basenames",
-        "Token-Budgeted Codebase Symbol Digest: automatically extract directory-level exported symbol digests across Go, JS/TS, Python, Rust, and Ruby within a 2,000-character budget during session priming to maximize instant helper reuse without search turns (sila prime, prime_context)",
-        "Anonymous Feedback Ingestion \u0026 Edge Drain: share sanitized agent and developer feedback anonymously with the Sila maintainer via Cloudflare D1 without GitHub credentials, featuring client-side PII scrubbing, ticket sharing, and maintainer drain synchronization (sila feedback --share/drain)",
-        "Cross-Platform Advisory File Locking: abstract Unix-specific advisory locks behind build tags, enabling unhindered cross-compilation and native execution for Windows (amd64, arm64) targets alongside Linux and macOS",
-        "Store-Wide Sync Pass Serialization: serialize one-shot and watch sync passes per store before writable storage access via advisory non-blocking flock leases, returning exit 2 with SYNC_BUSY on contention, preventing --force from bypassing ownership, and releasing leases before watch idle intervals",
-        "Semantic Rebase Drift Recovery \u0026 Fail-Closed Sentry: automatically recover semantic rebase drift on active claimed goals during pre-commit gates (sila gate) using repository-detected test runners, refreshing baselines on verified pass, preserving prior baselines on failure, and failing closed on inspection/persistence errors",
-        "Task Resume Across Blockers \u0026 Contract Amendments: persist immutable checkpoints conforming to sila/task-checkpoint/v1 with circuit breaker tripping, validate explicit contract amendments via sila/task-amendment/v1 with underdeclared impact detection, and resume tasks with source/spec drift detection (sila goals resume/checkpoint/amend)",
-        "Typed Conditional Dependencies \u0026 Structured Decision Gates: gate successors on cryptographically verified predecessor artifacts and scalar decisions (accepted_goal, accepted_task, artifact_digest, decision_equals) with --force forbidden from overriding decision mismatches",
-        "90-tool native Model Context Protocol (MCP) server equipping agents across Claude, Cursor, Windsurf, OpenCode, and Antigravity with unified memory and orchestration",
-        "Multi-harness session ingestion: non-destructive, read-only loaders (mode=ro) for 11+ AI tools (including Zed editor assistant threads) and git",
-        "Epistemic 4-Pillars Stage-Gate Protocol: goal leasing, focus binding, multi-agent proposal comparison, and blindfolded mystery audits (sila goals, sila hire)",
-        "Project Skill Governor: evidence-based catalog reduction, silent 50-cutoff truncation defect prevention, visual LCS diff collision diagnostics, and on-demand MCP skill retrieval",
-        "Standalone Go Plugins Subsystem: dynamic MCP tool provider and plugin lifecycle management (sila plugins) conforming to the Sila Plugin Standard Specification v1.0.0",
-        "Multi-Project Hub-and-Spoke Agent SOP Sync: deterministic rule compilation, drift auditing (sila agents check/sync --all), and structured provenance receipts",
-        "Local pre-commit discipline gates (sila gate): enforcing test passes, working-tree green receipt caching (GATE_SKIPPED), format validation, changelog updates, and git-patch-id rebase drift sentries",
-        "Universal Multi-Toolchain Clean Engine (sila clean): safe disk hygiene and bloat reclamation across 9 developer ecosystems (Go, Rust/Cargo, pnpm, aube, npm, uv/pip, bun, zig, mise) with path traversal guards and MCP cache pruning",
-        "Multi-agent mission control: live 9-box interactive TUI cockpit (sila live), telemetry snapshots (sila stats), morning standup briefings, and session distillation",
-        "Digital Data Sovereignty Covenant (sila doctor --covenant): guaranteed 100% local custody, mode=ro read-only ingestion, open relational FTS5 export, and pre-egress secret scrubbing",
-        "Zero-repo cross-platform binary distribution: standalone binaries for Linux, macOS, and Windows (AMD64 \u0026 ARM64) with SHA-256 integrity verification served via Cloudflare R2",
-        "Typed task execution contracts: versioned, self-contained work packages (sila/work-package/v1) for epistemic goals with atomic locking, repository boundary enforcement, and canonical digest verification",
-        "Task contract readiness gates: pre-claim AST symbol resolution, acceptance criteria coverage validation, task DAG cycle detection, and spec review verification (sila/spec-review/v1)",
-        "Self-contained task execution packets: deterministic Markdown and JSON packets (sila/task-packet/v1) with cryptographic source pins, losslessly rendered acceptance cases, MCP list_goals exposure, and pre-dispatch drift validation (sila goals packet)",
-        "Candidate-bound task execution evidence: immutable, cryptographic attempt receipts (sila/task-evidence/v1) capturing exact candidate commits, content digests, process exits, and assertion evaluations with symlink escape sentries and explicit receipt import (sila goals evidence)",
-        "Strict task and goal acceptance gates: cryptographic acceptance evaluation (sila/acceptance-result/v1) requiring complete receipt selection and review attestations, atomic acceptance records, acceptance-backed prerequisite packet unblocking, and enforcement on CLI certification (sila goals accept)"
+        "Cross-session and cross-harness continuity through sila prime, handoff, recall, salam, and read-only sila dashboard",
+        "Branch-scoped handoff freshness with bulk resolve --all, all-project handoff listing, and automatic expired-handoff pruning",
+        "T3 Code control-plane continuity with canonical worktree goal resolution and t3/\u003cprovider\u003e provenance",
+        "Safe daemon restart: sila restart restarts only the local daemon through its Unix socket and pid file",
+        "Context-Aware Recall Packs: sila recall --task and --context-file assemble a bounded pack; prime_context carries it over MCP",
+        "Read-only loaders for 13 session sources plus Git history",
+        "Grounded claims with file-reference drift reconciliation",
+        "Local SQLite WAL + FTS5 search with transcript expansion and provenance",
+        "90-tool native MCP server with a focused 10-tool continuity profile and a 13-tool graph profile",
+        "Goal lifecycle, claim leases, task contracts, acceptance packets, and audits",
+        "Pre-commit quality gates, rule compilation, and harness hook adapters",
+        "Project skill governor with atomic apply, rollback, and on-demand MCP loading",
+        "Universal multi-toolchain disk hygiene across nine ecosystems",
+        "Optional Cloudflare D1 edge mailbox for asynchronous task intake"
       ],
       "hero_image": "/media/projects/sila.webp",
       "id": "sila",
-      "install_command": "curl -fsSL https://sila.jadmadi.net/sila/install.sh | sh",
+      "install_command": "curl -fsSL https://raw.githubusercontent.com/jadmadi/sila/main/install.sh | sh",
       "install_commands": {
-        "linux_macos": "curl -fsSL https://sila.jadmadi.net/sila/install.sh | sh",
-        "windows": "irm https://sila.jadmadi.net/sila/install.ps1 | iex"
+        "linux_macos": "curl -fsSL https://raw.githubusercontent.com/jadmadi/sila/main/install.sh | sh",
+        "windows": "irm https://raw.githubusercontent.com/jadmadi/sila/main/install.ps1 | iex"
       },
       "links": {
-        "docs": "https://github.com/jadmadi/sila/blob/main/README.md",
+        "docs": "https://github.com/jadmadi/sila#readme",
         "github": "https://github.com/jadmadi/sila",
         "package": null,
         "website": "https://github.com/jadmadi/sila"
       },
-      "problem_statement": "Autonomous coding agents operate in ephemeral, amnesiac silos: architectural decisions, debugging lessons, and institutional directives evaporate between sessions or when switching harnesses (Claude Code, Cursor, OpenCode, Codex, Antigravity, Devin, Zed). Furthermore, uncontrolled global skill bloat injects tens of thousands of redundant tokens into agent prompts, triggering silent harness truncation and semantic confusion.",
+      "problem_statement": "AI coding agents operate in isolated session silos. Switching harnesses or starting a new session loses architectural decisions, bug root causes, failed approaches, and open work. Cloud memory services solve this by taking custody of the developer's data.",
       "published_on_jadmadi": true,
-      "solution": "A local-first, zero-telemetry cross-harness continuity engine and governance substrate that ingests multi-tool transcripts in milliseconds, compiles canonical rulebooks, coordinates epistemic roadmap goals and pre-commit discipline gates, enforces project-scoped skill governance with visual diff collision detection, reclaims developer disk space with a universal multi-toolchain cleaner, and equips agents with 90 native MCP tools and dynamic plugin bridging.",
-      "stats": "90 MCP Tools · 11+ AI Harnesses · Pure-Go SQLite · 6 Target Platforms · Universal Clean",
-      "status": "in-progress",
-      "status_label": "Active Development / Private Preview",
-      "summary": "Local-first cross-harness continuity engine and governance substrate for autonomous AI coding agents. Consolidates multi-tool session memory across 11+ AI harnesses (Claude Code, Cursor, OpenCode, Codex, Devin, Zed) into a queryable pure-Go SQLite store, compiles rulebooks, orchestrates pre-commit discipline gates, governs project skill exposure, reclaims disk bloat across 9 toolchains, and exposes a comprehensive 90-tool Model Context Protocol (MCP) server.",
-      "tagline": "Cross-harness continuity and alignment substrate for autonomous AI coding agents",
+      "solution": "Sila keeps continuity local: read-only ingestion of existing harness stores, grounded claims, local SQLite FTS5 search, explicit memory writes, session handoffs, goal and gate governance, project skill governance, and a native MCP server. Network access is opt-in.",
+      "stats": "10-Tool Default MCP (91 Full) · 13 Session Sources · Pure-Go SQLite · 6 Target Platforms",
+      "status": "stable",
+      "status_label": "Stable",
+      "summary": "A single Pure-Go binary that unifies the session stores of 13 AI coding harnesses into one local SQLite knowledge store, grounds claims against repository files, and exposes continuity through a CLI and a focused 10-tool default MCP server.",
+      "tagline": "Switch AI coding agents without losing your work",
       "tech_stack": {
-        "architecture": "Single static binary (CGO_ENABLED=0) cross-compiled for 6 platforms (Linux, macOS, Windows on AMD64 \u0026 ARM64), 11+ read-only session loaders (mode=ro), atomic harness adapters with advisory flock, Cloudflare R2 distribution, and edge Cloudflare D1 mailbox",
+        "architecture": "Single static binary (CGO_ENABLED=0) with read-only session loaders, local SQLite WAL + FTS5 storage, native stdio MCP server, and optional Cloudflare D1 edge mailbox",
         "frameworks": [
           "Model Context Protocol (MCP)",
           "modernc.org/sqlite",
@@ -255,11 +197,12 @@
           "Go",
           "SQLite"
         ],
-        "license": "MIT"
+        "license": "MIT",
+        "license_type": "mit"
       },
       "title": "Sila (صِلَة)",
-      "version": "1.2.2",
-      "visibility": "private",
+      "version": "1.2.8",
+      "visibility": "public",
       "year": "2026"
     },
     {
@@ -821,8 +764,8 @@
         "windows": "npx @waqftechorg/create-waqf"
       },
       "links": {
-        "docs": "https://github.com/WaqfTech/waqf-license-draft/blob/main/WaqfDPL-1.0.md",
-        "github": "https://github.com/WaqfTech/waqf-license-draft",
+        "docs": "https://github.com/WaqfTech/Waqf-license/blob/main/README.en.md",
+        "github": "https://github.com/WaqfTech/Waqf-license",
         "package": null,
         "website": "https://waqftech.org/license"
       },
@@ -1484,6 +1427,156 @@
       },
       "title": "AgentMeter",
       "version": "2.2.2",
+      "visibility": "public",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "/project/dojo/",
+      "badges": [
+        "Go CLI",
+        "MCP Server",
+        "Agent Skills",
+        "Section Paging",
+        "Apache-2.0"
+      ],
+      "category": "Developer Tools \u0026 Agents",
+      "faq": [
+        {
+          "answer": "No. Dojo reads the standard SKILL.md format with YAML frontmatter, and `dojo sync` imports skills it finds in supported harness folders before projecting them back out.",
+          "question": "Do I need to rewrite my existing skills?"
+        },
+        {
+          "answer": "Antigravity (Desktop and CLI), Claude Code, Cursor, Devin (formerly Windsurf), OpenCode, and Sila, with .agents/skills as the canonical store.",
+          "question": "Which coding agents does Dojo support?"
+        },
+        {
+          "answer": "Eight tools: dojo_find, dojo_toc, dojo_load, dojo_run, dojo_learn, dojo_doctor, dojo_sync, and dojo_profile, all over stdio JSON-RPC 2.0.",
+          "question": "What does the MCP server expose?"
+        },
+        {
+          "answer": "Dojo began as a fork of the Apache-2.0 KungFu CLI by Daniela Petruzalek and is now independently maintained. Upstream credit is recorded in CREDITS.md.",
+          "question": "Is Dojo related to KungFu?"
+        }
+      ],
+      "features": [
+        "Section-level paging: `dojo toc` lists headings with byte sizes or refreshes with `-u/--update`, and `dojo load \u003cskill\u003e#\u003csection\u003e` streams one section, with a benchmarked 45 percent ceiling enforced by tests",
+        "Hybrid BM25 and reciprocal rank fusion search across federated catalogs",
+        "Dependency graph with topological resolution and cycle detection (`--with-deps`)",
+        "Bi-directional sync across Antigravity, Claude Code, Cursor, Devin (formerly Windsurf), OpenCode, and Sila, with Cursor rule files as an opt-in target",
+        "Personal Skills Registry that synchronizes skills.json between a laptop and a cloud VM",
+        "Cloudflare Agent Skills Discovery RFC v0.2.0 support with SHA-256 digest verification",
+        "Native stdio MCP server exposing 8 tools with structured output, annotations, and dry-run previews: find, toc, load, run, learn, doctor, sync, and profile",
+        "Secret and prompt-injection scanning before a profile push",
+        "Prebuilt binaries for Linux, macOS, and Windows on amd64 and arm64"
+      ],
+      "hero_image": "/media/projects/dojo.webp",
+      "id": "dojo",
+      "install_command": "curl -fsSL https://raw.githubusercontent.com/jadmadi/dojo/main/scripts/install.sh | sh",
+      "install_commands": {
+        "linux_macos": "curl -fsSL https://raw.githubusercontent.com/jadmadi/dojo/main/scripts/install.sh | sh",
+        "windows": "go install github.com/jadmadi/dojo/cmd/dojo@latest"
+      },
+      "links": {
+        "docs": "https://github.com/jadmadi/dojo/blob/main/README.md",
+        "github": "https://github.com/jadmadi/dojo",
+        "package": null,
+        "website": "https://jadmadi.net/project/dojo"
+      },
+      "problem_statement": "Agent Skills load as whole files, so an agent that needs one procedure pays for the entire document in context. The same skills also scatter across per-harness folders and separate machines, where they drift and are maintained by hand.",
+      "published_on_jadmadi": true,
+      "solution": "Dojo indexes each skill's headings, streams a single section on demand, resolves dependencies in order, and bi-directionally reconciles the canonical .agents/skills store with every active harness. A linked personal registry carries the same skills between a laptop and a cloud VM.",
+      "stats": "8 MCP Tools · 6 Harnesses · Section-Level Loading · Apache-2.0",
+      "status": "active",
+      "status_label": "Active CLI",
+      "summary": "A static Go CLI and stdio MCP server for discovering, streaming, auditing, and synchronizing Agent Skills. Agents inspect a skill's table of contents, load one section instead of the whole file, resolve dependencies in topological order, and project skills across six coding harnesses. Catalogs are verified with SHA-256 digests before anything is installed.",
+      "tagline": "Section-level Agent Skills CLI and MCP server that streams only the context an agent needs",
+      "tech_stack": {
+        "architecture": "Single static binary, stdio JSON-RPC 2.0 MCP server, BM25 plus reciprocal rank fusion search, digest-verified catalog cache",
+        "frameworks": [
+          "Go standard library",
+          "yaml.v3"
+        ],
+        "languages": [
+          "Go"
+        ],
+        "license": "Apache-2.0",
+        "license_type": "permissive"
+      },
+      "title": "Dojo",
+      "version": "1.6.0",
+      "visibility": "public",
+      "year": "2026"
+    },
+    {
+      "URL_on_jadmadi": "",
+      "badges": [
+        "T3 Code",
+        "Dark \u0026 Light",
+        "Syntax Highlighting",
+        "UI Customization",
+        "MIT License"
+      ],
+      "category": "Developer Tools \u0026 Themes",
+      "faq": [
+        {
+          "answer": "Run the install script, or copy themes/mimocode.json and themes/mimocode-light.json into ~/.t3/userdata/themes/ and run t3 theme set mimocode.",
+          "question": "How do I install the theme in T3 Code?"
+        },
+        {
+          "answer": "T3 Code reads published environment themes from \u003cstate\u003e/userdata/themes, which is ~/.t3/userdata/themes by default. Set T3_HOME to use another state directory.",
+          "question": "Where do the theme files live?"
+        },
+        {
+          "answer": "No. T3 Code mobile has its own appearance settings and ignores environment themes. Use it on web and desktop.",
+          "question": "Does it work on mobile?"
+        },
+        {
+          "answer": "Run t3 theme set t3-chat for the built-in theme, or t3 theme clear to remove the default without changing current client themes.",
+          "question": "How do I go back?"
+        }
+      ],
+      "features": [
+        "Mimocode Dark: #0a0a0a warm-black surfaces with orange accent, indigo keywords, and amber highlights",
+        "Mimocode Light: cream surfaces with the same accent families for daytime use",
+        "All 61 T3 Code colour roles set, including sidebar, diff, terminal, search, and overlay roles",
+        "Syntax token map covering comments, keywords, strings, functions, numbers, types, variables, tags, and diffs",
+        "One-command install that copies both themes and sets the environment default",
+        "Pair dark and light in Settings, Appearance, for automatic per-mode themes"
+      ],
+      "id": "t3-mimocode-theme",
+      "install_command": "curl -fsSL https://raw.githubusercontent.com/jadmadi/t3-mimoCode-theme/main/install.sh | sh",
+      "install_commands": {
+        "linux_macos": "curl -fsSL https://raw.githubusercontent.com/jadmadi/t3-mimoCode-theme/main/install.sh | sh",
+        "windows": "curl.exe -fsSL https://raw.githubusercontent.com/jadmadi/t3-mimoCode-theme/main/install.sh -o install.sh; sh install.sh"
+      },
+      "links": {
+        "docs": "https://github.com/jadmadi/t3-mimoCode-theme/blob/main/README.md",
+        "github": "https://github.com/jadmadi/t3-mimoCode-theme",
+        "source": "https://github.com/jadmadi/zed-mimoCode-theme",
+        "website": "https://jadmadi.net/project/t3-mimocode-theme"
+      },
+      "problem_statement": "T3 Code ships one light default and one blue dark theme, so people who work in a warm orange palette across their editor and terminal lose that identity when they switch to the agent host.",
+      "published_on_jadmadi": false,
+      "solution": "A complete environment theme pair that sets every T3 Code colour role, so the sidebar, composer, diffs, terminal, and syntax highlighting stay in the MiMoCode family.",
+      "stats": "61 Colour Roles · Dark \u0026 Light · Syntax Tokens · MIT",
+      "status": "active",
+      "status_label": "Active Theme",
+      "summary": "A warm theme pair for T3 Code, ported from the Zed and OpenCode MiMoCode themes. Warm-black dark surfaces, cream light surfaces, and vivid orange, indigo, teal, and amber accents across 61 colour roles and the syntax token map. Installs as an environment theme that reaches every connected web and desktop client.",
+      "tagline": "Warm dark and light theme pair for T3 Code with signature orange accents",
+      "tech_stack": {
+        "architecture": "Two theme files published into the T3 Code state directory, each setting all 61 colour roles plus the syntax token map, with a POSIX install script",
+        "frameworks": [
+          "T3 Code Environment Themes"
+        ],
+        "languages": [
+          "JSON",
+          "Shell"
+        ],
+        "license": "MIT",
+        "license_type": "permissive"
+      },
+      "title": "T3 Code MiMoCode Theme",
+      "version": "0.1.1",
       "visibility": "public",
       "year": "2026"
     }
